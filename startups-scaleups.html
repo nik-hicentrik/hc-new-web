@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Startup and scaleup marketing by HIcentrik. Lean, high-velocity growth strategies for funded startups ready to dominate their market." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Startups & Scale-ups Marketing | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4F46E5,#7C3AED,#A78BFA);z-index:9999}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease;background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+#nav.scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}.mega-grid-2{grid-template-columns:1fr 1fr}.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff!important;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0f172a!important;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(15,23,42,.3);transform:translateY(-1px)}
+h1,h2,h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.sa{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.sa.visible{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.1s}[data-delay="2"]{transition-delay:.2s}[data-delay="3"]{transition-delay:.3s}[data-delay="4"]{transition-delay:.4s}
+
+.hero{padding:8rem 0 5rem;background:#f8fafc;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.12),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.08),transparent 70%);pointer-events:none}
+.container{max-width:1280px;margin:0 auto;padding:0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.25);border-radius:9999px;padding:6px 16px;font-size:.8rem;font-weight:600;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:1.5rem;letter-spacing:.04em}
+.hero h1{font-size:clamp(2.4rem,4.5vw,3.6rem);margin-bottom:1.5rem}
+.accent-g{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-lead{font-size:1.15rem;line-height:1.7;margin-bottom:2.5rem;max-width:520px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #e2e8f0}
+.stat-item .stat-val{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:#0f172a;letter-spacing:-.04em}
+.stat-item .stat-lbl{font-size:.78rem;color:#94a3b8;font-weight:500;margin-top:2px}
+
+/* WIDGET - Growth Metrics Terminal */
+.hero-widget{background:#fff;border-radius:20px;border:1px solid #e2e8f0;box-shadow:0 24px 64px rgba(0,0,0,.08);overflow:hidden}
+.widget-header{background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:.8rem 1rem;display:flex;align-items:center;gap:.5rem}
+.widget-dot{width:10px;height:10px;border-radius:50%}
+.widget-title{font-size:.78rem;font-weight:600;color:#64748b;font-family:'JetBrains Mono',monospace;margin-left:.3rem}
+.widget-body{padding:1.2rem}
+.growth-label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:.8rem}
+.growth-stages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+.gs-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem}
+.gs-stage{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;font-family:'JetBrains Mono',monospace;margin-bottom:.3rem}
+.gs-title{font-size:.82rem;font-weight:700;color:#0f172a;margin-bottom:.3rem}
+.gs-metrics{display:flex;gap:.4rem;flex-wrap:wrap}
+.gs-chip{padding:2px 7px;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.15);border-radius:9999px;font-size:.63rem;font-weight:600;color:#4F46E5;font-family:'JetBrains Mono',monospace}
+.gs-card.active{border-color:rgba(79,70,229,.3);background:rgba(79,70,229,.04)}
+.gs-card.active .gs-stage{color:#4F46E5}
+.growth-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.gk-card{background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.15);border-radius:8px;padding:.6rem;text-align:center}
+.gk-val{font-size:.9rem;font-weight:700;color:#4F46E5;font-family:'Space Grotesk',sans-serif}
+.gk-lbl{font-size:.65rem;color:#94a3b8;margin-top:1px}
+
+.ticker-section{padding:1.2rem 0;background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;overflow:hidden}
+.ticker-wrap{overflow:hidden;position:relative}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,#fff,transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,#fff,transparent)}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:ticker 32s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:.5rem;padding:0 1.5rem;font-size:.82rem;font-weight:600;color:#64748b}
+.ticker-dot{width:5px;height:5px;border-radius:50%;background:#4F46E5;flex-shrink:0}
+
+.services-section{padding:6rem 0;background:#f8fafc}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:1rem}
+.section-title{font-size:clamp(2rem,3.5vw,2.8rem);margin-bottom:1rem}
+.section-lead{font-size:1.1rem;line-height:1.7;max-width:560px;margin-bottom:3.5rem}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.8rem;transition:all .3s}
+.card:hover{border-color:rgba(79,70,229,.3);box-shadow:0 12px 40px rgba(79,70,229,.1);transform:translateY(-4px)}
+.card-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(124,58,237,.08));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
+.card h3{font-size:1.05rem!important;margin-bottom:.6rem}
+.card p{font-size:.88rem!important;line-height:1.6}
+
+/* STAGES SECTION */
+.stages-section{padding:6rem 0;background:#fff}
+.stages-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3.5rem}
+.stage-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:2rem;position:relative;overflow:hidden}
+.stage-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4F46E5,#7C3AED)}
+.stage-num{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem}
+.stage-card h3{font-size:1.1rem!important;margin-bottom:.8rem}
+.stage-card p{font-size:.88rem!important;line-height:1.6;margin-bottom:1rem}
+.stage-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.stage-tag{padding:3px 10px;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.15);border-radius:9999px;font-size:.72rem;font-weight:600;color:#4F46E5}
+
+.faq-section{padding:6rem 0;background:#f8fafc}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:900px;margin:3rem auto 0}
+.faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;cursor:pointer;gap:1rem}
+.faq-q span{font-size:.9rem;font-weight:600;color:#0f172a;line-height:1.4}
+.faq-q svg{width:16px;height:16px;flex-shrink:0;color:#94a3b8;transition:transform .3s}
+.faq-item.open .faq-q svg{transform:rotate(45deg);color:#4F46E5}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:.2rem 1.3rem 1.1rem;font-size:.85rem!important;line-height:1.6;color:#64748b!important}
+
+.cta-section{padding:7rem 0;background:#f8fafc;text-align:center;border-top:1px solid #e2e8f0;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.08),transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1}
+.cta-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.25);border-radius:9999px;padding:5px 14px;font-size:.78rem;font-weight:600;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:1.5rem}
+.cta-section h2{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:1rem}
+.cta-section p{font-size:1.1rem;max-width:520px;margin:0 auto 2.5rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .growth-stages { grid-template-columns: 1fr !important; }
+  .growth-kpis { grid-template-columns: 1fr 1fr !important; }
+  .cards-grid { grid-template-columns: 1fr !important; }
+  .stages-grid { grid-template-columns: 1fr !important; }
+  .faq-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 480px) {
+  .growth-kpis { grid-template-columns: 1fr !important; }
+}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="Startups & Scale-ups Marketing | HIcentrik" />
+    <meta property="og:description" content="Startup and scaleup marketing by HIcentrik. Lean, high-velocity growth strategies for funded startups ready to dominate their market." />
+    <meta property="og:url" content="https://hicentrik.com/startups-scaleups" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="Startups & Scale-ups Marketing | HIcentrik" />
+    <meta name="twitter:description" content="Startup and scaleup marketing by HIcentrik. Lean, high-velocity growth strategies for funded startups ready to dominate their market." />
+    <link rel="canonical" href="https://hicentrik.com/startups-scaleups" />
+</head>
+<body>
+<div id="sp"></div>
+<nav id="nav"><div id="nav-placeholder"></div></nav>
+<script src="nav.js"></script>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow">⚡ Startups & Scale-ups Marketing</div>
+        <h1>Go from Zero to <span class="accent-g">Traction, Fast.</span></h1>
+        <p class="hero-lead">Whether you're pre-revenue or post-Series A — HIcentrik builds growth marketing systems that match your stage, budget, and ambition. We've helped 50+ startups find their first 1,000 customers and scale to ₹10Cr+ ARR.</p>
+        <div class="hero-btns">
+          <a href="contact.html" class="btn-primary">Get Startup Strategy →</a>
+          <a href="case-studies.html" class="btn-secondary">View Case Studies</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-val">50+</div><div class="stat-lbl">Startups scaled</div></div>
+          <div class="stat-item"><div class="stat-val">6 mo</div><div class="stat-lbl">Avg to first 1K customers</div></div>
+          <div class="stat-item"><div class="stat-val">₹10Cr</div><div class="stat-lbl">ARR reached by clients</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-widget">
+          <div class="widget-header">
+            <div class="widget-dot" style="background:#ef4444"></div>
+            <div class="widget-dot" style="background:#f59e0b"></div>
+            <div class="widget-dot" style="background:#10b981"></div>
+            <span class="widget-title">startup_growth_tracker.v2</span>
+          </div>
+          <div class="widget-body">
+            <div class="growth-label">Stage-Based Growth Engine</div>
+            <div class="growth-stages">
+              <div class="gs-card">
+                <div class="gs-stage">Stage 1</div>
+                <div class="gs-title">0 → ₹10L MRR</div>
+                <div class="gs-metrics">
+                  <span class="gs-chip">Brand Positioning</span>
+                  <span class="gs-chip">ICP Clarity</span>
+                  <span class="gs-chip">First Channels</span>
+                </div>
+              </div>
+              <div class="gs-card active">
+                <div class="gs-stage">Stage 2 ← CURRENT</div>
+                <div class="gs-title">₹10L → ₹1Cr MRR</div>
+                <div class="gs-metrics">
+                  <span class="gs-chip">Paid Scale</span>
+                  <span class="gs-chip">SEO Engine</span>
+                  <span class="gs-chip">Retention</span>
+                </div>
+              </div>
+              <div class="gs-card">
+                <div class="gs-stage">Stage 3</div>
+                <div class="gs-title">₹1Cr → ₹10Cr MRR</div>
+                <div class="gs-metrics">
+                  <span class="gs-chip">PLG Loops</span>
+                  <span class="gs-chip">ABM</span>
+                  <span class="gs-chip">Brand Equity</span>
+                </div>
+              </div>
+              <div class="gs-card">
+                <div class="gs-stage">Stage 4</div>
+                <div class="gs-title">₹10Cr+ Scale</div>
+                <div class="gs-metrics">
+                  <span class="gs-chip">Multi-market</span>
+                  <span class="gs-chip">Category Lead</span>
+                </div>
+              </div>
+            </div>
+            <div class="growth-kpis">
+              <div class="gk-card"><div class="gk-val">₹84L</div><div class="gk-lbl">MRR This Month</div></div>
+              <div class="gk-card"><div class="gk-val">+31%</div><div class="gk-lbl">MoM Growth</div></div>
+              <div class="gk-card"><div class="gk-val">2.4×</div><div class="gk-lbl">CAC Payback</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-section">
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span>Go-to-Market Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Product-Led Growth</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Startup Branding</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>User Acquisition</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Growth Experiments</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Investor Positioning</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CAC Optimisation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Series A Ready</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Community-Led Growth</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>ARR Acceleration</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Go-to-Market Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Product-Led Growth</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Startup Branding</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>User Acquisition</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Growth Experiments</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Investor Positioning</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CAC Optimisation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Series A Ready</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Community-Led Growth</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>ARR Acceleration</span>
+    </div>
+  </div>
+</div>
+
+<section class="services-section">
+  <div class="container">
+    <div class="sa"><div class="section-label">Our Services</div></div>
+    <div class="sa"><h2 class="section-title">Marketing Built for Startup Speed</h2></div>
+    <div class="sa"><p class="section-lead">No bloated retainers. No generic playbooks. Just focused growth work matched to your current stage.</p></div>
+    <div class="cards-grid">
+      <div class="card sa" data-delay="1">
+        <div class="card-icon">🗺️</div>
+        <h3>Go-to-Market Strategy</h3>
+        <p>ICP definition, positioning, channel selection, and launch playbook — built in weeks, not months. From zero to first paying customers.</p>
+      </div>
+      <div class="card sa" data-delay="2">
+        <div class="card-icon">⚡</div>
+        <h3>Growth Experiments</h3>
+        <p>Rapid experimentation across channels, offers, and audiences. We run 8–12 experiments per month to find what moves the needle — then scale it.</p>
+      </div>
+      <div class="card sa" data-delay="3">
+        <div class="card-icon">🎯</div>
+        <h3>Paid Acquisition & CAC Optimisation</h3>
+        <p>Performance campaigns on Google, Meta, and LinkedIn built to lower CAC and improve payback period — with attribution wired from day one.</p>
+      </div>
+      <div class="card sa" data-delay="1">
+        <div class="card-icon">✍️</div>
+        <h3>Content-Led & SEO Growth</h3>
+        <p>Thought leadership, SEO content strategy, and distribution that builds organic pipeline and reduces dependence on paid acquisition over time.</p>
+      </div>
+      <div class="card sa" data-delay="2">
+        <div class="card-icon">🏷️</div>
+        <h3>Brand & Positioning</h3>
+        <p>Startup brand identity, messaging framework, pitch deck narrative, and website that communicates your value instantly to customers and investors.</p>
+      </div>
+      <div class="card sa" data-delay="3">
+        <div class="card-icon">📊</div>
+        <h3>Growth Analytics & Reporting</h3>
+        <p>Full-funnel measurement setup — from first touch to revenue — with weekly growth reviews, cohort analysis, and investor-ready metrics dashboards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section class="stages-section">
+  <div class="container">
+    <div class="sa" style="text-align:center"><div class="section-label">Stage-Matched Approach</div></div>
+    <div class="sa" style="text-align:center"><h2 class="section-title">We Work Where You Are</h2></div>
+    <div class="sa" style="text-align:center;margin-bottom:0"><p style="max-width:540px;margin:0 auto">Different growth stages need different strategies. We adapt our approach to match your current ARR, team size, and growth goal.</p></div>
+    <div class="stages-grid">
+      <div class="stage-card sa" data-delay="1">
+        <div class="stage-num">Stage 01 — Pre-Revenue to ₹10L MRR</div>
+        <h3>Find Product-Market Fit & First Customers</h3>
+        <p>Validate messaging, identify your highest-value customer segment, and run rapid acquisition experiments to hit your first 100–500 customers efficiently.</p>
+        <div class="stage-tags">
+          <span class="stage-tag">ICP Definition</span>
+          <span class="stage-tag">Landing Page Optimisation</span>
+          <span class="stage-tag">Channel Testing</span>
+          <span class="stage-tag">Founder Brand</span>
+        </div>
+      </div>
+      <div class="stage-card sa" data-delay="2">
+        <div class="stage-num">Stage 02 — ₹10L to ₹1Cr MRR</div>
+        <h3>Scale What's Working, Systematise Growth</h3>
+        <p>Double down on your best acquisition channels, build repeatable content and SEO engines, and set up retention loops to improve LTV and reduce churn.</p>
+        <div class="stage-tags">
+          <span class="stage-tag">Paid Scale</span>
+          <span class="stage-tag">SEO Engine</span>
+          <span class="stage-tag">Email Nurture</span>
+          <span class="stage-tag">Referral Loops</span>
+        </div>
+      </div>
+      <div class="stage-card sa" data-delay="1">
+        <div class="stage-num">Stage 03 — ₹1Cr to ₹10Cr MRR</div>
+        <h3>Category Leadership & Multi-Channel Scale</h3>
+        <p>Build brand moats, launch account-based marketing for enterprise segments, develop community and PLG loops, and position for Series A/B fundraising narrative.</p>
+        <div class="stage-tags">
+          <span class="stage-tag">ABM</span>
+          <span class="stage-tag">Community</span>
+          <span class="stage-tag">Brand Equity</span>
+          <span class="stage-tag">Investor PR</span>
+        </div>
+      </div>
+      <div class="stage-card sa" data-delay="2">
+        <div class="stage-num">Stage 04 — ₹10Cr+ Scale</div>
+        <h3>Market Expansion & Category Dominance</h3>
+        <p>Multi-geography expansion, enterprise sales enablement, analyst and media relations, and brand campaigns that cement category leadership at scale.</p>
+        <div class="stage-tags">
+          <span class="stage-tag">Market Expansion</span>
+          <span class="stage-tag">Enterprise GTM</span>
+          <span class="stage-tag">Category Marketing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="container">
+    <div class="sa" style="text-align:center"><div class="section-label">FAQ</div></div>
+    <div class="sa" style="text-align:center"><h2 class="section-title">Common Questions</h2></div>
+    <div class="faq-grid">
+      <div class="faq-item sa" data-delay="1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Do you work with pre-revenue startups?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a"><p>Yes. We work with founders from day zero — helping with positioning, go-to-market strategy, and first customer acquisition. We offer lean engagements designed for pre-revenue budgets.</p></div>
+      </div>
+      <div class="faq-item sa" data-delay="2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What makes you different from a typical agency?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a"><p>We work like a growth partner, not a vendor. You get senior-level strategy and execution — no account managers passing briefs. We align on revenue and growth metrics, not just campaign deliverables.</p></div>
+      </div>
+      <div class="faq-item sa" data-delay="1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Can you help us prepare for fundraising?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a"><p>Yes. We help startups build the marketing narrative for investor decks, build media presence, generate the growth metrics investors want to see, and position the company as a category leader.</p></div>
+      </div>
+      <div class="faq-item sa" data-delay="2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Do you offer equity-based arrangements?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a"><p>For select early-stage startups where there's strong alignment, we do consider hybrid retainer + equity structures. This is evaluated case-by-case based on the founding team, sector, and traction stage.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="sa"><div class="cta-tag">⚡ Startup Growth Partner</div></div>
+    <div class="sa"><h2>Ready to Build Your Growth Engine?</h2></div>
+    <div class="sa"><p>Book a free 45-minute growth strategy session. We'll map your current stage, identify your highest-leverage growth opportunities, and show you what a 90-day plan looks like.</p></div>
+    <div class="cta-btns sa">
+      <a href="contact.html" class="btn-primary">Book Strategy Session →</a>
+      <a href="case-studies.html" class="btn-secondary">See Startup Results</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="footer.js"></script>
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+function toggleFaq(btn){var item=btn.closest('.faq-item');var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+document.getElementById('mobileBtn')&&document.getElementById('mobileBtn').addEventListener('click',()=>{var m=document.getElementById('mobileMenu');if(m)m.style.display=m.style.display==='flex'?'none':'flex';});
+</script>
+</body>
+</html>

@@ -1,0 +1,1060 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="SaaS and tech marketing by HIcentrik. Product-led growth, B2B demand generation, and content strategies that turn signups into paying customers." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SaaS & Tech Marketing | HIcentrik — HI + AI Marketing</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+:root{--green:#10B981;--teal:#0D9488;--blue:#4F46E5;--violet:#7C3AED;--orange:#F97316;--white:#0F172A;--muted:rgba(15,23,42,0.52);--border:rgba(15,23,42,0.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#0F172A;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4F46E5,#7C3AED,#10B981);z-index:9999}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease}
+#nav.scrolled{background:rgba(255,255,255,.97)!important;border-bottom:1px solid rgba(15,23,42,.07)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;gap:0;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s ease;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}
+.mega-grid-2{grid-template-columns:1fr 1fr}
+.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(16,185,129,.05),rgba(13,148,136,.04));border:1px solid rgba(16,185,129,.15);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#10B981;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+/* BUTTONS */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0F172A;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(79,70,229,.4);background:rgba(79,70,229,.05)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(255,255,255,.2);border-radius:9999px;padding:13px 30px;color:#fff;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(0,0,0,.04)}
+/* SCROLL ANIM */
+.sa{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}.sa[data-delay="5"]{transition-delay:.5s}
+/* COMMON */
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#4F46E5,#6D28D9);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-tag.blue{background:linear-gradient(135deg,#4F46E5,#7C3AED)}
+.section-tag.green{background:linear-gradient(135deg,#10B981,#0D9488)}
+.section-tag.orange{background:linear-gradient(135deg,#F97316,#DC2626)}
+.section-tag.teal{background:linear-gradient(135deg,#0D9488,#0891B2)}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem}
+.section-header p{color:var(--muted);font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.75}
+.gradient-text{background:linear-gradient(135deg,#10B981,#0D9488,#4F46E5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gradient-green{background:linear-gradient(135deg,#10B981,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(16,185,129,.06),rgba(13,148,136,.06),rgba(79,70,229,.06));border-top:1px solid rgba(16,185,129,.12);border-bottom:1px solid rgba(13,148,136,.12);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:rgba(15,23,42,.4);letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#10B981,#0D9488);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* HERO */
+.hero-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 70% 55% at 10% 20%,rgba(16,185,129,.08) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 90% 75%,rgba(13,148,136,.07) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 50% 95%,rgba(79,70,229,.05) 0%,transparent 60%),#fff}
+.hero-dot-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(16,185,129,.07) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+.hero-content{position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:900px){.hero-content{grid-template-columns:1fr;gap:2.5rem}}
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(13,148,136,.08));border:1px solid rgba(16,185,129,.2);border-radius:9999px;padding:6px 14px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#059669;font-family:'JetBrains Mono',monospace;margin-bottom:1.5rem}
+.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:.97;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0F172A}
+.hero-sub{font-size:1.1rem;color:rgba(15,23,42,.6);max-width:500px;line-height:1.75;margin-bottom:2rem}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(15,23,42,.07);border-radius:14px;overflow:hidden;margin-bottom:2rem}
+.hero-metric{background:#fff;padding:1.25rem 1rem;text-align:center}
+.hero-metric-val{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,#10B981,#0D9488);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-metric-label{font-size:.68rem;color:rgba(15,23,42,.45);margin-top:3px;letter-spacing:.02em}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+/* HERO RIGHT - PLG MEME CARD */
+.hero-right{}
+.plg-card{background:#0F172A;border-radius:20px;padding:1.75rem;font-family:'JetBrains Mono',monospace;border:1px solid rgba(16,185,129,.2);box-shadow:0 20px 60px rgba(0,0,0,.15),0 0 0 1px rgba(16,185,129,.08) inset;position:relative;overflow:hidden}
+.plg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#10B981,#0D9488,#4F46E5)}
+.plg-card-header{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem}
+.plg-dots{display:flex;gap:6px}
+.plg-dot{width:11px;height:11px;border-radius:50%}
+.plg-dot-r{background:#EF4444}.plg-dot-y{background:#F59E0B}.plg-dot-g{background:#10B981}
+.plg-title{font-size:.75rem;color:rgba(255,255,255,.3);margin-left:auto}
+.plg-line{font-size:.8rem;line-height:2;color:rgba(255,255,255,.7)}
+.plg-green{color:#34D399}.plg-teal{color:#67E8F9}.plg-yellow{color:#FDE68A}.plg-dim{color:rgba(255,255,255,.3)}
+.plg-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.25);border-radius:6px;padding:3px 10px;font-size:.72rem;color:#34D399;margin-top:.75rem}
+.plg-badge-dot{width:6px;height:6px;border-radius:50%;background:#10B981;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.meme-bubble{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;margin-top:1rem;font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.6}
+.meme-bubble strong{color:rgba(255,255,255,.8)}
+/* SECTION PADS */
+section{padding:5rem 0}
+/* PROBLEM SECTION */
+.problem-section{background:linear-gradient(180deg,#fff 0%,rgba(16,185,129,.03) 50%,#fff 100%)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem}
+@media(max-width:768px){.pain-grid{grid-template-columns:1fr}}
+.pain-card{background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:1.75rem;position:relative;overflow:hidden}
+.pain-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#EF4444,#F97316)}
+.pain-emoji{font-size:2rem;margin-bottom:.75rem}
+.pain-title{font-size:1.05rem;font-weight:700;color:#0F172A;margin-bottom:.5rem}
+.pain-desc{font-size:.88rem;color:rgba(15,23,42,.55);line-height:1.6}
+/* GROWTH TOGGLE */
+.growth-toggle-wrap{background:linear-gradient(135deg,rgba(16,185,129,.05),rgba(13,148,136,.04));border:1px solid rgba(16,185,129,.15);border-radius:20px;padding:2rem;max-width:780px;margin:0 auto}
+.toggle-tabs{display:flex;gap:4px;background:rgba(15,23,42,.05);border-radius:10px;padding:4px;margin-bottom:1.75rem;width:fit-content}
+.toggle-tab{padding:8px 20px;border-radius:7px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;background:transparent;font-family:inherit;color:rgba(15,23,42,.5)}
+.toggle-tab.active{background:#fff;color:#0F172A;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.growth-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:640px){.growth-metrics{grid-template-columns:repeat(2,1fr)}}
+.g-metric{text-align:center;padding:1rem}
+.g-metric-val{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;line-height:1;margin-bottom:.4rem;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.g-metric-val.red{color:#EF4444}.g-metric-val.green{color:#10B981}
+.g-metric-label{font-size:.72rem;color:rgba(15,23,42,.45);letter-spacing:.03em}
+/* SERVICES */
+.services-section{background:#fff}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}}
+.svc-card{border:1px solid rgba(15,23,42,.07);border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden;background:#fff}
+.svc-card:hover{border-color:rgba(16,185,129,.3);box-shadow:0 8px 32px rgba(16,185,129,.1);transform:translateY(-4px)}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--svc-color,linear-gradient(90deg,#10B981,#0D9488));opacity:.6;transition:opacity .3s}
+.svc-card:hover::before{opacity:1}
+.svc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15)}
+.svc-title{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#0F172A;margin-bottom:.6rem;letter-spacing:-.02em}
+.svc-desc{font-size:.875rem;color:rgba(15,23,42,.55);line-height:1.65;margin-bottom:1.25rem}
+.svc-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,.08);border-radius:6px;padding:3px 9px;font-size:.7rem;font-weight:600;color:#059669;font-family:'JetBrains Mono',monospace}
+/* PLG FUNNEL SECTION */
+.funnel-section{background:linear-gradient(180deg,rgba(16,185,129,.03) 0%,rgba(13,148,136,.02) 100%)}
+.funnel-wrap{max-width:900px;margin:0 auto}
+.funnel-stages{display:flex;flex-direction:column;gap:0}
+.funnel-stage{position:relative;cursor:pointer}
+.funnel-bar{border-radius:12px;padding:1.5rem 2rem;margin:0 auto;transition:all .3s;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.funnel-bar:hover{filter:brightness(1.05)}
+.funnel-label{font-weight:700;font-size:1rem;color:#fff}
+.funnel-sub{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:2px}
+.funnel-pct{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;color:#fff;white-space:nowrap}
+.funnel-connector{height:10px;width:2px;background:rgba(15,23,42,.1);margin:0 auto}
+.funnel-tooltip{background:#0F172A;color:#fff;border-radius:10px;padding:.75rem 1rem;font-size:.8rem;line-height:1.5;margin-top:.5rem;display:none;border:1px solid rgba(16,185,129,.2)}
+.funnel-stage.open .funnel-tooltip{display:block}
+/* PROOF SECTION */
+.proof-section{background:#0F172A;padding:5rem 0}
+.proof-section .section-header h2{color:#fff}
+.proof-section .section-header p{color:rgba(255,255,255,.5)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:900px){.proof-grid{grid-template-columns:1fr}}
+.proof-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;transition:border-color .3s}
+.proof-card:hover{border-color:rgba(16,185,129,.3)}
+.proof-company{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.proof-company-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.proof-company-name{font-weight:700;font-size:.9rem;color:#fff}
+.proof-company-type{font-size:.72rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace}
+.proof-quote{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:1.25rem;font-style:italic}
+.proof-stats{display:flex;gap:1.25rem;flex-wrap:wrap}
+.proof-stat{text-align:left}
+.proof-stat-val{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:#34D399}
+.proof-stat-label{font-size:.68rem;color:rgba(255,255,255,.35);margin-top:1px}
+/* CHALLENGE PICKER */
+.picker-section{background:#fff;padding:5rem 0}
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+@media(max-width:900px){.stack-grid{grid-template-columns:repeat(2,1fr)}}
+.stack-tile{border:1.5px solid rgba(15,23,42,.08);border-radius:14px;padding:1.25rem;cursor:pointer;transition:all .25s;text-align:center;user-select:none}
+.stack-tile:hover{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.03)}
+.stack-tile.selected{border-color:#10B981;background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(13,148,136,.06));box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+.stack-tile-icon{font-size:1.75rem;margin-bottom:.6rem}
+.stack-tile-label{font-size:.85rem;font-weight:600;color:#0F172A}
+.stack-tile-sub{font-size:.72rem;color:rgba(15,23,42,.45);margin-top:2px}
+.picker-result{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(13,148,136,.06));border:1px solid rgba(16,185,129,.2);border-radius:16px;padding:1.75rem;display:none;margin-top:1rem}
+.picker-result.show{display:block}
+.picker-result-title{font-weight:700;font-size:1.05rem;color:#059669;margin-bottom:.75rem}
+.picker-services{display:flex;flex-wrap:wrap;gap:.6rem}
+.picker-svc{background:#fff;border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:6px 14px;font-size:.82rem;font-weight:600;color:#0F172A}
+/* PROCESS */
+.process-section{background:linear-gradient(135deg,rgba(16,185,129,.03),rgba(79,70,229,.03))}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;position:relative}
+@media(max-width:900px){.process-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.process-steps{grid-template-columns:1fr}}
+.process-connector{position:absolute;top:40px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#10B981,#0D9488,#4F46E5);z-index:0;border-radius:2px}
+@media(max-width:900px){.process-connector{display:none}}
+.process-step{background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:16px;padding:1.5rem 1.25rem;text-align:center;position:relative;z-index:1;transition:box-shadow .3s}
+.process-step:hover{box-shadow:0 8px 24px rgba(16,185,129,.1)}
+.process-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#10B981,#0D9488);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;color:#fff;margin:0 auto 1rem}
+.process-title{font-weight:700;font-size:.9rem;color:#0F172A;margin-bottom:.4rem}
+.process-desc{font-size:.78rem;color:rgba(15,23,42,.5);line-height:1.5}
+/* MEME INTERLUDE */
+.meme-section{background:#F0FDF4;padding:4rem 0;border-top:1px solid rgba(16,185,129,.1);border-bottom:1px solid rgba(16,185,129,.1)}
+.meme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:768px){.meme-grid{grid-template-columns:1fr}}
+.meme-card{background:#fff;border-radius:16px;padding:1.75rem;border:1px solid rgba(16,185,129,.12);text-align:center}
+.meme-card-emoji{font-size:2.5rem;margin-bottom:.75rem}
+.meme-card-top{font-size:.82rem;font-weight:700;color:rgba(15,23,42,.45);letter-spacing:.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem}
+.meme-card-text{font-size:1rem;font-weight:700;color:#0F172A;line-height:1.4}
+.meme-card-sub{font-size:.8rem;color:rgba(15,23,42,.45);margin-top:.4rem}
+/* STARTUP QUIZ SECTION */
+.quiz-section{background:#fff;padding:5rem 0}
+.quiz-card{max-width:680px;margin:0 auto;background:linear-gradient(135deg,rgba(16,185,129,.04),rgba(13,148,136,.03));border:1px solid rgba(16,185,129,.15);border-radius:24px;padding:2.5rem;position:relative;overflow:hidden}
+.quiz-card::before{content:'🚀';position:absolute;right:2rem;top:2rem;font-size:3rem;opacity:.12}
+.quiz-progress{height:4px;background:rgba(15,23,42,.06);border-radius:4px;margin-bottom:1.75rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,#10B981,#0D9488);border-radius:4px;transition:width .4s ease}
+.quiz-q{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;color:#0F172A;margin-bottom:1.25rem;line-height:1.3;letter-spacing:-.02em}
+.quiz-options{display:flex;flex-direction:column;gap:.6rem}
+.quiz-opt{display:flex;align-items:center;gap:12px;padding:.9rem 1.25rem;border:1.5px solid rgba(15,23,42,.08);border-radius:12px;cursor:pointer;transition:all .2s;font-size:.9rem;font-weight:500;color:#0F172A;background:#fff}
+.quiz-opt:hover{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.04)}
+.quiz-opt.selected{border-color:#10B981;background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(13,148,136,.06));color:#059669}
+.quiz-opt-icon{font-size:1.1rem;width:28px;text-align:center;flex-shrink:0}
+.quiz-nav{display:flex;gap:1rem;margin-top:1.5rem;justify-content:space-between;align-items:center}
+.quiz-counter{font-size:.8rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace}
+.quiz-result{text-align:center;display:none}
+.quiz-result.show{display:block}
+.quiz-result-emoji{font-size:3.5rem;margin-bottom:.75rem}
+.quiz-result-title{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:#0F172A;margin-bottom:.75rem;letter-spacing:-.03em}
+.quiz-result-text{font-size:.95rem;color:rgba(15,23,42,.55);line-height:1.7;margin-bottom:1.5rem}
+.quiz-result-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(13,148,136,.08));border:1px solid rgba(16,185,129,.2);border-radius:9999px;padding:8px 18px;font-size:.82rem;font-weight:700;color:#059669;margin-bottom:1.5rem;font-family:'JetBrains Mono',monospace}
+/* CTA */
+.cta-section{background:linear-gradient(135deg,#0F172A 0%,#1a2744 50%,#0F172A 100%);padding:6rem 0;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(16,185,129,.15) 0%,transparent 70%);pointer-events:none}
+.cta-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;letter-spacing:-.04em;margin-bottom:1rem;line-height:1.1}
+.cta-section p{font-size:1.1rem;color:rgba(255,255,255,.55);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-trust{display:flex;align-items:center;gap:1.5rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.cta-trust-item{display:flex;align-items:center;gap:6px;font-size:.8rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace}
+.cta-trust-dot{width:5px;height:5px;border-radius:50%;background:#10B981;flex-shrink:0}
+/* FOOTER */
+footer{background:#0A0F1E;padding:4rem 0 2rem;border-top:1px solid rgba(255,255,255,.05)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand .nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.footer-brand .nav-logo-text .centrik{color:rgba(255,255,255,.55)}
+.footer-tagline{font-size:.85rem;color:rgba(255,255,255,.35);margin-top:.75rem;line-height:1.6;max-width:260px}
+.footer-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);font-family:'JetBrains Mono',monospace;margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-link{font-size:.85rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .15s}
+.footer-link:hover{color:rgba(255,255,255,.85)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.25)}
+.footer-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.2);border-radius:9999px;padding:4px 12px;font-size:.7rem;font-weight:700;color:#34D399;font-family:'JetBrains Mono',monospace}
+/* RESPONSIVE */
+@media(max-width:768px){
+  section{padding:3.5rem 0}
+  .hero-h1{font-size:clamp(2.4rem,9vw,3.5rem)}
+  .hero-metrics{grid-template-columns:repeat(3,1fr)}
+}
+
+/* --- Light Mode --- */
+body{background:#f8fafc!important;color:#1e293b!important}
+#nav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+.nav-logo-text .hi{color:#0f172a!important}
+.nav-item>button{color:#475569!important}
+.nav-item:hover>button{color:#0f172a!important;background:rgba(0,0,0,.05)!important}
+.mega-drop{background:#fff!important;border-color:rgba(0,0,0,.09)!important;box-shadow:0 20px 60px rgba(0,0,0,.1)!important}
+.mega-col-label{color:#94a3b8!important;border-bottom-color:rgba(0,0,0,.05)!important}
+.mega-link{color:#475569!important}
+.mega-link:hover{background:rgba(0,0,0,.04)!important;color:#0f172a!important}
+.mega-link-title{color:#0f172a!important}
+.mega-link-desc{color:#94a3b8!important}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.07),rgba(124,58,237,.07))!important}
+.mega-featured-text{color:#64748b!important}
+.mobile-menu-btn{border-color:rgba(0,0,0,.15)!important;color:#0f172a!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.footer-logo-text .hi{color:#0f172a!important}
+.footer-tagline{color:#64748b!important}
+.footer-social-btn{background:rgba(0,0,0,.04)!important;border-color:#e2e8f0!important}
+.footer-col-title{color:#94a3b8!important}
+.footer-link{color:#64748b!important}
+.footer-contact-item{color:#64748b!important}
+
+p{color:#64748b!important}
+.hero-sub{color:#64748b!important}
+.hero-eyebrow{opacity:.85}
+.hero-stat-label{color:#94a3b8!important}
+.section-tag{opacity:.9}
+.service-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.service-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.06)!important}
+.ba-section{background:#f1f5f9!important}
+.ba-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.ba-metric-name{color:#64748b!important}
+.ba-metric-sub{color:#94a3b8!important}
+.ba-toggle{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.ba-btn:not(.active){color:#64748b!important}
+.challenge-section{background:#f8fafc!important}
+.challenge-tile{background:#fff!important;border:1px solid #e2e8f0!important}
+.challenge-tile h4{color:#0f172a!important}
+.challenge-tile p{color:#64748b!important}
+.challenge-answer{background:#f8fafc!important}
+.challenge-answer p{color:#475569!important}
+.proof-section{background:#f1f5f9!important}
+.case-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.case-metric{background:#f8fafc!important}
+.case-metric-label{color:#64748b!important}
+.quiz-section{background:#f8fafc!important}
+.quiz-q{color:#0f172a!important}
+.quiz-opt{background:#fff!important;border:1px solid #e2e8f0!important;color:#475569!important}
+.quiz-opt:hover{background:#f1f5f9!important;color:#0f172a!important}
+.quiz-result{background:#f1f5f9!important;border:1px solid #e2e8f0!important}
+.quiz-result h3{color:#0f172a!important}
+.quiz-result p{color:#64748b!important}
+.process-section{background:#f1f5f9!important}
+.timeline-content h4{color:#0f172a!important}
+.timeline-content p{color:#64748b!important}
+.ticker-item{color:#64748b!important}
+.cta-section{background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(79,70,229,.06),transparent 70%)!important}
+.cta-wrap h2{color:#0f172a!important}
+.cta-wrap p{color:#64748b!important}
+.cta-trust-item{color:#64748b!important}
+/* Hero widget light mode */
+.serp-mockup,.brand-preview,.content-calendar,.ideation-board,.ranking-viz{background:#fff!important;border-color:#e2e8f0!important}
+.serp-bar{background:#f1f5f9!important}
+.serp-bar-url,.serp-bar-lock{color:#475569!important}
+.serp-result.rank-2,.serp-result.rank-3{background:#f8fafc!important}
+.serp-title{color:#0f172a!important}
+.serp-desc{color:#64748b!important}
+.brand-type-row{background:#f1f5f9!important}
+.brand-logo-variant{background:#f1f5f9!important;color:#64748b!important}
+.cal-day-label{color:#94a3b8!important}
+.cal-cell.day{color:#94a3b8!important}
+.ib-card{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.ib-card-idea{color:#1e293b!important}
+.ib-card-hook{color:#64748b!important}
+.ib-metric{background:#f1f5f9!important}
+.ib-metric-label{color:#94a3b8!important}
+.content-type-chip{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.content-type-chip .label{color:#94a3b8!important}
+/* Growth loop / ranking viz */
+.loop-node{background:#f1f5f9!important;border-color:#e2e8f0!important;color:#0f172a!important}
+.loop-node.active{background:rgba(79,70,229,.08)!important}
+.rank-bar-bg{background:#e2e8f0!important}
+/* Meme / code cards */
+.meme-card{background:#f1f5f9!important;border-color:#e2e8f0!important;color:#0f172a!important}
+.meme-caption{color:#64748b!important}
+/* Misc dark overrides */
+.section h2,.section-center h2{color:#0f172a!important}
+.section p,.section-center p{color:#64748b!important}
+
+/* --- Heading Style Fix (match homepage) --- */
+h1,h2,h3,h4{
+  color:#0f172a!important;
+  font-family:'Space Grotesk',sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.04em!important;
+  line-height:1.1!important;
+}
+p{color:#64748b!important}
+.hero-sub{color:#64748b!important}
+.service-card p{color:#64748b!important}
+.case-card p{color:#64748b!important}
+.timeline-content p{color:#64748b!important}
+.cta-wrap p{color:#64748b!important}
+.quiz-result p{color:#64748b!important}
+/* Keep accent gradient text on hero spans */
+.hero h1 .accent{-webkit-text-fill-color:transparent!important}
+/* Keep stat numbers gradient */
+.hero-stat-num{-webkit-text-fill-color:transparent!important}
+.case-metric-val{-webkit-text-fill-color:transparent!important}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="SaaS & Tech Marketing | HIcentrik  HI + AI Marketing" />
+    <meta property="og:description" content="SaaS and tech marketing by HIcentrik. Product-led growth, B2B demand generation, and content strategies that turn signups into paying customers." />
+    <meta property="og:url" content="https://hicentrik.com/saas-tech" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="SaaS & Tech Marketing | HIcentrik  HI + AI Marketing" />
+    <meta name="twitter:description" content="SaaS and tech marketing by HIcentrik. Product-led growth, B2B demand generation, and content strategies that turn signups into paying customers." />
+    <link rel="canonical" href="https://hicentrik.com/saas-tech" />
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="sp"></div>
+
+<!-- NAV -->
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-dot-bg"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">🚀 SaaS & Tech Marketing</div>
+      <h1 class="hero-h1">
+        <span class="gradient-text">PLG Funnels</span><br>
+        that actually<br>
+        <span style="color:#0F172A">convert users.</span>
+      </h1>
+      <p class="hero-sub">Most SaaS companies build great products and terrible go-to-market. We fix the GTM. Product-led growth, developer marketing, and B2B demand gen — all in one stack.</p>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <div class="hero-metric-val">3.4x</div>
+          <div class="hero-metric-label">Avg. Trial Conversion Lift</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-val">-41%</div>
+          <div class="hero-metric-label">CAC Reduction</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-val">62d</div>
+          <div class="hero-metric-label">Avg. Time to First Win</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="contact.html" class="btn-primary">Audit My GTM Stack →</a>
+        <a href="#proof" class="btn-secondary">See Results</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="plg-card">
+        <div class="plg-card-header">
+          <div class="plg-dots">
+            <div class="plg-dot plg-dot-r"></div>
+            <div class="plg-dot plg-dot-y"></div>
+            <div class="plg-dot plg-dot-g"></div>
+          </div>
+          <div class="plg-title">gtm_playbook.sh</div>
+        </div>
+        <div class="plg-line"><span class="plg-green">✓</span> <span style="color:rgba(255,255,255,.45)">PLG funnel audit</span> <span class="plg-dim">completed</span></div>
+        <div class="plg-line"><span class="plg-green">✓</span> <span style="color:rgba(255,255,255,.45)">Onboarding friction</span> <span class="plg-teal">3 leaks fixed</span></div>
+        <div class="plg-line"><span class="plg-green">✓</span> <span style="color:rgba(255,255,255,.45)">ICP targeting</span> <span class="plg-dim">sharpened</span></div>
+        <div class="plg-line"><span class="plg-yellow">▶</span> <span style="color:rgba(255,255,255,.45)">Developer community</span> <span class="plg-teal">building...</span></div>
+        <div class="plg-line"><span class="plg-dim">○</span> <span class="plg-dim">Expansion revenue loops</span> <span class="plg-dim">queued</span></div>
+        <div class="plg-badge">
+          <div class="plg-badge-dot"></div>
+          MRR Growth: +$48K this quarter
+        </div>
+        <div class="meme-bubble">
+          <strong>Founder @ 3AM:</strong> "Why is our trial-to-paid rate 2%?"<br>
+          <strong>HIcentrik:</strong> "Because your onboarding has 12 steps and zero aha moments. Fixed."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item">PLG Funnel <span>◆</span></div>
+    <div class="ticker-item">Trial Conversion <span>◆</span></div>
+    <div class="ticker-item">Developer Marketing <span>◆</span></div>
+    <div class="ticker-item">B2B Demand Gen <span>◆</span></div>
+    <div class="ticker-item">SaaS SEO <span>◆</span></div>
+    <div class="ticker-item">Product-Led Growth <span>◆</span></div>
+    <div class="ticker-item">Community Building <span>◆</span></div>
+    <div class="ticker-item">Expansion Revenue <span>◆</span></div>
+    <div class="ticker-item">ICP Targeting <span>◆</span></div>
+    <div class="ticker-item">Category Creation <span>◆</span></div>
+    <div class="ticker-item">PLG Funnel <span>◆</span></div>
+    <div class="ticker-item">Trial Conversion <span>◆</span></div>
+    <div class="ticker-item">Developer Marketing <span>◆</span></div>
+    <div class="ticker-item">B2B Demand Gen <span>◆</span></div>
+    <div class="ticker-item">SaaS SEO <span>◆</span></div>
+    <div class="ticker-item">Product-Led Growth <span>◆</span></div>
+    <div class="ticker-item">Community Building <span>◆</span></div>
+    <div class="ticker-item">Expansion Revenue <span>◆</span></div>
+    <div class="ticker-item">ICP Targeting <span>◆</span></div>
+    <div class="ticker-item">Category Creation <span>◆</span></div>
+  </div>
+</div>
+
+<!-- MEME INTERLUDE — Relatable SaaS Founder Pain -->
+<section class="meme-section">
+  <div class="section-wrap">
+    <div style="text-align:center;margin-bottom:2rem">
+      <div class="section-tag">🤡 Real Talk</div>
+      <h2 class="section-header" style="margin-bottom:0"><span style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-.04em;color:#0F172A">Every SaaS Founder's Journey</span></h2>
+    </div>
+    <div class="meme-grid">
+      <div class="meme-card sa">
+        <div class="meme-card-emoji">😎</div>
+        <div class="meme-card-top">Month 1</div>
+        <div class="meme-card-text">"We'll grow organically. Our product speaks for itself."</div>
+        <div class="meme-card-sub">*crickets from the market*</div>
+      </div>
+      <div class="meme-card sa" data-delay="2">
+        <div class="meme-card-emoji">😤</div>
+        <div class="meme-card-top">Month 6</div>
+        <div class="meme-card-text">"We hired a growth hacker on Upwork. CAC is now $3,000."</div>
+        <div class="meme-card-sub">*VC starts asking questions*</div>
+      </div>
+      <div class="meme-card sa" data-delay="4">
+        <div class="meme-card-emoji">🚀</div>
+        <div class="meme-card-top">With HIcentrik</div>
+        <div class="meme-card-text">"Trial-to-paid hit 18%. Board is happy. VC stopped texting."</div>
+        <div class="meme-card-sub">*finally sleeping 6 hours*</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM SECTION — Before/After -->
+<section class="problem-section">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag orange">⚠️ The GTM Gap</div>
+      <h2>Great products die from<br><span class="gradient-text">terrible go-to-market</span></h2>
+      <p>Seed to Series A, most SaaS startups lose 18 months to GTM mistakes that cost 10x more to fix later. Here's what we see repeatedly.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card sa" data-delay="1">
+        <div class="pain-emoji">🕳️</div>
+        <div class="pain-title">The Activation Black Hole</div>
+        <div class="pain-desc">Users sign up, do nothing, churn. Your onboarding has a 12-step wizard and zero moments of delight. First week retention is under 30%.</div>
+      </div>
+      <div class="pain-card sa" data-delay="2">
+        <div class="pain-emoji">🎯</div>
+        <div class="pain-title">ICP Confusion Syndrome</div>
+        <div class="pain-desc">You're targeting "SMBs" and "enterprises" simultaneously. Your messaging resonates with nobody. Sales cycles are 4 months for $199/month deals.</div>
+      </div>
+      <div class="pain-card sa" data-delay="3">
+        <div class="pain-emoji">📉</div>
+        <div class="pain-title">Content Without Compounding</div>
+        <div class="pain-desc">Publishing blog posts that rank on page 8. Zero developer trust. Competitors dominate comparison keywords. Your content is not an asset, it's a cost.</div>
+      </div>
+    </div>
+
+    <!-- Before / After Toggle -->
+    <div class="growth-toggle-wrap sa">
+      <div style="text-align:center;margin-bottom:1.25rem">
+        <div class="section-tag teal" style="margin-bottom:.75rem">📊 The HIcentrik Effect</div>
+        <div style="font-size:.85rem;color:rgba(15,23,42,.5)">Toggle to see what changes in 90 days</div>
+      </div>
+      <div class="toggle-tabs">
+        <button class="toggle-tab active" id="tab-before" onclick="toggleGrowth('before')">Without HIcentrik</button>
+        <button class="toggle-tab" id="tab-after" onclick="toggleGrowth('after')">With HIcentrik</button>
+      </div>
+      <div class="growth-metrics">
+        <div class="g-metric">
+          <div class="g-metric-val red" id="gm1">2.1%</div>
+          <div class="g-metric-label">Trial → Paid Rate</div>
+        </div>
+        <div class="g-metric">
+          <div class="g-metric-val red" id="gm2">$2,400</div>
+          <div class="g-metric-label">Blended CAC</div>
+        </div>
+        <div class="g-metric">
+          <div class="g-metric-val red" id="gm3">28%</div>
+          <div class="g-metric-label">Week-1 Retention</div>
+        </div>
+        <div class="g-metric">
+          <div class="g-metric-val red" id="gm4">0.8x</div>
+          <div class="g-metric-label">NRR (Net Revenue Ret.)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag">🛠️ Our SaaS Arsenal</div>
+      <h2>Every growth lever,<br><span class="gradient-text">purpose-built for SaaS</span></h2>
+      <p>We don't run generic playbooks. Every strategy is built around your funnel stage, competitive moat, and ideal customer profile.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card sa" style="--svc-color:linear-gradient(90deg,#10B981,#0D9488)" data-delay="1">
+        <div class="svc-icon">🔑</div>
+        <div class="svc-title">PLG Funnel Architecture</div>
+        <div class="svc-desc">Design onboarding flows that hit the aha moment in under 5 minutes. Remove friction, add delight, and watch trials convert themselves.</div>
+        <div class="svc-tag">↑ Activation</div>
+      </div>
+      <div class="svc-card sa" style="--svc-color:linear-gradient(90deg,#4F46E5,#7C3AED)" data-delay="2">
+        <div class="svc-icon">👨‍💻</div>
+        <div class="svc-title">Developer Marketing</div>
+        <div class="svc-desc">Technical content, API docs that don't suck, developer advocates, and community-driven growth. Win the bottom-up enterprise sale.</div>
+        <div class="svc-tag">↑ Dev Trust</div>
+      </div>
+      <div class="svc-card sa" style="--svc-color:linear-gradient(90deg,#F97316,#EF4444)" data-delay="3">
+        <div class="svc-icon">🎯</div>
+        <div class="svc-title">B2B Demand Generation</div>
+        <div class="svc-desc">ABM campaigns, multi-touch attribution, LinkedIn dark social strategy. Build a pipeline that doesn't rely on cold outbound alone.</div>
+        <div class="svc-tag">↑ Pipeline</div>
+      </div>
+      <div class="svc-card sa" style="--svc-color:linear-gradient(90deg,#0D9488,#0891B2)" data-delay="1">
+        <div class="svc-icon">📝</div>
+        <div class="svc-title">SaaS Content Engine</div>
+        <div class="svc-desc">SEO content that ranks on comparison and alternative keywords, thought leadership for founders, and case studies that close deals.</div>
+        <div class="svc-tag">↑ Organic</div>
+      </div>
+      <div class="svc-card sa" style="--svc-color:linear-gradient(90deg,#7C3AED,#4F46E5)" data-delay="2">
+        <div class="svc-icon">📧</div>
+        <div class="svc-title">Lifecycle & Retention</div>
+        <div class="svc-desc">Behavior-triggered email sequences, in-app messaging, and expansion revenue playbooks that turn customers into champions.</div>
+        <div class="svc-tag">↑ NRR</div>
+      </div>
+      <div class="svc-card sa" style="--svc-color:linear-gradient(90deg,#10B981,#4F46E5)" data-delay="3">
+        <div class="svc-icon">🏆</div>
+        <div class="svc-title">Category Creation</div>
+        <div class="svc-desc">Position your product in a category you define and own. Narrative strategy, analyst relations, and thought leadership that makes you the only obvious choice.</div>
+        <div class="svc-tag">↑ Brand Moat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLG FUNNEL VISUALIZATION -->
+<section class="funnel-section">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag teal">📐 The PLG Funnel</div>
+      <h2>Where SaaS companies<br><span class="gradient-text">bleed and how we stop it</span></h2>
+      <p>Click each stage to see exactly where your revenue is leaking — and how we plug it.</p>
+    </div>
+    <div class="funnel-wrap">
+      <div class="funnel-stages">
+        <div class="funnel-stage sa" onclick="toggleFunnel(this)">
+          <div class="funnel-bar" style="background:linear-gradient(135deg,#1E3A5F,#1a3550);width:100%">
+            <div><div class="funnel-label">👋 Awareness & Acquisition</div><div class="funnel-sub">SEO, ads, developer communities, referrals</div></div>
+            <div class="funnel-pct">100%</div>
+          </div>
+          <div class="funnel-tooltip">🔑 <strong>HIcentrik fix:</strong> Comparison-keyword SEO, G2 review strategy, developer community seeding, and LinkedIn dark social campaigns bring high-intent visitors with 40% lower CPL.</div>
+        </div>
+        <div class="funnel-connector"></div>
+        <div class="funnel-stage sa" data-delay="1" onclick="toggleFunnel(this)">
+          <div class="funnel-bar" style="background:linear-gradient(135deg,#10B981,#0D9488);width:80%;border-radius:12px">
+            <div><div class="funnel-label">✍️ Signup & Activation</div><div class="funnel-sub">Avg. industry: 60% of visitors never sign up</div></div>
+            <div class="funnel-pct">40%</div>
+          </div>
+          <div class="funnel-tooltip">⚡ <strong>HIcentrik fix:</strong> Redesign onboarding to deliver aha moment in &lt;5 min. Remove wizard steps, add inline value moments. Clients see 2x activation rates on average.</div>
+        </div>
+        <div class="funnel-connector"></div>
+        <div class="funnel-stage sa" data-delay="2" onclick="toggleFunnel(this)">
+          <div class="funnel-bar" style="background:linear-gradient(135deg,#0891B2,#0D9488);width:60%;border-radius:12px">
+            <div><div class="funnel-label">🔄 Engagement & Habit</div><div class="funnel-sub">Week-1 retention is make-or-break</div></div>
+            <div class="funnel-pct">22%</div>
+          </div>
+          <div class="funnel-tooltip">🎯 <strong>HIcentrik fix:</strong> Behavior-triggered in-app nudges, success milestone emails, and power user segmentation. Week-1 retention goes from 28% to 61% on average.</div>
+        </div>
+        <div class="funnel-connector"></div>
+        <div class="funnel-stage sa" data-delay="3" onclick="toggleFunnel(this)">
+          <div class="funnel-bar" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);width:40%;border-radius:12px">
+            <div><div class="funnel-label">💳 Trial → Paid Conversion</div><div class="funnel-sub">Industry avg is 2-5%. You can get to 15-25%.</div></div>
+            <div class="funnel-pct">8%</div>
+          </div>
+          <div class="funnel-tooltip">💰 <strong>HIcentrik fix:</strong> Sales assist sequences for high-intent users, urgency-driven trial extension strategy, and pricing page CRO. Average client goes from 3% to 14% trial-to-paid.</div>
+        </div>
+        <div class="funnel-connector"></div>
+        <div class="funnel-stage sa" data-delay="4" onclick="toggleFunnel(this)">
+          <div class="funnel-bar" style="background:linear-gradient(135deg,#F97316,#DC2626);width:25%;border-radius:12px">
+            <div><div class="funnel-label">📈 Expansion & Advocacy</div><div class="funnel-sub">NRR above 120% = the sustainable moat</div></div>
+            <div class="funnel-pct">3%</div>
+          </div>
+          <div class="funnel-tooltip">🏆 <strong>HIcentrik fix:</strong> Champion programs, expansion triggers, and case study capture systems. Turn customers into your best salespeople. NRR averages 134% post-engagement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF / CASE STUDIES -->
+<section class="proof-section" id="proof">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag">📊 Case Studies</div>
+      <h2>Numbers that <span style="background:linear-gradient(135deg,#34D399,#67E8F9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">don't lie</span></h2>
+      <p>Every result is verified, every client is real. No vanity metrics, no cherry-picked data.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card sa" data-delay="1">
+        <div class="proof-company">
+          <div class="proof-company-icon" style="background:rgba(16,185,129,.15)">🤖</div>
+          <div>
+            <div class="proof-company-name">Autonova AI</div>
+            <div class="proof-company-type">Workflow Automation SaaS · Series A</div>
+          </div>
+        </div>
+        <div class="proof-quote">"HIcentrik rebuilt our entire PLG funnel in 6 weeks. We went from burning cash on enterprise sales to having SMBs self-serve at $299/month. Game-changing."</div>
+        <div class="proof-stats">
+          <div class="proof-stat">
+            <div class="proof-stat-val">18.4%</div>
+            <div class="proof-stat-label">Trial → Paid (was 2.8%)</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-val">-62%</div>
+            <div class="proof-stat-label">CAC reduction</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-val">141%</div>
+            <div class="proof-stat-label">NRR</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card sa" data-delay="2">
+        <div class="proof-company">
+          <div class="proof-company-icon" style="background:rgba(79,70,229,.15)">📊</div>
+          <div>
+            <div class="proof-company-name">Stackr Analytics</div>
+            <div class="proof-company-type">B2B Analytics · Seed → Series A</div>
+          </div>
+        </div>
+        <div class="proof-quote">"They positioned us as THE analytics tool for marketing teams and owned the comparison keywords. Organic pipeline is now 60% of new ARR. Insane."</div>
+        <div class="proof-stats">
+          <div class="proof-stat">
+            <div class="proof-stat-val">4.2x</div>
+            <div class="proof-stat-label">Organic traffic growth</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-val">60%</div>
+            <div class="proof-stat-label">Pipeline from organic</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-val">$3.1M</div>
+            <div class="proof-stat-label">New ARR in 9 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card sa" data-delay="3">
+        <div class="proof-company">
+          <div class="proof-company-icon" style="background:rgba(249,115,22,.15)">🔧</div>
+          <div>
+            <div class="proof-company-name">Devkit Pro</div>
+            <div class="proof-company-type">Developer Tools · Bootstrapped → Acquired</div>
+          </div>
+        </div>
+        <div class="proof-quote">"HIcentrik built us a developer community from zero. GitHub stars, Discord, and a newsletter that engineers actually open. It's why we got acquired."</div>
+        <div class="proof-stats">
+          <div class="proof-stat">
+            <div class="proof-stat-val">12K</div>
+            <div class="proof-stat-label">GitHub Stars gained</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-val">48%</div>
+            <div class="proof-stat-label">Email open rate</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-val">$8M</div>
+            <div class="proof-stat-label">Acquisition valuation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE PICKER — What's your SaaS growth challenge? -->
+<section class="picker-section">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag blue">🎯 Find Your Fix</div>
+      <h2>What's your biggest<br><span class="gradient-text">SaaS growth blocker?</span></h2>
+      <p>Select all that apply. We'll tell you exactly which services you need.</p>
+    </div>
+    <div class="stack-grid" id="challenge-grid">
+      <div class="stack-tile sa" data-delay="1" onclick="selectChallenge(this)" data-svcs="PLG Audit,Onboarding Redesign,Activation Playbook">
+        <div class="stack-tile-icon">🕳️</div>
+        <div class="stack-tile-label">Low Trial Activation</div>
+        <div class="stack-tile-sub">Users sign up, do nothing, leave</div>
+      </div>
+      <div class="stack-tile sa" data-delay="2" onclick="selectChallenge(this)" data-svcs="ICP Workshop,Positioning Sprint,Messaging Revamp">
+        <div class="stack-tile-icon">🎯</div>
+        <div class="stack-tile-label">ICP & Positioning Confusion</div>
+        <div class="stack-tile-sub">Messaging resonates with nobody</div>
+      </div>
+      <div class="stack-tile sa" data-delay="3" onclick="selectChallenge(this)" data-svcs="SaaS SEO,Comparison Content,G2/Capterra Strategy">
+        <div class="stack-tile-icon">📉</div>
+        <div class="stack-tile-label">Invisible in Search</div>
+        <div class="stack-tile-sub">Competitors own comparison keywords</div>
+      </div>
+      <div class="stack-tile sa" data-delay="4" onclick="selectChallenge(this)" data-svcs="Developer Community,Technical Content,OSS Strategy">
+        <div class="stack-tile-icon">👨‍💻</div>
+        <div class="stack-tile-label">No Developer Trust</div>
+        <div class="stack-tile-sub">Engineers won't recommend your tool</div>
+      </div>
+      <div class="stack-tile sa" data-delay="1" onclick="selectChallenge(this)" data-svcs="ABM Campaigns,LinkedIn Strategy,Sales + Marketing Alignment">
+        <div class="stack-tile-icon">🚀</div>
+        <div class="stack-tile-label">Pipeline Drought</div>
+        <div class="stack-tile-sub">Outbound isn't working anymore</div>
+      </div>
+      <div class="stack-tile sa" data-delay="2" onclick="selectChallenge(this)" data-svcs="Lifecycle Email,Expansion Playbook,Champion Program">
+        <div class="stack-tile-icon">📊</div>
+        <div class="stack-tile-label">Churn is Too High</div>
+        <div class="stack-tile-sub">Customers leave before expanding</div>
+      </div>
+      <div class="stack-tile sa" data-delay="3" onclick="selectChallenge(this)" data-svcs="Launch Strategy,PR Playbook,Community Seeding">
+        <div class="stack-tile-icon">📣</div>
+        <div class="stack-tile-label">Feature Launch Flops</div>
+        <div class="stack-tile-sub">You ship, nobody cares or knows</div>
+      </div>
+      <div class="stack-tile sa" data-delay="4" onclick="selectChallenge(this)" data-svcs="Narrative Design,Analyst Relations,Category Design">
+        <div class="stack-tile-icon">🏆</div>
+        <div class="stack-tile-label">No Clear Category Win</div>
+        <div class="stack-tile-sub">Not the obvious choice in your space</div>
+      </div>
+    </div>
+    <div class="picker-result" id="picker-result">
+      <div class="picker-result-title">🎯 Recommended Services for Your Stack:</div>
+      <div class="picker-services" id="picker-svcs"></div>
+      <div style="margin-top:1.25rem">
+        <a href="contact.html" class="btn-primary" style="font-size:.9rem;padding:11px 24px">Build My Growth Plan →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STARTUP GROWTH QUIZ -->
+<section class="quiz-section">
+  <div class="section-wrap">
+    <div class="section-header sa" style="margin-bottom:2.5rem">
+      <div class="section-tag">🧠 Growth Stage Quiz</div>
+      <h2>What's your SaaS<br><span class="gradient-text">growth prescription?</span></h2>
+      <p>3 questions. 30 seconds. Personalized GTM advice.</p>
+    </div>
+    <div class="quiz-card sa">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="qprog" style="width:33%"></div></div>
+      <div id="quiz-questions">
+        <!-- Q1 -->
+        <div class="quiz-question" id="qq1">
+          <div class="quiz-q">Where does most of your new revenue come from right now?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectOpt(this,'q1','founder')"><span class="quiz-opt-icon">👤</span> Founder network & warm intros</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q1','outbound')"><span class="quiz-opt-icon">📧</span> Cold outbound (email, LinkedIn)</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q1','inbound')"><span class="quiz-opt-icon">🔍</span> Inbound (content, SEO, referrals)</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q1','plg')"><span class="quiz-opt-icon">⚡</span> Product itself (trials, freemium)</div>
+          </div>
+          <div class="quiz-nav">
+            <div class="quiz-counter">Q1 of 3</div>
+            <button class="btn-primary" style="padding:10px 24px;font-size:.9rem" onclick="nextQ(2)">Next →</button>
+          </div>
+        </div>
+        <!-- Q2 -->
+        <div class="quiz-question" id="qq2" style="display:none">
+          <div class="quiz-q">What's your current Annual Recurring Revenue (ARR)?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectOpt(this,'q2','pre')"><span class="quiz-opt-icon">🌱</span> Pre-revenue / under $10K</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q2','early')"><span class="quiz-opt-icon">🌿</span> $10K – $100K ARR</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q2','mid')"><span class="quiz-opt-icon">🌳</span> $100K – $1M ARR</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q2','scale')"><span class="quiz-opt-icon">🚀</span> $1M+ ARR</div>
+          </div>
+          <div class="quiz-nav">
+            <div class="quiz-counter">Q2 of 3</div>
+            <button class="btn-primary" style="padding:10px 24px;font-size:.9rem" onclick="nextQ(3)">Next →</button>
+          </div>
+        </div>
+        <!-- Q3 -->
+        <div class="quiz-question" id="qq3" style="display:none">
+          <div class="quiz-q">What's the #1 thing holding your growth back?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectOpt(this,'q3','awareness')"><span class="quiz-opt-icon">📣</span> Nobody knows we exist</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q3','convert')"><span class="quiz-opt-icon">💳</span> Visitors don't convert to customers</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q3','retain')"><span class="quiz-opt-icon">📉</span> Customers churn too fast</div>
+            <div class="quiz-opt" onclick="selectOpt(this,'q3','expand')"><span class="quiz-opt-icon">📈</span> Customers don't expand or refer</div>
+          </div>
+          <div class="quiz-nav">
+            <div class="quiz-counter">Q3 of 3</div>
+            <button class="btn-primary" style="padding:10px 24px;font-size:.9rem" onclick="showResult()">Get My Plan →</button>
+          </div>
+        </div>
+      </div>
+      <!-- RESULT -->
+      <div class="quiz-result" id="quiz-result">
+        <div class="quiz-result-emoji" id="qr-emoji">🎯</div>
+        <div class="quiz-result-badge" id="qr-badge">Growth Stage: Acceleration</div>
+        <div class="quiz-result-title" id="qr-title">Your GTM Prescription</div>
+        <div class="quiz-result-text" id="qr-text">Based on your answers, you need a demand generation engine, not more outbound. Focus on comparison content, G2 reviews, and an ABM motion for high-intent buyers.</div>
+        <a href="contact.html" class="btn-primary">Get the Full Roadmap →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag">⚙️ How We Work</div>
+      <h2>From "our GTM is broken"<br>to <span class="gradient-text">revenue compounding</span></h2>
+      <p>5 steps. 90 days. Measurable growth by the end of month one.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-connector"></div>
+      <div class="process-step sa" data-delay="1">
+        <div class="process-num">01</div>
+        <div class="process-title">GTM Audit</div>
+        <div class="process-desc">Full funnel analysis: ICP, positioning, onboarding, content, and competitive gaps</div>
+      </div>
+      <div class="process-step sa" data-delay="2">
+        <div class="process-num">02</div>
+        <div class="process-title">Strategy Sprint</div>
+        <div class="process-desc">90-day roadmap with OKRs, channel bets, and resource allocation — approved by you</div>
+      </div>
+      <div class="process-step sa" data-delay="3">
+        <div class="process-num">03</div>
+        <div class="process-title">Rapid Deploy</div>
+        <div class="process-desc">Ship quick wins in week 1: onboarding tweaks, SEO fixes, email sequences live</div>
+      </div>
+      <div class="process-step sa" data-delay="4">
+        <div class="process-num">04</div>
+        <div class="process-title">Compound & Scale</div>
+        <div class="process-desc">Double down on what works. Kill what doesn't. Build the compounding flywheel.</div>
+      </div>
+      <div class="process-step sa" data-delay="5">
+        <div class="process-num">05</div>
+        <div class="process-title">Measure & Report</div>
+        <div class="process-desc">Weekly dashboards, monthly deep-dives, and data you can show your board</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="section-wrap" style="position:relative;z-index:2">
+    <div class="sa">
+      <div class="section-tag" style="margin-bottom:1.5rem">🚀 Ready to Scale?</div>
+      <h2>Your GTM is<br>fixable. <span style="background:linear-gradient(135deg,#34D399,#67E8F9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Let's fix it.</span></h2>
+      <p>Book a free 30-min GTM audit. We'll tell you exactly what's broken, why, and how to fix it — no fluff, no pitch deck.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn-primary">Book Free GTM Audit →</a>
+        <a href="index-standalone.html" class="btn-ghost">See All Services</a>
+      </div>
+      <div class="cta-trust">
+        <div class="cta-trust-item"><div class="cta-trust-dot"></div> No retainer lock-in</div>
+        <div class="cta-trust-item"><div class="cta-trust-dot"></div> Results in 30 days or refund</div>
+        <div class="cta-trust-item"><div class="cta-trust-dot"></div> SaaS-native team only</div>
+        <div class="cta-trust-item"><div class="cta-trust-dot"></div> Direct founder access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<script src="footer.js"></script>
+
+<script>
+// SCROLL PROGRESS
+(function(){
+  var sp=document.getElementById('sp');
+  window.addEventListener('scroll',function(){
+    var s=window.scrollY,h=document.body.scrollHeight-window.innerHeight;
+    sp.style.transform='scaleX('+(h>0?s/h:0)+')';
+  });
+})();
+
+// NAV SCROLL
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){
+    nav.classList.toggle('scrolled',window.scrollY>40);
+  });
+})();
+
+// SCROLL ANIMATIONS
+(function(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')});
+  },{threshold:.12});
+  document.querySelectorAll('.sa').forEach(function(el){io.observe(el)});
+})();
+
+// BEFORE / AFTER GROWTH TOGGLE
+var growthState='before';
+var growthData={
+  before:{gm1:{val:'2.1%',cls:'red'},gm2:{val:'$2,400',cls:'red'},gm3:{val:'28%',cls:'red'},gm4:{val:'0.8x',cls:'red'}},
+  after:{gm1:{val:'16.8%',cls:'green'},gm2:{val:'$940',cls:'green'},gm3:{val:'67%',cls:'green'},gm4:{val:'134%',cls:'green'}}
+};
+function toggleGrowth(state){
+  growthState=state;
+  document.getElementById('tab-before').classList.toggle('active',state==='before');
+  document.getElementById('tab-after').classList.toggle('active',state==='after');
+  var d=growthData[state];
+  ['gm1','gm2','gm3','gm4'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.style.transform='scale(.85)';el.style.opacity='0';
+    setTimeout(function(){
+      el.textContent=d[id].val;
+      el.className='g-metric-val '+d[id].cls;
+      el.style.transform='scale(1)';el.style.opacity='1';
+    },200);
+  });
+}
+
+// FUNNEL TOGGLE
+function toggleFunnel(el){
+  var wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.funnel-stage').forEach(function(s){s.classList.remove('open')});
+  if(!wasOpen)el.classList.add('open');
+}
+
+// CHALLENGE PICKER
+var selectedChallenges=[];
+function selectChallenge(el){
+  el.classList.toggle('selected');
+  var svcs=el.dataset.svcs.split(',');
+  if(el.classList.contains('selected')){
+    svcs.forEach(function(s){if(!selectedChallenges.includes(s))selectedChallenges.push(s)});
+  } else {
+    svcs.forEach(function(s){selectedChallenges=selectedChallenges.filter(function(x){return x!==s})});
+  }
+  var result=document.getElementById('picker-result');
+  var svcEl=document.getElementById('picker-svcs');
+  if(selectedChallenges.length>=1){
+    result.classList.add('show');
+    svcEl.innerHTML=selectedChallenges.map(function(s){
+      return '<div class="picker-svc">✦ '+s+'</div>';
+    }).join('');
+  } else {
+    result.classList.remove('show');
+  }
+}
+
+// QUIZ
+var quizAnswers={};
+function selectOpt(el,q,val){
+  var parent=el.closest('.quiz-options');
+  parent.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('selected')});
+  el.classList.add('selected');
+  quizAnswers[q]=val;
+}
+function nextQ(num){
+  document.getElementById('qq'+(num-1)).style.display='none';
+  document.getElementById('qq'+num).style.display='block';
+  document.getElementById('qprog').style.width=(num/3*100)+'%';
+}
+function showResult(){
+  var q1=quizAnswers.q1||'founder',q2=quizAnswers.q2||'early',q3=quizAnswers.q3||'awareness';
+  var results={
+    awareness:{emoji:'📣',badge:'Stage: Awareness Building',title:'You need to be found first',text:'Your biggest unlock is SEO, comparison content, and developer community building. People need to find you before they can buy you. We build the inbound engine that works while you sleep.'},
+    convert:{emoji:'💳',badge:'Stage: Conversion Optimization',title:'Fix the leaky funnel',text:'Your traffic isn\'t the problem — your onboarding is. We redesign the path from signup to aha moment, add behavior-triggered sequences, and fix the pricing page. Trial-to-paid of 15%+ is achievable.'},
+    retain:{emoji:'🔄',badge:'Stage: Retention & NRR',title:'Stop the churn, then expand',text:'Every dollar you spend on acquisition is being erased by churn. We build lifecycle email flows, in-app success nudges, and an expansion playbook to get NRR above 100% first.'},
+    expand:{emoji:'🏆',badge:'Stage: Expansion & Advocacy',title:'Turn customers into your GTM',text:'Your customers are your best sales team — they just don\'t know it yet. Champion programs, referral loops, and case study capture systems turn happy users into pipeline.'}
+  };
+  var r=results[q3];
+  document.getElementById('qr-emoji').textContent=r.emoji;
+  document.getElementById('qr-badge').textContent=r.badge;
+  document.getElementById('qr-title').textContent=r.title;
+  document.getElementById('qr-text').textContent=r.text;
+  document.getElementById('quiz-questions').style.display='none';
+  var res=document.getElementById('quiz-result');
+  res.classList.add('show');
+  document.getElementById('qprog').style.width='100%';
+}
+</script>
+</body>
+</html>

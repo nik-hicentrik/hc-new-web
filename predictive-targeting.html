@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Predictive targeting by HIcentrik. AI models that identify your highest-value audiences before they even know they need you — reducing CAC and improving ROAS." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Predictive Targeting | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+:root{--accent:#7C3AED;--blue:#4F46E5;--violet:#7C3AED;--cyan:#0891B2;--orange:#F97316;--muted:rgba(15,23,42,0.52);--border:rgba(15,23,42,0.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#7C3AED,#4F46E5,#06B6D4);z-index:9999}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease;background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+#nav.scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}.mega-grid-2{grid-template-columns:1fr 1fr}.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04));border:1px solid rgba(79,70,229,.12);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff!important;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0f172a!important;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.05)}
+.sa{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#7C3AED,#4F46E5);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem;color:#0f172a!important}
+.section-header p{color:#64748b!important;font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.75}
+.gradient-text{background:linear-gradient(135deg,#7C3AED,#4F46E5,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(124,58,237,.06),rgba(79,70,229,.06),rgba(124,58,237,.06));border-top:1px solid rgba(124,58,237,.12);border-bottom:1px solid rgba(124,58,237,.12);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:#64748b;letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#7C3AED,#4F46E5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1,h2,h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.service-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7C3AED,#4F46E5)}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(124,58,237,.1);border-color:rgba(124,58,237,.2)}
+.challenge-tile{padding:1rem 1.25rem;border:1.5px solid #e2e8f0;border-radius:12px;background:#fff;cursor:pointer;font-size:.9rem;font-weight:500;text-align:left;transition:all .2s;font-family:inherit;line-height:1.4;color:#0f172a}
+.challenge-tile:hover{border-color:#7C3AED;background:rgba(124,58,237,.04)}
+.challenge-tile.selected{border-color:#7C3AED;background:rgba(124,58,237,.07);color:#7C3AED;font-weight:600}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+@media(max-width:900px){.nav-menu{display:none}.mobile-menu-btn{display:flex!important}}
+@media(max-width:768px){section{padding:4rem 0!important}.section-wrap{padding:0 1.25rem}.hero-grid{grid-template-columns:1fr!important}.hero-widget{display:none}}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="Predictive Targeting | HIcentrik" />
+    <meta property="og:description" content="Predictive targeting by HIcentrik. AI models that identify your highest-value audiences before they even know they need you — reducing CAC and improving ROAS." />
+    <meta property="og:url" content="https://hicentrik.com/predictive-targeting" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="Predictive Targeting | HIcentrik" />
+    <meta name="twitter:description" content="Predictive targeting by HIcentrik. AI models that identify your highest-value audiences before they even know they need you — reducing CAC and improving ROAS." />
+    <link rel="canonical" href="https://hicentrik.com/predictive-targeting" />
+</head>
+<body>
+<div id="sp"></div>
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 70% 55% at 15% 25%,rgba(124,58,237,.09) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 85% 70%,rgba(79,70,229,.07) 0%,transparent 55%),#f8fafc" id="home">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0"></div>
+  <div style="position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%">
+    <div class="sa" style="margin-bottom:1.5rem">
+      <span class="section-tag">🎯 PREDICTIVE TARGETING</span>
+    </div>
+    <div class="hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div>
+        <h1 class="sa" data-delay="1" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0f172a">Reach the Right Person.<br><span class="gradient-text">Before They Even<br>Know They Need You.</span></h1>
+        <p class="sa" data-delay="2" style="font-size:clamp(1rem,2vw,1.15rem);color:#64748b;max-width:520px;line-height:1.75;margin-bottom:2rem">Our predictive models analyse behavioural signals, intent data, and purchase patterns to serve your message at the exact moment of maximum receptivity.</p>
+        <div class="sa" data-delay="2" style="display:flex;gap:.75rem;font-size:.82rem;font-family:'JetBrains Mono',monospace;color:#64748b;margin-bottom:2rem;flex-wrap:wrap">
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:4px 12px;color:#7C3AED">94% audience match</span>
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:4px 12px;color:#7C3AED">8.7/10 intent score</span>
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:4px 12px;color:#7C3AED">+340% conversion lift</span>
+        </div>
+        <div class="sa" data-delay="3" style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/index-standalone.html#contact" class="btn-primary" style="font-size:1.05rem;padding:16px 36px">Unlock Predictive Targeting →</a>
+          <a href="#services" class="btn-secondary">See How It Works</a>
+        </div>
+      </div>
+      <div class="sa hero-widget" data-delay="4">
+        <div style="background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.08);overflow:hidden;max-width:440px;margin-left:auto">
+          <div style="padding:.75rem 1.1rem;border-bottom:1px solid rgba(15,23,42,.07);display:flex;align-items:center;gap:.5rem;background:#f8fafc">
+            <div style="display:flex;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></div><div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></div><div style="width:10px;height:10px;border-radius:50%;background:#28C840"></div></div>
+            <span style="font-size:.72rem;color:rgba(15,23,42,.45);font-family:'JetBrains Mono',monospace;margin-left:auto">audience-intel.hicentrik.io</span>
+          </div>
+          <div style="padding:1.25rem">
+            <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.875rem">Audience Intelligence Panel</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem">
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:.875rem;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#7C3AED">94%</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Match Rate</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:.875rem;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#7C3AED">8.7</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Intent Score</div>
+              </div>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:.875rem;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#7C3AED">+340%</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">CVR Lift</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.5rem">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:.625rem .875rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
+                <span style="font-size:.82rem;color:#1e293b;font-weight:500">High-Intent Buyers</span>
+                <span style="font-size:.75rem;font-family:'JetBrains Mono',monospace;color:#059669">🟢 34K</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:.625rem .875rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
+                <span style="font-size:.82rem;color:#1e293b;font-weight:500">Lookalike Cluster A</span>
+                <span style="font-size:.75rem;font-family:'JetBrains Mono',monospace;color:#2563EB">🔵 128K</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:.625rem .875rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
+                <span style="font-size:.82rem;color:#1e293b;font-weight:500">Churn Risk</span>
+                <span style="font-size:.75rem;font-family:'JetBrains Mono',monospace;color:#D97706">🟡 12K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Behavioural Modelling <span>✦</span></span>
+    <span class="ticker-item">Intent Signal Mapping <span>✦</span></span>
+    <span class="ticker-item">Lookalike Expansion <span>✦</span></span>
+    <span class="ticker-item">Predictive Bid Optimisation <span>✦</span></span>
+    <span class="ticker-item">Churn Prediction <span>✦</span></span>
+    <span class="ticker-item">Real-time Personalisation <span>✦</span></span>
+    <span class="ticker-item">94% Audience Match <span>✦</span></span>
+    <span class="ticker-item">+340% Conversion Lift <span>✦</span></span>
+    <span class="ticker-item">Behavioural Modelling <span>✦</span></span>
+    <span class="ticker-item">Intent Signal Mapping <span>✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section style="padding:7rem 0;background:#fff" id="services">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">⚡ Capabilities</span>
+      <h2 style="color:#0f172a">Six Ways We Make<br><span class="gradient-text">Your Targeting Smarter</span></h2>
+      <p>Predictive targeting capabilities that put your brand in front of the right people at exactly the right moment.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🧬</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Behavioural Audience Modelling</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">We analyse behavioural signals across touchpoints to build predictive audience models that identify your best future customers.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">📡</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Intent Signal Mapping</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Track search behaviour, content consumption, and purchase signals to map exactly where each user is in their buying journey.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🔍</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Lookalike Expansion</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Find thousands of high-value prospects who share the behavioural DNA of your best existing customers, across every platform.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">💰</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Predictive Bid Optimisation</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">AI adjusts your bids in real-time based on predicted conversion probability — spending more where it matters, less where it doesn't.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">⚠️</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Churn Prediction & Win-back</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Identify at-risk customers before they leave and trigger personalised win-back sequences at the optimal moment.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">⚡</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Real-time Personalisation</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Dynamically personalise ads, landing pages, and emails in real-time based on each user's predicted intent and behaviour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding:7rem 0;background:#f1f5f9" id="process">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🔄 How It Works</span>
+      <h2 style="color:#0f172a">From Signals to<br><span class="gradient-text">Conversions</span></h2>
+      <p>Our 5-step predictive targeting process turns raw data into precision audience intelligence.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem" class="sa">
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">📥</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 01</div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Signal Collection</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">We connect your data sources and collect behavioural signals across all touchpoints.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">🧠</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 02</div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Model Training</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Predictive models are trained on your historical conversion data and market signals.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">👥</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 03</div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Segment Build</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">High-intent audience segments are built and continuously updated as new data arrives.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">🚀</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 04</div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Campaign Activation</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Predictive audiences are pushed to Meta, Google, LinkedIn and programmatic channels.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">🔄</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 05</div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Performance Loop</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Conversion data feeds back into the models, improving targeting accuracy month over month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE PICKER -->
+<section style="padding:7rem 0;background:#f8fafc">
+  <div class="section-wrap" style="max-width:860px">
+    <div class="section-header sa">
+      <span class="section-tag">🎯 Find Your Fit</span>
+      <h2 style="color:#0f172a">What's Costing You<br><span class="gradient-text">Conversions Right Now?</span></h2>
+      <p>Select your targeting challenge and we'll match you to the right predictive solution.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem" class="sa">
+      <button class="challenge-tile" onclick="pickChallenge(this,'waste')"><strong>Ad spend wasted on wrong audiences</strong><br><span style="font-size:.82rem;color:#64748b">High CPL, low conversion rates</span></button>
+      <button class="challenge-tile" onclick="pickChallenge(this,'churn')"><strong>Losing customers without warning</strong><br><span style="font-size:.82rem;color:#64748b">Churn hurts LTV and retention metrics</span></button>
+      <button class="challenge-tile" onclick="pickChallenge(this,'scale')"><strong>Can't find enough quality prospects</strong><br><span style="font-size:.82rem;color:#64748b">Audience saturation limiting growth</span></button>
+      <button class="challenge-tile" onclick="pickChallenge(this,'timing')"><strong>Messaging not resonating</strong><br><span style="font-size:.82rem;color:#64748b">Right message, wrong moment</span></button>
+    </div>
+    <div id="challengeResult" style="display:none;background:#fff;border:1.5px solid rgba(124,58,237,.2);border-radius:16px;padding:2rem">
+      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;margin-bottom:1rem;color:#0f172a">Our Recommended Approach:</h4>
+      <div id="challengeAnswer" style="color:#475569;line-height:1.75;margin-bottom:1.5rem"></div>
+      <a href="/index-standalone.html#contact" class="btn-primary">Get Your Targeting Audit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" style="background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(124,58,237,.06),transparent 70%);padding:6rem 0;text-align:center">
+  <div class="section-wrap">
+    <div class="sa">
+      <div class="section-tag" style="margin-bottom:1.5rem">✦ GET STARTED</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#0f172a;margin-bottom:1.25rem">Stop Guessing.<br>Start Predicting.</h2>
+      <p style="color:#475569;font-size:1.05rem;max-width:540px;margin:0 auto 2.5rem;line-height:1.75">See how predictive targeting can increase your conversion rates and reduce wasted ad spend within 30 days.</p>
+      <div>
+        <a href="/index-standalone.html#contact" class="btn-primary" style="font-size:1.1rem;padding:16px 40px">Unlock Predictive Targeting →</a>
+        <a href="#services" class="btn-secondary" style="margin-left:1rem">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<script src="footer.js"></script>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+var answers={
+  waste:'Predictive Bid Optimisation + Behavioural Audience Modelling will cut your wasted spend by identifying only high-intent prospects and adjusting bids based on predicted conversion probability.',
+  churn:'Our Churn Prediction system flags at-risk customers 2-4 weeks before they leave, triggering automated win-back sequences at exactly the right moment.',
+  scale:'Lookalike Expansion finds thousands of new high-value prospects who share the exact behavioural DNA of your best customers — fresh audiences who convert.',
+  timing:'Intent Signal Mapping tracks where each user is in their buying journey and triggers your message at the precise moment of maximum receptivity.'
+};
+function pickChallenge(btn,type){
+  document.querySelectorAll('.challenge-tile').forEach(t=>t.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('challengeAnswer').textContent=answers[type];
+  var r=document.getElementById('challengeResult');
+  r.style.display='block';
+}
+</script>
+</body>
+</html>

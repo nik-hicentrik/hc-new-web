@@ -1,0 +1,809 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Autonomous AI agents for marketing by HIcentrik. From content pipelines to campaign execution — AI that works around the clock so your team does not have to." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Agents for Marketing | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+:root{--blue:#4F46E5;--violet:#7C3AED;--cyan:#0891B2;--orange:#F97316;--white:#0F172A;--muted:rgba(15,23,42,0.52);--border:rgba(15,23,42,0.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#0F172A;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4F46E5,#7C3AED,#06B6D4);z-index:9999}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease}
+#nav.scrolled{background:rgba(255,255,255,.97)!important;border-bottom:1px solid rgba(15,23,42,.07)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}.mega-grid-2{grid-template-columns:1fr 1fr}.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04));border:1px solid rgba(79,70,229,.12);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+/* BUTTONS */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0F172A;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(79,70,229,.4);background:rgba(79,70,229,.05)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(248,250,255,.18);border-radius:9999px;padding:13px 30px;color:rgba(248,250,255,.85);font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-ghost:hover{border-color:rgba(248,250,255,.4);background:rgba(248,250,255,.06)}
+/* SCROLL ANIM */
+.sa{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}.sa[data-delay="5"]{transition-delay:.5s}
+/* COMMON */
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#4F46E5,#6D28D9);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-tag.cyan{background:linear-gradient(135deg,#0891B2,#4F46E5)}
+.section-tag.green{background:linear-gradient(135deg,#059669,#0891B2)}
+.section-tag.orange{background:linear-gradient(135deg,#F97316,#DC2626)}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem}
+.section-header p{color:var(--muted);font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.75}
+.gradient-text{background:linear-gradient(135deg,#4F46E5,#7C3AED,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gradient-cyan{background:linear-gradient(135deg,#06B6D4,#4F46E5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(79,70,229,.06),rgba(6,182,212,.06),rgba(79,70,229,.06));border-top:1px solid rgba(79,70,229,.12);border-bottom:1px solid rgba(79,70,229,.12);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 28s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:rgba(15,23,42,.4);letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#4F46E5,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* HERO */
+.hero-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 70% 55% at 15% 25%,rgba(79,70,229,.09) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 85% 70%,rgba(6,182,212,.07) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 50% 95%,rgba(124,58,237,.06) 0%,transparent 60%),#fff}
+/* grid bg overlay */
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(79,70,229,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.hero-content{position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%}
+.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:700;line-height:.97;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0F172A}
+.hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:rgba(15,23,42,.6);max-width:560px;line-height:1.75;margin-bottom:2rem}
+/* LIVE STATS */
+.live-stats{display:flex;gap:0;background:rgba(15,23,42,.03);border:1px solid rgba(15,23,42,.08);border-radius:14px;overflow:hidden;margin-bottom:2.5rem;max-width:560px}
+.live-stat{flex:1;padding:1rem 1.25rem;border-right:1px solid rgba(15,23,42,.07)}
+.live-stat:last-child{border-right:none}
+.live-stat-val{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:#4F46E5}
+.live-stat-label{font-size:.7rem;color:rgba(15,23,42,.45);margin-top:2px}
+/* TERMINAL MEME */
+.terminal{background:#0F172A;border-radius:14px;padding:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:1.8;margin-top:1.5rem;max-width:500px;border:1px solid rgba(79,70,229,.2);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.terminal .t-line{margin:0}
+.terminal .t-cmd{color:#67E8F9}
+.terminal .t-ok{color:#34D399}
+.terminal .t-warn{color:#FBBF24}
+.terminal .t-comment{color:rgba(255,255,255,.3)}
+/* AGENT CARDS */
+.agent-card{background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--agent-color,linear-gradient(90deg,#4F46E5,#7C3AED))}
+.agent-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(79,70,229,.12);border-color:rgba(79,70,229,.15)}
+.agent-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.15);border-radius:9999px;padding:3px 10px;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem}
+.add-stack-btn{display:inline-flex;align-items:center;gap:6px;margin-top:1.25rem;padding:8px 16px;border-radius:9999px;border:1.5px solid rgba(79,70,229,.2);background:transparent;color:#4F46E5;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.add-stack-btn:hover,.add-stack-btn.added{background:rgba(79,70,229,.08);border-color:#4F46E5}
+.add-stack-btn.added{color:#059669;border-color:#059669;background:rgba(5,150,105,.06)}
+/* STACK TRAY */
+#stackTray{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:#0F172A;border:1px solid rgba(79,70,229,.3);border-radius:16px;padding:1rem 1.5rem;display:flex;align-items:center;gap:1.25rem;z-index:500;transition:transform .4s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 60px rgba(0,0,0,.4);min-width:320px}
+#stackTray.visible{transform:translateX(-50%) translateY(0)}
+#stackCount{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:#A5B4FC}
+/* COMPARISON */
+.compare-col{flex:1;border-radius:16px;padding:2rem;border:1.5px solid}
+.compare-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:.875rem;font-size:.9rem;line-height:1.5}
+/* CHALLENGE SELECTOR */
+.challenge-tile{padding:1rem 1.25rem;border:1.5px solid rgba(15,23,42,.1);border-radius:12px;background:#fff;cursor:pointer;font-size:.9rem;font-weight:500;text-align:left;transition:all .2s;font-family:inherit;line-height:1.4}
+.challenge-tile:hover{border-color:#4F46E5;background:rgba(79,70,229,.04)}
+.challenge-tile.selected{border-color:#4F46E5;background:rgba(79,70,229,.06);color:#4F46E5;font-weight:600}
+/* PRICING */
+.price-card{border-radius:20px;padding:2.5rem;border:1.5px solid rgba(15,23,42,.1);background:#fff;position:relative;transition:all .3s;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(79,70,229,.1);border-color:rgba(79,70,229,.2)}
+.price-card.featured{border-color:#4F46E5;box-shadow:0 8px 32px rgba(79,70,229,.15)}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:5px 16px;border-radius:9999px;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+/* FAQ */
+.faq-item{border-bottom:1px solid rgba(15,23,42,.07);overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:1.25rem 0;background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#0F172A;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:#4F46E5}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:.25rem 0 1.25rem;color:rgba(15,23,42,.65);font-size:.95rem;line-height:1.75}
+/* DARK SECTIONS */
+.dark-section{background:linear-gradient(160deg,#07091A,#0C0E2B,#060816);position:relative;overflow:hidden}
+.dark-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 10% 30%,rgba(79,70,229,.15) 0%,transparent 60%),radial-gradient(ellipse 45% 50% at 90% 70%,rgba(6,182,212,.1) 0%,transparent 60%);pointer-events:none}
+/* STEP */
+.step-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;box-shadow:0 4px 14px rgba(79,70,229,.2)}
+/* FOOTER */
+footer{background:#040611;border-top:1px solid rgba(255,255,255,.05)}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:2.5rem;padding:4rem 0 3rem}
+.footer-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);font-family:'JetBrains Mono',monospace;margin-bottom:1rem}
+.footer-link{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;padding:3px 0;transition:color .2s}
+.footer-link:hover{color:#A5B4FC}
+.footer-social{width:34px;height:34px;border-radius:8px;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:all .2s;font-size:.8rem}
+.footer-social:hover{border-color:rgba(165,180,252,.5);color:#A5B4FC}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+@media(max-width:900px){.nav-menu{display:none}.mobile-menu-btn{display:flex!important}.mega-drop{display:none!important}.footer-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:768px){
+  .hero-h1{font-size:clamp(2.5rem,11vw,3.5rem)!important;line-height:.97!important}
+  .hero-content{padding:2.5rem 1.25rem 3rem!important}
+  section{padding:4rem 0!important}
+  .section-wrap{padding:0 1.25rem}
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem!important}
+  .live-stats{flex-direction:column}
+  .live-stat{border-right:none;border-bottom:1px solid rgba(15,23,42,.07)}
+}
+
+/* --- Light Mode --- */
+body{background:#f8fafc!important;color:#1e293b!important}
+#nav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+.nav-logo-text .hi{color:#0f172a!important}
+.nav-item>button{color:#475569!important}
+.nav-item:hover>button{color:#0f172a!important;background:rgba(0,0,0,.05)!important}
+.mega-drop{background:#fff!important;border-color:rgba(0,0,0,.09)!important;box-shadow:0 20px 60px rgba(0,0,0,.1)!important}
+.mega-col-label{color:#94a3b8!important;border-bottom-color:rgba(0,0,0,.05)!important}
+.mega-link{color:#475569!important}
+.mega-link:hover{background:rgba(0,0,0,.04)!important;color:#0f172a!important}
+.mega-link-title{color:#0f172a!important}
+.mega-link-desc{color:#94a3b8!important}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.07),rgba(124,58,237,.07))!important}
+.mega-featured-text{color:#64748b!important}
+.mobile-menu-btn{border-color:rgba(0,0,0,.15)!important;color:#0f172a!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.footer-logo-text .hi{color:#0f172a!important}
+.footer-tagline{color:#64748b!important}
+.footer-social-btn{background:rgba(0,0,0,.04)!important;border-color:#e2e8f0!important}
+.footer-col-title{color:#94a3b8!important}
+.footer-link{color:#64748b!important}
+.footer-contact-item{color:#64748b!important}
+
+p{color:#64748b!important}
+.hero-sub{color:#64748b!important}
+.hero-eyebrow{opacity:.85}
+.hero-stat-label{color:#94a3b8!important}
+.section-tag{opacity:.9}
+.service-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.service-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.06)!important}
+.ba-section{background:#f1f5f9!important}
+.ba-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.ba-metric-name{color:#64748b!important}
+.ba-metric-sub{color:#94a3b8!important}
+.ba-toggle{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.ba-btn:not(.active){color:#64748b!important}
+.challenge-section{background:#f8fafc!important}
+.challenge-tile{background:#fff!important;border:1px solid #e2e8f0!important}
+.challenge-tile h4{color:#0f172a!important}
+.challenge-tile p{color:#64748b!important}
+.challenge-answer{background:#f8fafc!important}
+.challenge-answer p{color:#475569!important}
+.proof-section{background:#f1f5f9!important}
+.case-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.case-metric{background:#f8fafc!important}
+.case-metric-label{color:#64748b!important}
+.quiz-section{background:#f8fafc!important}
+.quiz-q{color:#0f172a!important}
+.quiz-opt{background:#fff!important;border:1px solid #e2e8f0!important;color:#475569!important}
+.quiz-opt:hover{background:#f1f5f9!important;color:#0f172a!important}
+.quiz-result{background:#f1f5f9!important;border:1px solid #e2e8f0!important}
+.quiz-result h3{color:#0f172a!important}
+.quiz-result p{color:#64748b!important}
+.process-section{background:#f1f5f9!important}
+.timeline-content h4{color:#0f172a!important}
+.timeline-content p{color:#64748b!important}
+.ticker-item{color:#64748b!important}
+.cta-section{background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(79,70,229,.06),transparent 70%)!important}
+.cta-wrap h2{color:#0f172a!important}
+.cta-wrap p{color:#64748b!important}
+.cta-trust-item{color:#64748b!important}
+/* Hero widget light mode */
+.serp-mockup,.brand-preview,.content-calendar,.ideation-board,.ranking-viz{background:#fff!important;border-color:#e2e8f0!important}
+.serp-bar{background:#f1f5f9!important}
+.serp-bar-url,.serp-bar-lock{color:#475569!important}
+.serp-result.rank-2,.serp-result.rank-3{background:#f8fafc!important}
+.serp-title{color:#0f172a!important}
+.serp-desc{color:#64748b!important}
+.brand-type-row{background:#f1f5f9!important}
+.brand-logo-variant{background:#f1f5f9!important;color:#64748b!important}
+.cal-day-label{color:#94a3b8!important}
+.cal-cell.day{color:#94a3b8!important}
+.ib-card{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.ib-card-idea{color:#1e293b!important}
+.ib-card-hook{color:#64748b!important}
+.ib-metric{background:#f1f5f9!important}
+.ib-metric-label{color:#94a3b8!important}
+.content-type-chip{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.content-type-chip .label{color:#94a3b8!important}
+/* Growth loop / ranking viz */
+.loop-node{background:#f1f5f9!important;border-color:#e2e8f0!important;color:#0f172a!important}
+.loop-node.active{background:rgba(79,70,229,.08)!important}
+.rank-bar-bg{background:#e2e8f0!important}
+/* Meme / code cards */
+.meme-card{background:#f1f5f9!important;border-color:#e2e8f0!important;color:#0f172a!important}
+.meme-caption{color:#64748b!important}
+/* Misc dark overrides */
+.section h2,.section-center h2{color:#0f172a!important}
+.section p,.section-center p{color:#64748b!important}
+
+/* --- Heading Style Fix (match homepage) --- */
+h1,h2,h3,h4{
+  color:#0f172a!important;
+  font-family:'Space Grotesk',sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.04em!important;
+  line-height:1.1!important;
+}
+p{color:#64748b!important}
+.hero-sub{color:#64748b!important}
+.service-card p{color:#64748b!important}
+.case-card p{color:#64748b!important}
+.timeline-content p{color:#64748b!important}
+.cta-wrap p{color:#64748b!important}
+.quiz-result p{color:#64748b!important}
+/* Keep accent gradient text on hero spans */
+.hero h1 .accent{-webkit-text-fill-color:transparent!important}
+/* Keep stat numbers gradient */
+.hero-stat-num{-webkit-text-fill-color:transparent!important}
+.case-metric-val{-webkit-text-fill-color:transparent!important}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="AI Agents for Marketing | HIcentrik" />
+    <meta property="og:description" content="Autonomous AI agents for marketing by HIcentrik. From content pipelines to campaign execution — AI that works around the clock so your team does not have to." />
+    <meta property="og:url" content="https://hicentrik.com/ai-agents-marketing" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="AI Agents for Marketing | HIcentrik" />
+    <meta name="twitter:description" content="Autonomous AI agents for marketing by HIcentrik. From content pipelines to campaign execution — AI that works around the clock so your team does not have to." />
+    <link rel="canonical" href="https://hicentrik.com/ai-agents-marketing" />
+</head>
+<body>
+<div id="sp"></div>
+
+<!-- NAV -->
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section class="hero-section" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="sa" style="margin-bottom:1.5rem">
+      <span class="section-tag cyan" style="margin-right:.75rem">
+        <span style="width:8px;height:8px;border-radius:50%;background:#34D399;display:inline-block;animation:pulse-dot 1.5s ease-in-out infinite"></span>
+        AI AGENTS — LIVE
+      </span>
+      <span style="font-size:.78rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace">✦ NEW IN 2025</span>
+    </div>
+    <h1 class="hero-h1 sa" data-delay="1">Your Marketing<br><span class="gradient-cyan">Never Sleeps Again.</span></h1>
+    <p class="hero-sub sa" data-delay="2">Autonomous AI agents that research, create, publish, optimise, and report — 24/7, 365. <strong style="color:#4F46E5">Supervised by humans.</strong> Powered by the most capable models on earth.</p>
+
+    <div class="live-stats sa" data-delay="2">
+      <div class="live-stat">
+        <div class="live-stat-val" id="postsCount">14,823</div>
+        <div class="live-stat-label">Posts published this week ↑</div>
+      </div>
+      <div class="live-stat">
+        <div class="live-stat-val">₹2.4Cr</div>
+        <div class="live-stat-label">Ad spend optimised today</div>
+      </div>
+      <div class="live-stat">
+        <div class="live-stat-val">2.3s</div>
+        <div class="live-stat-label">Avg agent response time</div>
+      </div>
+    </div>
+
+    <div class="sa" data-delay="3" style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="#stack" class="btn-primary">Deploy Your First Agent →</a>
+      <a href="#how" class="btn-secondary">See How It Works</a>
+    </div>
+
+    <div class="terminal sa" data-delay="4">
+      <p class="t-line t-comment"># agent_loop running for @yourbrand</p>
+      <p class="t-line t-cmd">> running: brand_strategy.exe ............. <span class="t-ok">✓ done</span></p>
+      <p class="t-line t-cmd">> loading: human_insight.json .............. <span class="t-ok">✓ done</span></p>
+      <p class="t-line t-cmd">> scanning: competitor_landscape ........... <span class="t-ok">✓ done</span></p>
+      <p class="t-line t-warn">> WARNING: competitors not found in top 3 results</p>
+      <p class="t-line t-cmd">> deploying: content_domination.sh ......... <span class="t-ok">✓ live</span></p>
+      <p class="t-line" style="color:#A78BFA">> SUCCESS: market_dominance.achieved <span style="animation:blink 1s step-end infinite;color:#67E8F9">█</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Posts Published This Month <span>18,400+</span></span>
+    <span class="ticker-item">Ad Spend Managed <span>₹47Cr+</span></span>
+    <span class="ticker-item">Agent Uptime <span>99.2%</span></span>
+    <span class="ticker-item">Avg Campaign ROI <span>6.8×</span></span>
+    <span class="ticker-item">Response Time <span>2.3 seconds</span></span>
+    <span class="ticker-item">Brands Running Agents <span>150+</span></span>
+    <span class="ticker-item">Posts Published This Month <span>18,400+</span></span>
+    <span class="ticker-item">Ad Spend Managed <span>₹47Cr+</span></span>
+    <span class="ticker-item">Agent Uptime <span>99.2%</span></span>
+  </div>
+</div>
+
+<!-- WHAT IS AN AGENT -->
+<section style="padding:7rem 0;background:#F8F7FF">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🧠 Demystified</span>
+      <h2>Not a Chatbot. Not a Dashboard.<br><span class="gradient-text">An Agent.</span></h2>
+      <p>Most people have heard of AI tools. Far fewer have seen what happens when those tools stop waiting for instructions and start acting on their own.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div style="border-radius:20px;padding:2rem;background:#fff;border:1.5px solid rgba(239,68,68,.15);box-shadow:0 2px 12px rgba(0,0,0,.04)">
+        <div style="font-size:2rem;margin-bottom:1rem">🐢</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EF4444;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem">Traditional Marketing</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.875rem">Human does everything manually</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.625rem">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#EF4444;margin-top:2px">✗</span>Slow — limited to working hours</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#EF4444;margin-top:2px">✗</span>Inconsistent — humans get tired</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#EF4444;margin-top:2px">✗</span>Expensive — scales with headcount</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#EF4444;margin-top:2px">✗</span>Reactive — always behind the curve</li>
+        </ul>
+      </div>
+      <div style="border-radius:20px;padding:2rem;background:#fff;border:1.5px solid rgba(249,115,22,.15);box-shadow:0 2px 12px rgba(0,0,0,.04)">
+        <div style="font-size:2rem;margin-bottom:1rem">⚡</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F97316;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem">Basic AI Tools</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.875rem">Human drives, AI assists one task</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.625rem">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#F97316;margin-top:2px">~</span>Faster — but still needs direction</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#F97316;margin-top:2px">~</span>Siloed — each tool works alone</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#F97316;margin-top:2px">~</span>No memory — starts fresh each time</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.6)"><span style="color:#F97316;margin-top:2px">~</span>No loop — can't self-improve</li>
+        </ul>
+      </div>
+      <div style="border-radius:20px;padding:2rem;background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(6,182,212,.04));border:1.5px solid rgba(79,70,229,.2);box-shadow:0 8px 32px rgba(79,70,229,.1)">
+        <div style="font-size:2rem;margin-bottom:1rem">🚀</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem">HIcentrik AI Agents</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.875rem">Autonomous loops, human-supervised</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.625rem">
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669;margin-top:2px">✓</span>Plan → Execute → Measure → Optimise</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669;margin-top:2px">✓</span>24/7 — never pauses, never tires</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669;margin-top:2px">✓</span>Learns — gets smarter every cycle</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669;margin-top:2px">✓</span>Human oversight on every output</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(15,23,42,.03),rgba(79,70,229,.03));border:1px dashed rgba(79,70,229,.2);border-radius:14px;padding:1.25rem 1.5rem;margin-top:2.5rem;font-size:.9rem;color:rgba(15,23,42,.65);font-style:italic;line-height:1.65;max-width:680px;margin-left:auto;margin-right:auto;text-align:center" class="sa">
+      🤖 "Me at 3am: sleeping. My HIcentrik AI Agent at 3am: published 12 posts, optimised 4 ad campaigns, replied to 67 DMs, found 3 viral trends, and filed a report. Good morning, boss."
+    </div>
+  </div>
+</section>
+
+<!-- AGENT STACK -->
+<section style="padding:7rem 0;background:#fff" id="stack">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag cyan">🤖 The Agents</span>
+      <h2>Meet Your New<br><span class="gradient-text">Marketing Team</span></h2>
+      <p>Six specialist agents. Each with a personality, a purpose, and an obsession with your results. Add the ones you need to your stack.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div class="agent-card" style="--agent-color:linear-gradient(90deg,#EC4899,#F97316)">
+        <div class="agent-badge">CONTENT</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem">🎨</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.625rem">ContentBot 9000</h3>
+        <p style="font-size:.88rem;color:rgba(15,23,42,.6);line-height:1.65;margin-bottom:.75rem">Writes 300+ pieces of content/month. Briefed by humans. Produced by AI. Approved by results. Never misses a deadline, never has a creative block.</p>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem">Powered by: GPT-4o + Claude 3.5</div>
+        <button class="add-stack-btn" data-agent="ContentBot 9000" onclick="addToStack(this)">+ Add to My Stack</button>
+      </div>
+      <div class="agent-card" style="--agent-color:linear-gradient(90deg,#4F46E5,#06B6D4)">
+        <div class="agent-badge">INTELLIGENCE</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem">📡</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.625rem">TrendRadar</h3>
+        <p style="font-size:.88rem;color:rgba(15,23,42,.6);line-height:1.65;margin-bottom:.75rem">Monitors 10,000+ data signals/day. Tells your team what to jump on 48 hours before everyone else does. Thinks of it as your marketing department's early-warning system.</p>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem">Powered by: Custom scraping + GPT-4o</div>
+        <button class="add-stack-btn" data-agent="TrendRadar" onclick="addToStack(this)">+ Add to My Stack</button>
+      </div>
+      <div class="agent-card" style="--agent-color:linear-gradient(90deg,#F97316,#FBBF24)">
+        <div class="agent-badge">PERFORMANCE</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem">💰</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.625rem">AdOptimiser</h3>
+        <p style="font-size:.88rem;color:rgba(15,23,42,.6);line-height:1.65;margin-bottom:.75rem">Self-improving paid campaigns. Tests 50+ ad variations. Kills losers automatically. Doubles down on winners. Runs on Meta, Google, TikTok, LinkedIn. Sleeps never.</p>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem">Powered by: Custom RL + Claude 3.5</div>
+        <button class="add-stack-btn" data-agent="AdOptimiser" onclick="addToStack(this)">+ Add to My Stack</button>
+      </div>
+      <div class="agent-card" style="--agent-color:linear-gradient(90deg,#10B981,#4F46E5)">
+        <div class="agent-badge">COMMUNITY</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem">💬</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.625rem">EngagementEngine</h3>
+        <p style="font-size:.88rem;color:rgba(15,23,42,.6);line-height:1.65;margin-bottom:.75rem">Community management at scale. 2-minute avg response time. Sounds human because humans wrote the playbook. Knows when to escalate to your team. Never rude, never tired.</p>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem">Powered by: Claude 3.5 + custom persona</div>
+        <button class="add-stack-btn" data-agent="EngagementEngine" onclick="addToStack(this)">+ Add to My Stack</button>
+      </div>
+      <div class="agent-card" style="--agent-color:linear-gradient(90deg,#7C3AED,#06B6D4)">
+        <div class="agent-badge">ORGANIC</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem">🕷️</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.625rem">SEOSpider</h3>
+        <p style="font-size:.88rem;color:rgba(15,23,42,.6);line-height:1.65;margin-bottom:.75rem">Crawls, clusters, and creates content that ranks. Never sleeps. Never takes a keyword holiday. Monitors SERP shifts and adapts your content strategy in real time.</p>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem">Powered by: Custom crawler + GPT-4o</div>
+        <button class="add-stack-btn" data-agent="SEOSpider" onclick="addToStack(this)">+ Add to My Stack</button>
+      </div>
+      <div class="agent-card" style="--agent-color:linear-gradient(90deg,#059669,#4F46E5)">
+        <div class="agent-badge">ANALYTICS</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem">📊</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.625rem">InsightOracle</h3>
+        <p style="font-size:.88rem;color:rgba(15,23,42,.6);line-height:1.65;margin-bottom:.75rem">Turns raw data into clear decisions. Weekly reports you actually read. Because they're actually useful. Connects all your channels into one coherent story every Monday morning.</p>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem">Powered by: Claude 3.5 + data connectors</div>
+        <button class="add-stack-btn" data-agent="InsightOracle" onclick="addToStack(this)">+ Add to My Stack</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK TRAY -->
+<div id="stackTray">
+  <div>
+    <div id="stackCount" style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:#A5B4FC">0 Agents</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace">in your stack</div>
+  </div>
+  <div id="stackNames" style="flex:1;font-size:.78rem;color:rgba(255,255,255,.55);font-family:'JetBrains Mono',monospace"></div>
+  <a href="index-standalone.html#contact" class="btn-nav" style="white-space:nowrap;font-size:.82rem;padding:8px 18px">Deploy Stack →</a>
+  <button onclick="clearStack()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:.82rem;font-family:inherit">Clear</button>
+</div>
+
+<!-- HOW IT WORKS -->
+<section style="padding:7rem 0;background:#F0F7FF" id="how">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag green">📅 Deployment Process</span>
+      <h2>From Briefing to Live<br><span class="gradient-text">in 7 Days</span></h2>
+      <p>Not months of onboarding. Not a PhD in AI. Just a week, a conversation, and results that follow shortly after.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;max-width:720px;margin:0 auto" class="sa">
+      <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:2.5rem;position:relative">
+        <div style="position:absolute;left:26px;top:56px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(79,70,229,.3),transparent);z-index:0"></div>
+        <div class="step-circle" style="background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(6,182,212,.1));border:2px solid rgba(79,70,229,.3)">📋</div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:.4rem">Day 1–2</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem">Human Strategy Session</h4>
+          <p style="font-size:.9rem;color:rgba(15,23,42,.6);line-height:1.65">We map your goals, audience, tone of voice, competitive landscape, and success metrics. This is the soul we'll give your agents.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:2.5rem;position:relative">
+        <div style="position:absolute;left:26px;top:56px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(79,70,229,.3),transparent);z-index:0"></div>
+        <div class="step-circle" style="background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(79,70,229,.1));border:2px solid rgba(124,58,237,.3)">🧬</div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.4rem">Day 3–4</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem">Agent Configuration & Training</h4>
+          <p style="font-size:.9rem;color:rgba(15,23,42,.6);line-height:1.65">We train your agents on your brand's DNA — voice, audience, past content, competitive context. This is where the agent becomes yours, not generic.</p>
+          <div style="margin-top:.875rem;padding:.75rem 1rem;background:rgba(15,23,42,.03);border:1px dashed rgba(124,58,237,.2);border-radius:10px;font-size:.82rem;color:rgba(15,23,42,.55);font-style:italic">"Training your AI Agent on your brand is like actually onboarding someone properly instead of throwing them into Slack and hoping for the best. Revolutionary concept." 🙃</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:2.5rem;position:relative">
+        <div style="position:absolute;left:26px;top:56px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(8,145,178,.3),transparent);z-index:0"></div>
+        <div class="step-circle" style="background:linear-gradient(135deg,rgba(8,145,178,.15),rgba(79,70,229,.1));border:2px solid rgba(8,145,178,.3)">🔬</div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0891B2;font-family:'JetBrains Mono',monospace;margin-bottom:.4rem">Day 5–6</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem">Test Runs & Human QA</h4>
+          <p style="font-size:.9rem;color:rgba(15,23,42,.6);line-height:1.65">Agents run test cycles. Our human team reviews every output. We calibrate until everything sounds right, feels right, and converts right.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:2.5rem;position:relative">
+        <div style="position:absolute;left:26px;top:56px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(16,185,129,.3),transparent);z-index:0"></div>
+        <div class="step-circle" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(8,145,178,.1));border:2px solid rgba(16,185,129,.3)">🚀</div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#059669;font-family:'JetBrains Mono',monospace;margin-bottom:.4rem">Day 7</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem">GO LIVE</h4>
+          <p style="font-size:.9rem;color:rgba(15,23,42,.6);line-height:1.65">Agents deploy. Humans supervise. Your marketing starts running while you sleep. Week 1 data starts flowing in immediately.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:1.5rem;align-items:flex-start">
+        <div class="step-circle" style="background:linear-gradient(135deg,rgba(79,70,229,.2),rgba(124,58,237,.15));border:2px solid rgba(79,70,229,.4)">🧠</div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:.4rem">Week 2+</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem">Continuous Learning Loop</h4>
+          <p style="font-size:.9rem;color:rgba(15,23,42,.6);line-height:1.65">Agents get smarter every cycle. Every piece of data feeds back into the system. Month 6 performance is always dramatically better than Month 1.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="dark-section" style="padding:7rem 0">
+  <div class="section-wrap" style="position:relative;z-index:1">
+    <div class="section-header sa" style="color:#fff">
+      <span class="section-tag green">📊 Agent Performance</span>
+      <h2 style="color:#fff">What Happens When You<br><span class="gradient-cyan">Automate the Right Way</span></h2>
+      <p style="color:rgba(248,250,255,.6)">These aren't projections. These are numbers from agents currently running for our clients, right now.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:4rem" class="sa">
+      <div style="text-align:center;padding:2rem 1.5rem;border:1px solid #e2e8f0;border-radius:18px;background:#ffffff">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#A5B4FC,#67E8F9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">18,400+</div>
+        <div style="color:rgba(248,250,255,.55);font-size:.85rem;margin-top:.5rem">Content pieces generated</div>
+      </div>
+      <div style="text-align:center;padding:2rem 1.5rem;border:1px solid #e2e8f0;border-radius:18px;background:#ffffff">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#FCD34D,#F97316);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">₹47Cr+</div>
+        <div style="color:rgba(248,250,255,.55);font-size:.85rem;margin-top:.5rem">Ad spend managed by agents</div>
+      </div>
+      <div style="text-align:center;padding:2rem 1.5rem;border:1px solid #e2e8f0;border-radius:18px;background:#ffffff">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#34D399,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">99.2%</div>
+        <div style="color:rgba(248,250,255,.55);font-size:.85rem;margin-top:.5rem">Agent uptime — they never call in sick</div>
+      </div>
+      <div style="text-align:center;padding:2rem 1.5rem;border:1px solid #e2e8f0;border-radius:18px;background:#ffffff">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#C084FC,#F472B6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">6.8×</div>
+        <div style="color:rgba(248,250,255,.55);font-size:.85rem;margin-top:.5rem">Avg ROI across agent campaigns</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:2rem">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#EC4899,#F97316);display:flex;align-items:center;justify-content:center;font-size:1.1rem">🧴</div>
+          <div><div style="font-weight:700;font-size:.9rem;color:#fff">D2C Beauty Brand</div><div style="font-size:.72rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace">ContentBot + EngagementEngine</div></div>
+        </div>
+        <p style="font-size:.85rem;color:rgba(248,250,255,.65);font-style:italic;line-height:1.65;margin-bottom:1rem">"The agent produces more content in a week than our 3-person team did in a month. And it sounds like us. We didn't believe it until we saw it."</p>
+        <div style="font-size:.8rem;font-weight:600;color:#A5B4FC">Neha R. — Head of Marketing</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;margin-top:3px">3 months → 340% content output ↑</div>
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:2rem">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#4F46E5,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:1.1rem">💻</div>
+          <div><div style="font-weight:700;font-size:.9rem;color:#fff">SaaS Platform</div><div style="font-size:.72rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace">AdOptimiser + TrendRadar</div></div>
+        </div>
+        <p style="font-size:.85rem;color:rgba(248,250,255,.65);font-style:italic;line-height:1.65;margin-bottom:1rem">"Our CAC dropped 42% in 90 days. The agent was running A/B tests faster than our team could approve them. We just approved the winners."</p>
+        <div style="font-size:.8rem;font-weight:600;color:#A5B4FC">Amit K. — Growth Lead</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;margin-top:3px">90 days → 42% CAC reduction ↓</div>
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:2rem">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#F97316,#FBBF24);display:flex;align-items:center;justify-content:center;font-size:1.1rem">🏢</div>
+          <div><div style="font-weight:700;font-size:.9rem;color:#fff">B2B Services Firm</div><div style="font-size:.72rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace">SEOSpider + InsightOracle</div></div>
+        </div>
+        <p style="font-size:.85rem;color:rgba(248,250,255,.65);font-style:italic;line-height:1.65;margin-bottom:1rem">"Organic traffic up 280% in 4 months. We went from page 4 to page 1 for 23 of our target keywords. The agent just… figured it out."</p>
+        <div style="font-size:.8rem;font-weight:600;color:#A5B4FC">Priya S. — CEO</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;margin-top:3px">4 months → 280% organic traffic ↑</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE SELECTOR -->
+<section style="padding:7rem 0;background:#fff" id="selector">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🎯 Find Your Stack</span>
+      <h2>What Does Your Brand<br><span class="gradient-text">Actually Need?</span></h2>
+      <p>Select your biggest challenges. We'll show you exactly which agents will fix them.</p>
+    </div>
+    <div style="max-width:720px;margin:0 auto" class="sa">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem;margin-bottom:2rem" id="challengeGrid">
+        <button class="challenge-tile" onclick="selectChallenge(this,'content')">📝 Not enough content being produced</button>
+        <button class="challenge-tile" onclick="selectChallenge(this,'ads')">💰 Wasting budget on ads that don't convert</button>
+        <button class="challenge-tile" onclick="selectChallenge(this,'engagement')">📉 Low social engagement and reach</button>
+        <button class="challenge-tile" onclick="selectChallenge(this,'seo')">🔍 Not ranking on Google for our keywords</button>
+        <button class="challenge-tile" onclick="selectChallenge(this,'response')">💬 Too slow responding to customers/leads</button>
+        <button class="challenge-tile" onclick="selectChallenge(this,'data')">📊 No idea what the data actually means</button>
+      </div>
+      <div id="challengeResult" style="display:none;background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(6,182,212,.03));border:1px solid rgba(79,70,229,.15);border-radius:16px;padding:2rem;animation:slideUp .4s ease">
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem">Based on your challenges, you need:</h4>
+        <div id="recommendedAgents" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem"></div>
+        <a href="index-standalone.html#contact" class="btn-primary">Deploy These Agents →</a>
+        <button onclick="resetChallenges()" style="display:block;margin-top:.875rem;background:none;border:none;color:rgba(15,23,42,.4);cursor:pointer;font-size:.85rem;font-family:inherit">↩ Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding:7rem 0;background:#F8F7FF" id="pricing">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag orange">💎 Investment</span>
+      <h2>Agent Pricing That<br><span class="gradient-text">Actually Makes Sense</span></h2>
+      <p>All plans include human oversight, weekly strategy calls, and our 90-day growth guarantee. Because agents without humans aren't our style.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:900px;margin:0 auto" class="sa">
+      <div class="price-card">
+        <div style="font-size:1.5rem;margin-bottom:.875rem">🌱</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.375rem">Starter Stack</h3>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.5);margin-bottom:1.5rem">1–2 agents. For brands just beginning to automate.</p>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.25rem;font-weight:700;margin-bottom:.25rem">₹25K<span style="font-size:1rem;font-weight:500;color:rgba(15,23,42,.4)">/mo</span></div>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:1.75rem">~₹833/day for 24/7 AI marketing</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem">
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Choose any 2 agents</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Weekly strategy call</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Human oversight included</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Monthly performance report</li>
+        </ul>
+        <a href="index-standalone.html#contact" class="btn-secondary" style="width:100%;justify-content:center">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="popular-badge">⚡ Most Popular</div>
+        <div style="font-size:1.5rem;margin-bottom:.875rem">🚀</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.375rem">Growth Suite</h3>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.5);margin-bottom:1.5rem">3–4 agents. For brands serious about scale.</p>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.25rem;font-weight:700;margin-bottom:.25rem">₹55K<span style="font-size:1rem;font-weight:500;color:rgba(15,23,42,.4)">/mo</span></div>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:1.75rem">~₹1,833/day for a full AI team</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem">
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Choose any 4 agents</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Bi-weekly strategy call</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Dedicated human strategist</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Weekly reports + live dashboard</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Priority support</li>
+        </ul>
+        <a href="index-standalone.html#contact" class="btn-primary" style="width:100%;justify-content:center">Get Started</a>
+      </div>
+      <div class="price-card">
+        <div style="font-size:1.5rem;margin-bottom:.875rem">👑</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.375rem">Full Dominance</h3>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.5);margin-bottom:1.5rem">All 6 agents + custom model. Total market control.</p>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:2.25rem;font-weight:700;margin-bottom:.25rem">₹1.2L<span style="font-size:1rem;font-weight:500;color:rgba(15,23,42,.4)">/mo</span></div>
+        <div style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:1.75rem">Your own AI marketing department</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem">
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>All 6 agents + custom model</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Weekly leadership briefing</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Senior strategist on-call</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>90-day growth guarantee</li>
+          <li style="display:flex;gap:8px;font-size:.88rem;color:rgba(15,23,42,.7)"><span style="color:#059669">✓</span>Custom agent configuration</li>
+        </ul>
+        <a href="index-standalone.html#contact" class="btn-secondary" style="width:100%;justify-content:center">Talk to Us</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:rgba(15,23,42,.4);margin-top:2rem;font-family:'JetBrains Mono',monospace">All plans: 90-day growth guarantee · No lock-in after month 3 · Cancel anytime</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap" style="max-width:720px">
+    <div class="section-header sa">
+      <span class="section-tag">❓ Common Questions</span>
+      <h2>Your AI Agent<br><span class="gradient-text">Questions, Answered</span></h2>
+    </div>
+    <div class="sa" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Will AI replace my marketing team? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>No. It'll make your 2-person team do the work of 20. Agents handle the high-volume, repetitive execution. Your humans handle strategy, relationships, and creative direction. It's the best kind of promotion — your team gets to think more and type less.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How does it 'sound like us'? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>We train it on your brand voice guide, past content, audience data, and approved writing samples. The agent learns your specific dialect — your humour, your formality level, your preferred vocabulary. Then humans review everything before it goes live. Nothing sounds off-brand because we don't let it.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What if the AI posts something wrong? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Our human review layer catches issues before anything goes live. Every agent output goes through a QA gate. We're obsessive about this. In 18 months of running agents for clients, we have had zero brand-damaging incidents. We're not cavalier with your reputation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I see what it's doing in real time? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Yes. Live dashboard. Full transparency. You can see every piece of content queued, every ad variation being tested, every metric being tracked. We actively want you to watch — it's better when you're engaged with the process.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is this just ChatGPT with a wrapper? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>If your car had a "just an engine" wrapper, you'd still call it a car. Our agents are purpose-built autonomous systems — not a prompt you run manually. They plan, execute, measure, and adapt in loops. ChatGPT waits for you to type. Our agents are already working while you sleep.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="dark-section" style="padding:8rem 0" id="contact">
+  <div class="section-wrap" style="position:relative;z-index:1;text-align:center">
+    <div class="sa">
+      <span class="section-tag cyan" style="margin-bottom:2rem">🚀 Ready to Deploy?</span>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:#fff;margin-bottom:1rem;letter-spacing:-.04em">Your Competitors Already Have<br><span class="gradient-cyan">AI Working For Them.</span></h2>
+      <p style="color:rgba(248,250,255,.7);font-size:1.1rem;max-width:520px;margin:0 auto 2.5rem;line-height:1.75">The question is whether their AI has a human team making it smart. Ours does. Yours can too.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="index-standalone.html#contact" class="btn-primary" style="font-size:1.05rem;padding:16px 36px">Deploy Your Agent Stack →</a>
+        <a href="#stack" class="btn-ghost">Build My Stack First</a>
+      </div>
+      <p style="color:rgba(248,250,255,.35);font-size:.82rem;font-family:'JetBrains Mono',monospace;margin-top:2rem">Agent configuration takes 7 days. Every week you wait is a week your competitor gains ground. ✦</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<script src="footer.js"></script>
+
+<script>
+// Scroll progress + nav
+window.addEventListener('scroll',()=>{
+  document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+// Scroll animations
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+// Live counter update
+setInterval(()=>{
+  var el=document.getElementById('postsCount');
+  if(el){var n=parseInt(el.textContent.replace(/,/g,''));el.textContent=(n+Math.floor(Math.random()*3+1)).toLocaleString();}
+},4000);
+// Agent stack
+var stack=[];
+function addToStack(btn){
+  var name=btn.dataset.agent;
+  if(stack.includes(name)){
+    stack=stack.filter(a=>a!==name);
+    btn.textContent='+ Add to My Stack';
+    btn.classList.remove('added');
+  } else {
+    stack.push(name);
+    btn.textContent='✓ Added!';
+    btn.classList.add('added');
+  }
+  updateTray();
+}
+function updateTray(){
+  var tray=document.getElementById('stackTray');
+  document.getElementById('stackCount').textContent=stack.length+' Agent'+(stack.length!==1?'s':'');
+  document.getElementById('stackNames').textContent=stack.slice(0,2).join(', ')+(stack.length>2?' +more':'');
+  tray.classList.toggle('visible',stack.length>0);
+}
+function clearStack(){
+  stack=[];
+  document.querySelectorAll('.add-stack-btn').forEach(b=>{b.textContent='+ Add to My Stack';b.classList.remove('added')});
+  updateTray();
+}
+// Challenge selector
+var selected=[];
+var agentMap={content:'ContentBot 9000',ads:'AdOptimiser',engagement:'EngagementEngine',seo:'SEOSpider',response:'EngagementEngine',data:'InsightOracle'};
+var agentDesc={
+  'ContentBot 9000':'Writes 300+ content pieces/month — so you never run out of things to say.',
+  'AdOptimiser':'Self-tests 50+ ad variations and automatically reallocates budget to winners.',
+  'EngagementEngine':'Responds to DMs and comments in under 2 minutes, 24/7.',
+  'SEOSpider':'Monitors and improves your search rankings continuously.',
+  'InsightOracle':'Turns all your data into clear, actionable weekly decisions.'
+};
+function selectChallenge(btn,type){
+  btn.classList.toggle('selected');
+  var idx=selected.indexOf(type);
+  if(idx>-1)selected.splice(idx,1);else selected.push(type);
+  if(selected.length>=2){
+    var recs=[...new Set(selected.map(s=>agentMap[s]))];
+    var html=recs.map(a=>'<div style="display:flex;gap:10px;align-items:flex-start;padding:.875rem;background:#fff;border-radius:10px;border:1px solid rgba(79,70,229,.12)"><div style="font-size:1.2rem">🤖</div><div><div style="font-weight:700;font-size:.9rem;margin-bottom:2px">'+a+'</div><div style="font-size:.82rem;color:rgba(15,23,42,.55)">'+agentDesc[a]+'</div></div></div>').join('');
+    document.getElementById('recommendedAgents').innerHTML=html;
+    document.getElementById('challengeResult').style.display='block';
+  }
+}
+function resetChallenges(){
+  selected=[];
+  document.querySelectorAll('.challenge-tile').forEach(t=>t.classList.remove('selected'));
+  document.getElementById('challengeResult').style.display='none';
+}
+// FAQ
+function toggleFaq(btn){
+  var item=btn.closest('.faq-item');
+  var wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+// Mobile nav
+document.getElementById('mobileBtn').addEventListener('click',()=>{
+  var m=document.getElementById('navMenu');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+  m.style.flexDirection='column';m.style.position='fixed';m.style.top='72px';
+  m.style.left='0';m.style.right='0';m.style.background='rgba(255,255,255,.97)';
+  m.style.padding='1rem';m.style.borderBottom='1px solid rgba(15,23,42,.08)';m.style.zIndex='999';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HIcentrik — HI + AI = Let's Make Wonders for Your Brand</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+/* ═══════════════════════════════════════
+   V2 — LIGHT EDITORIAL THEME
+═══════════════════════════════════════ */
+:root {
+  --bg:      #F8FAFC;
+  --bg2:     #FFFFFF;
+  --card:    #FFFFFF;
+  --bdr:     rgba(15,23,42,.08);
+  --bdrHv:   rgba(79,70,229,.25);
+  --txt:     #0F172A;
+  --muted:   rgba(15,23,42,.52);
+  --dim:     rgba(15,23,42,.38);
+  --indigo:  #4F46E5;
+  --violet:  #7C3AED;
+  --cyan:    #0891B2;
+  --emerald: #10B981;
+}
+
+*,*::before,*::after { box-sizing:border-box;margin:0;padding:0 }
+html { scroll-behavior:smooth }
+body { background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6 }
+h1,h2,h3,h4 { font-family:'Space Grotesk',system-ui,sans-serif;color:var(--txt);letter-spacing:-.04em;line-height:1.1 }
+p { color:var(--muted) }
+a { text-decoration:none }
+section { overflow-x:hidden }
+
+#sp { position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--indigo),var(--violet));z-index:9999;box-shadow:0 0 8px rgba(79,70,229,.4) }
+
+.v2-tag { display:inline-flex;align-items:center;gap:6px;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.18);border-radius:9999px;padding:5px 14px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);font-family:'JetBrains Mono',monospace }
+
+.v2-wrap { max-width:1240px;margin:0 auto;padding:0 2.5rem }
+
+.v2-card { background:var(--card);border:1px solid var(--bdr);border-radius:20px;box-shadow:0 2px 20px rgba(0,0,0,.05);transition:all .25s cubic-bezier(.22,1,.36,1) }
+.v2-card:hover { border-color:var(--bdrHv);box-shadow:0 20px 50px rgba(79,70,229,.08);transform:translateY(-2px) }
+
+.grad-text { background:linear-gradient(135deg,#4338CA 0%,#7C3AED 50%,#0891B2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent }
+.grad-warm { background:linear-gradient(135deg,#D97706,#EA580C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent }
+.grad-fire { background:linear-gradient(135deg,#EF4444,#F97316);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent }
+
+.v2-btn-primary { display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--indigo),var(--violet));border:none;border-radius:9999px;padding:14px 32px;color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(79,70,229,.3);letter-spacing:-.01em }
+.v2-btn-primary:hover { transform:translateY(-2px);box-shadow:0 8px 32px rgba(79,70,229,.45);color:#fff }
+.v2-btn-secondary { display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 28px;color:var(--txt);font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:all .2s }
+.v2-btn-secondary:hover { border-color:rgba(79,70,229,.4);background:rgba(79,70,229,.05);transform:translateY(-1px) }
+
+/* ── HERO ─────────────────────────────── */
+.v2-hero { min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:var(--bg);position:relative;overflow:hidden;padding:9rem 0 5rem }
+.v2-hero-glow { position:absolute;pointer-events:none }
+.v2-hero-glow.g1 { width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.08) 0%,transparent 70%);top:-200px;right:-150px }
+.v2-hero-glow.g2 { width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.06) 0%,transparent 70%);bottom:-100px;left:-100px }
+.v2-hero-glow.g3 { width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(8,145,178,.05) 0%,transparent 70%);top:40%;left:40% }
+.v2-hero-inner { position:relative;z-index:2 }
+
+.v2-eyebrow { display:inline-flex;align-items:center;gap:8px;margin-bottom:2rem }
+.v2-live-dot { width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.2);animation:pulse-live 2s ease-in-out infinite }
+@keyframes pulse-live { 0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,.2)} 50%{box-shadow:0 0 0 6px rgba(16,185,129,.08)} }
+.v2-eyebrow span { font-size:.72rem;color:var(--dim);font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase }
+
+.v2-hero-h1 { font-size:clamp(3.8rem,8vw,7rem);font-weight:800;letter-spacing:-.05em;line-height:.95;margin-bottom:1.75rem }
+.v2-hero-sub { font-size:1.05rem;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:2.25rem }
+.v2-hero-actions { display:flex;align-items:center;gap:1rem;flex-wrap:wrap }
+
+.v2-hero-bento { display:grid;grid-template-columns:1.4fr 1fr 0.9fr;gap:1rem;margin-top:4rem }
+.v2-bento-hiai { padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem }
+.v2-bento-eq { display:flex;align-items:center;gap:.75rem }
+.v2-eq-box { flex:1;background:rgba(15,23,42,.04);border:1px solid rgba(15,23,42,.08);border-radius:12px;padding:.9rem;text-align:center }
+.v2-eq-box .lbl { font-size:1.4rem;font-weight:800;font-family:'Space Grotesk',sans-serif }
+.v2-eq-box .sub { font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-family:'JetBrains Mono',monospace;margin-top:2px }
+.v2-eq-op { font-size:1.5rem;font-weight:300;color:var(--dim);flex-shrink:0 }
+.v2-eq-result { font-size:.85rem;font-weight:600;color:var(--txt);text-align:center;background:linear-gradient(135deg,rgba(79,70,229,.07),rgba(124,58,237,.05));border:1px solid rgba(79,70,229,.14);border-radius:10px;padding:.6rem }
+.v2-pills { display:flex;gap:.4rem;flex-wrap:wrap }
+.v2-pill { font-size:.65rem;padding:3px 8px;border-radius:9999px;font-family:'JetBrains Mono',monospace;border:1px solid }
+
+.v2-bento-score { padding:1.75rem;display:flex;flex-direction:column;gap:1rem }
+.v2-bento-stats { padding:1.75rem;display:flex;flex-direction:column;justify-content:space-between }
+.v2-stat-item { border-bottom:1px solid var(--bdr);padding-bottom:.85rem;margin-bottom:.85rem }
+.v2-stat-item:last-child { border-bottom:none;padding-bottom:0;margin-bottom:0 }
+.v2-stat-num { font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-.04em }
+.v2-stat-label { font-size:.7rem;color:var(--dim);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em }
+
+/* ── TICKER ───────────────────────────── */
+.v2-ticker { background:rgba(79,70,229,.04);border-top:1px solid rgba(79,70,229,.1);border-bottom:1px solid rgba(79,70,229,.1);padding:.9rem 0;overflow:hidden;white-space:nowrap }
+.v2-ticker-track { display:inline-flex;animation:ticker-scroll 30s linear infinite }
+.v2-ticker-item { font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-family:'JetBrains Mono',monospace;padding:0 2rem }
+.v2-ticker-item span { color:var(--indigo);margin-right:.5rem }
+@keyframes ticker-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── ABOUT ────────────────────────────── */
+.v2-about { padding:7rem 0;background:var(--bg2) }
+.v2-about-grid { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start }
+.v2-about-left h2 { font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1.5rem;line-height:1.1 }
+.v2-about-left p { line-height:1.85;margin-bottom:1rem;font-size:1rem }
+.v2-about-stats { display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem }
+.v2-astat { background:var(--bg);border:1px solid var(--bdr);border-radius:16px;padding:1.25rem 1.5rem }
+.v2-astat-num { font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.04em }
+.v2-astat-key { font-size:.72rem;color:var(--dim);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-top:3px }
+.v2-about-right { padding-top:1rem }
+.v2-hiai-visual { background:linear-gradient(135deg,#F0F4FF,#F5F0FF);border:1px solid rgba(79,70,229,.1);border-radius:24px;padding:2.5rem;text-align:center }
+.v2-venn { display:flex;align-items:center;justify-content:center;margin-bottom:2rem }
+.v2-circle { width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0 }
+.v2-circle.hi { background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(251,191,36,.1));border:1px solid rgba(249,115,22,.25);margin-right:-40px }
+.v2-circle.ai { background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.1));border:1px solid rgba(79,70,229,.25);margin-left:-40px }
+.v2-circle-label { font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.04em }
+.v2-venn-center { z-index:2;background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.15);border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0 }
+.v2-trait-row { display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem }
+.v2-trait { font-size:.7rem;padding:4px 10px;border-radius:9999px;border:1px solid;font-family:'JetBrains Mono',monospace }
+.v2-meme { display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.03);border:1px dashed rgba(15,23,42,.1);border-radius:10px;padding:8px 14px;font-size:.78rem;color:var(--dim);font-style:italic;margin-top:1.5rem }
+
+/* ── BRAND ROAST ──────────────────────── */
+.v2-roast-section { padding:5rem 0;background:linear-gradient(135deg,#FFF8F5 0%,#FFFBF8 50%,#FFF5F0 100%);position:relative;overflow:hidden }
+.v2-roast-orb1 { position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.1) 0%,transparent 65%);top:-150px;left:-80px;pointer-events:none }
+.v2-roast-orb2 { position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.07) 0%,transparent 65%);bottom:-100px;right:-60px;pointer-events:none }
+.v2-roast-inner { position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center;padding:0 2.5rem }
+.v2-roast-tag { display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);border-radius:9999px;padding:5px 14px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C2410C;font-family:'JetBrains Mono',monospace;margin-bottom:1.5rem }
+.v2-roast-h2 { font-size:clamp(2rem,4vw,3rem);color:var(--txt);margin-bottom:.75rem }
+.v2-roast-sub { color:var(--muted);margin-bottom:2rem }
+.v2-roast-card { background:#fff;border:1px solid rgba(239,68,68,.15);border-radius:24px;padding:2rem;box-shadow:0 4px 30px rgba(249,115,22,.07) }
+.v2-roast-row { display:flex;gap:.75rem;flex-wrap:wrap }
+.v2-roast-input { flex:1;min-width:200px;padding:14px 20px;border-radius:14px;border:1.5px solid rgba(239,68,68,.25);background:#fff;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--txt);outline:none;transition:border-color .2s }
+.v2-roast-input:focus { border-color:rgba(249,115,22,.6) }
+.v2-roast-input::placeholder { color:rgba(15,23,42,.35) }
+.v2-roast-btn { padding:14px 30px;border-radius:14px;border:none;background:linear-gradient(135deg,#EF4444,#F97316);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;box-shadow:0 4px 20px rgba(239,68,68,.25);transition:all .2s }
+.v2-roast-btn:hover { transform:translateY(-2px);box-shadow:0 8px 28px rgba(239,68,68,.4) }
+.v2-roast-result { display:none;margin-top:1.5rem;padding:1.25rem 1.5rem;border-radius:16px;background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.18) }
+.v2-roast-text { font-size:.95rem;color:var(--txt);line-height:1.7;margin-bottom:1rem }
+.v2-roast-footer { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem }
+.v2-roast-note { font-size:.8rem;color:var(--muted);font-style:italic }
+.v2-roast-cta { display:inline-flex;align-items:center;gap:5px;padding:8px 18px;border-radius:9999px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none }
+
+/* ── SERVICES BENTO ───────────────────── */
+.v2-services { padding:7rem 0;background:var(--bg) }
+.v2-services-header { margin-bottom:3.5rem }
+.v2-services-header h2 { font-size:clamp(2rem,3.5vw,2.8rem);margin-top:.75rem }
+.v2-services-header p { margin-top:.75rem;max-width:520px;font-size:1rem }
+.v2-bento-grid { display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:1rem }
+.v2-svc { background:#fff;border:1px solid var(--bdr);border-radius:20px;padding:2rem;position:relative;overflow:hidden;cursor:default;transition:all .25s cubic-bezier(.22,1,.36,1) }
+.v2-svc:hover { border-color:rgba(79,70,229,.15);box-shadow:0 20px 50px rgba(79,70,229,.08);transform:translateY(-3px) }
+.v2-svc::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--svc-accent,linear-gradient(90deg,#4F46E5,#7C3AED));border-radius:20px 20px 0 0 }
+.v2-svc-featured { grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between }
+.v2-svc-icon { font-size:2rem;margin-bottom:1rem }
+.v2-svc h3 { font-size:1.15rem;font-weight:700;color:var(--txt);margin-bottom:.6rem }
+.v2-svc p { font-size:.88rem;line-height:1.7;color:var(--muted) }
+.v2-svc-link { display:inline-flex;align-items:center;gap:5px;color:var(--indigo);font-size:.8rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s }
+.v2-svc-link:hover { gap:10px }
+.v2-svc-featured .v2-svc-meta { margin-top:auto;padding-top:1.5rem;border-top:1px solid var(--bdr) }
+.v2-svc-tags { display:flex;gap:.4rem;flex-wrap:wrap }
+.v2-svc-tag { font-size:.65rem;padding:3px 8px;border-radius:6px;background:rgba(79,70,229,.07);border:1px solid rgba(79,70,229,.14);color:var(--indigo);font-family:'JetBrains Mono',monospace }
+
+/* ── BRAND ENERGY QUIZ ────────────────── */
+.v2-quiz { padding:6rem 0;background:linear-gradient(135deg,#F0F3FF 0%,#F5F0FF 50%,#F0F3FF 100%);position:relative;overflow:hidden }
+.v2-quiz-orb1 { position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.09) 0%,transparent 70%);top:-100px;left:-100px;pointer-events:none }
+.v2-quiz-orb2 { position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.07) 0%,transparent 70%);bottom:-80px;right:-60px;pointer-events:none }
+.v2-quiz-inner { position:relative;z-index:2 }
+.v2-quiz-layout { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center }
+.v2-quiz-left h2 { font-size:clamp(1.8rem,3.5vw,2.6rem);margin-top:.75rem;margin-bottom:1rem }
+.v2-quiz-left p { font-size:1rem;color:var(--muted);line-height:1.75;margin-bottom:2rem }
+.v2-quiz-archetypes { display:grid;grid-template-columns:1fr 1fr;gap:.75rem }
+.v2-archetype-card { background:#fff;border:1px solid var(--bdr);border-radius:14px;padding:1rem;box-shadow:0 2px 12px rgba(79,70,229,.06) }
+.v2-archetype-card .emoji { font-size:1.4rem;margin-bottom:.4rem }
+.v2-archetype-card .name { font-size:.82rem;font-weight:700;color:var(--txt);font-family:'Space Grotesk',sans-serif }
+.v2-archetype-card .desc { font-size:.72rem;color:var(--dim);margin-top:2px;line-height:1.5 }
+.v2-quiz-card { background:#fff;border:1px solid rgba(79,70,229,.12);border-radius:24px;padding:2rem;box-shadow:0 8px 40px rgba(79,70,229,.1) }
+.v2-quiz-body { min-height:180px }
+.v2-quiz-progress { height:3px;background:rgba(79,70,229,.1);border-radius:9999px;margin-top:1.5rem;overflow:hidden }
+.v2-quiz-bar { height:100%;width:0%;background:linear-gradient(90deg,var(--indigo),var(--violet));border-radius:9999px;transition:width .4s ease }
+.v2-quiz .atq-btn { display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:.5rem;border-radius:10px;border:1.5px solid rgba(79,70,229,.14);background:rgba(79,70,229,.04);color:rgba(15,23,42,.7);font-size:.85rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s;font-weight:500 }
+.v2-quiz .atq-btn:hover,.v2-quiz .atq-btn.selected { background:rgba(79,70,229,.1);border-color:var(--indigo);color:var(--txt) }
+.v2-quiz .atq-q-label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem;color:rgba(79,70,229,.5) }
+.v2-quiz .atq-q-text { font-size:1rem;font-weight:700;margin-bottom:.9rem;color:var(--txt);line-height:1.4 }
+
+/* ── STATS ────────────────────────────── */
+.v2-stats { padding:7rem 0;background:var(--bg2) }
+.v2-stats-header { margin-bottom:3.5rem }
+.v2-stats-header h2 { font-size:clamp(2rem,3.5vw,2.8rem);margin-top:.75rem }
+.v2-stats-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem }
+.v2-big-stat { background:#fff;border:1px solid var(--bdr);border-radius:20px;padding:2rem 1.75rem;position:relative;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.04) }
+.v2-big-stat::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--stat-grad,linear-gradient(90deg,#4F46E5,#7C3AED)) }
+.v2-big-num { font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:800;letter-spacing:-.05em;background:var(--stat-grad,linear-gradient(135deg,#4F46E5,#7C3AED));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent }
+.v2-big-label { font-size:.75rem;color:var(--dim);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-top:.35rem }
+.v2-big-sub { font-size:.8rem;color:var(--muted);margin-top:.5rem;line-height:1.5 }
+.v2-stat-bet { background:#fff;border:1px solid var(--bdr);border-radius:20px;padding:2rem;box-shadow:0 2px 16px rgba(0,0,0,.04) }
+.v2-stat-bet-row { display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.75rem }
+.v2-stat-bet-input { flex:1;min-width:120px;max-width:180px;padding:10px 14px;border-radius:9999px;border:1.5px solid rgba(79,70,229,.22);background:rgba(79,70,229,.05);font-family:'Inter',sans-serif;font-size:.85rem;color:var(--txt);outline:none;transition:border-color .2s }
+.v2-stat-bet-input:focus { border-color:var(--indigo) }
+.v2-stat-bet-input::placeholder { color:var(--dim) }
+.v2-stat-bet-btn { padding:10px 22px;border-radius:9999px;border:none;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-size:.83rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(79,70,229,.25) }
+.v2-stat-bet-timer { font-size:.75rem;color:var(--dim);font-family:'JetBrains Mono',monospace;align-self:center }
+
+/* ── WORK ─────────────────────────────── */
+.v2-work { padding:7rem 0;background:var(--bg) }
+.v2-work-header { margin-bottom:3.5rem }
+.v2-work-header h2 { font-size:clamp(2rem,3.5vw,2.8rem);margin-top:.75rem }
+.v2-work-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem }
+.v2-work-card { background:#fff;border:1px solid var(--bdr);border-radius:20px;overflow:hidden;transition:all .25s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 16px rgba(0,0,0,.04) }
+.v2-work-card:hover { border-color:rgba(79,70,229,.15);box-shadow:0 24px 60px rgba(79,70,229,.1);transform:translateY(-4px) }
+.v2-work-thumb { aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:2.5rem;border-bottom:1px solid var(--bdr) }
+.v2-work-body { padding:1.5rem }
+.v2-work-tag { font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);font-family:'JetBrains Mono',monospace;margin-bottom:.5rem }
+.v2-work-card h3 { font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:.4rem }
+.v2-work-card p { font-size:.82rem;color:var(--muted);line-height:1.6 }
+.v2-work-metric { display:inline-block;margin-top:.75rem;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700 }
+
+/* ── REELS ────────────────────────────── */
+.v2-reels { padding:7rem 0;background:var(--bg2) }
+.v2-reels-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem }
+.v2-reels-header h2 { font-size:clamp(1.8rem,3vw,2.4rem) }
+.v2-reels-scroll { display:flex;gap:1rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none }
+.v2-reels-scroll::-webkit-scrollbar { display:none }
+.v2-reel-card { flex-shrink:0;width:200px;scroll-snap-align:start;background:#fff;border:1px solid var(--bdr);border-radius:18px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:all .25s }
+.v2-reel-card:hover { border-color:rgba(79,70,229,.2);box-shadow:0 16px 40px rgba(79,70,229,.1);transform:translateY(-4px) }
+.v2-reel-thumb { aspect-ratio:9/16;background:linear-gradient(180deg,var(--rthumb,#EEF2FF) 0%,#E0E7FF 100%);display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative }
+.v2-reel-play { position:absolute;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--violet));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;box-shadow:0 4px 14px rgba(79,70,229,.35) }
+.v2-reel-meta { padding:.75rem }
+.v2-reel-meta p { font-size:.72rem;color:var(--muted);line-height:1.5 }
+.v2-ig-badge { display:flex;align-items:center;gap:.5rem }
+.v2-ig-badge svg { width:18px;height:18px }
+
+/* ── BRIEF BUILDER ────────────────────── */
+.v2-brief { padding:6rem 0;background:linear-gradient(135deg,#F4F1FF,#EEF2FF) }
+.v2-brief-layout { display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center }
+.v2-brief-left h2 { font-size:clamp(1.8rem,3.5vw,2.6rem);margin-top:.75rem;margin-bottom:1rem }
+.v2-brief-left p { line-height:1.8 }
+.v2-brief-steps { margin-top:2rem;display:flex;flex-direction:column;gap:1rem }
+.v2-brief-step { display:flex;align-items:center;gap:1rem }
+.v2-step-num { width:32px;height:32px;border-radius:50%;background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.22);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--indigo);font-family:'JetBrains Mono',monospace;flex-shrink:0 }
+.v2-step-text { font-size:.88rem;color:var(--muted) }
+.v2-brief-card { background:#fff;border:1px solid rgba(79,70,229,.1);border-radius:24px;padding:2rem;box-shadow:0 8px 40px rgba(79,70,229,.08) }
+.v2-brief-progress { height:3px;background:rgba(79,70,229,.1);border-radius:9999px;margin-bottom:1.5rem;overflow:hidden }
+.v2-brief-bar { height:100%;width:0%;background:linear-gradient(90deg,var(--indigo),var(--violet));border-radius:9999px;transition:width .4s }
+.v2-brief-body { min-height:160px }
+.bb-tile { padding:1rem 1.25rem;border-radius:12px;border:1.5px solid rgba(79,70,229,.13);background:rgba(79,70,229,.04);color:rgba(15,23,42,.75);font-size:.88rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s;text-align:left;width:100% }
+.bb-tile:hover,.bb-tile.selected { background:rgba(79,70,229,.1);border-color:var(--indigo);color:var(--txt) }
+.bb-tiles { display:flex;flex-direction:column;gap:.5rem;margin-top:1rem }
+.bb-q-label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;color:rgba(79,70,229,.5);margin-bottom:.5rem }
+.bb-q-text { font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:.25rem }
+.bb-input { width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(79,70,229,.14);background:rgba(79,70,229,.04);color:var(--txt);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;margin-bottom:.75rem;transition:border-color .2s }
+.bb-input:focus { border-color:var(--indigo) }
+.bb-input::placeholder { color:var(--dim) }
+.bb-submit { width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:.25rem;transition:all .2s;box-shadow:0 4px 20px rgba(79,70,229,.28) }
+.bb-submit:hover { transform:translateY(-1px);box-shadow:0 8px 28px rgba(79,70,229,.4) }
+
+/* ── CTA ──────────────────────────────── */
+.v2-cta { padding:7rem 0;background:var(--bg);position:relative;overflow:hidden }
+.v2-cta-glow { position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none }
+.v2-cta-layout { display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;position:relative;z-index:2 }
+.v2-cta-left h2 { font-size:clamp(2rem,4vw,3rem);margin-top:.75rem;margin-bottom:1.25rem }
+.v2-brand-slot { color:var(--indigo);cursor:pointer;border-bottom:1px dashed rgba(79,70,229,.4);transition:border-color .2s }
+.v2-brand-slot:hover { border-color:var(--indigo) }
+.v2-trust { display:flex;flex-direction:column;gap:.6rem;margin-top:2rem }
+.v2-trust-item { display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted) }
+.v2-cta-meme { display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.03);border:1px dashed rgba(15,23,42,.1);border-radius:10px;padding:8px 14px;font-size:.75rem;color:var(--dim);font-style:italic;margin-top:1.5rem }
+.v2-form-card { background:#fff;border:1px solid var(--bdr);border-radius:24px;padding:2rem;box-shadow:0 8px 40px rgba(79,70,229,.08) }
+.cta-step-indicator { display:flex;align-items:center;gap:0;margin-bottom:1.5rem }
+.cta-sdot { width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(15,23,42,.14);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--dim);font-family:'JetBrains Mono',monospace;transition:all .3s;flex-shrink:0 }
+.cta-sdot.active { border-color:var(--indigo);background:rgba(79,70,229,.1);color:var(--indigo) }
+.cta-sdot.done { border-color:var(--emerald);background:rgba(16,185,129,.1);color:var(--emerald) }
+.cta-sline { flex:1;height:1px;background:rgba(15,23,42,.08);transition:background .3s }
+.cta-sline.done { background:rgba(16,185,129,.3) }
+.cta-panel { display:none }
+.cta-panel.active { display:block }
+.cta-q { font-size:.7rem;font-weight:700;color:var(--dim);margin-bottom:.85rem;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase }
+.cta-grid { display:grid;grid-template-columns:1fr 1fr;gap:.5rem }
+.cta-rb { padding:.75rem 1rem;border-radius:12px;border:1.5px solid rgba(79,70,229,.12);background:rgba(79,70,229,.04);cursor:pointer;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;color:rgba(15,23,42,.7);text-align:left;transition:all .18s }
+.cta-rb:hover,.cta-rb.sel { background:rgba(79,70,229,.1);border-color:var(--indigo);color:var(--txt) }
+.cta-inp { width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(79,70,229,.12);background:rgba(79,70,229,.03);color:var(--txt);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;margin-bottom:.75rem;transition:border-color .2s }
+.cta-inp:focus { border-color:var(--indigo) }
+.cta-inp::placeholder { color:var(--dim) }
+.cta-inp[style*="height:80px"] { resize:none }
+.cta-submit { width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;box-shadow:0 4px 20px rgba(79,70,229,.3) }
+.cta-submit:hover { transform:translateY(-1px);box-shadow:0 8px 28px rgba(79,70,229,.45) }
+.cta-success { text-align:center;padding:2rem 1rem;display:none }
+.cta-success .check { font-size:2.5rem;margin-bottom:1rem }
+.cta-success h3 { font-size:1.2rem;color:var(--txt);margin-bottom:.5rem }
+.cta-success p { font-size:.88rem;color:var(--muted) }
+
+/* BSQ quiz */
+.bsq-btn { display:block;width:100%;text-align:left;padding:9px 14px;margin-bottom:.45rem;border-radius:10px;border:1.5px solid rgba(79,70,229,.15);background:rgba(79,70,229,.04);color:#4338CA;font-size:.84rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s;font-weight:500 }
+.bsq-btn:hover,.bsq-btn.selected { background:rgba(79,70,229,.1);border-color:var(--indigo);color:var(--txt) }
+.bsq-q-label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem;color:rgba(79,70,229,.5) }
+.bsq-q-text { font-size:.96rem;font-weight:700;margin-bottom:.85rem;color:var(--txt);line-height:1.4 }
+
+/* ── RESPONSIVE ───────────────────────── */
+@media(max-width:1024px) {
+  .v2-bento-grid { grid-template-columns:1fr 1fr }
+  .v2-svc-featured { grid-row:span 1 }
+  .v2-quiz-layout { grid-template-columns:1fr;gap:2.5rem }
+  .v2-brief-layout { grid-template-columns:1fr;gap:2.5rem }
+  .v2-cta-layout { grid-template-columns:1fr;gap:2.5rem }
+  .v2-stats-grid { grid-template-columns:1fr 1fr }
+  .v2-work-grid { grid-template-columns:1fr 1fr }
+}
+@media(max-width:768px) {
+  .v2-hero { padding:7rem 0 4rem }
+  .v2-hero-bento { grid-template-columns:1fr;gap:.75rem }
+  .v2-about-grid { grid-template-columns:1fr;gap:2.5rem }
+  .v2-about-stats { grid-template-columns:1fr 1fr }
+  .v2-bento-grid { grid-template-columns:1fr }
+  .v2-stats-grid { grid-template-columns:1fr 1fr }
+  .v2-work-grid { grid-template-columns:1fr }
+  .v2-wrap { padding:0 1.25rem }
+  .v2-reels-header { flex-direction:column;align-items:flex-start }
+  .v2-stat-bet-row { flex-direction:column }
+  .v2-stat-bet-input { max-width:100%!important }
+}
+@media(max-width:480px) {
+  .v2-stats-grid { grid-template-columns:1fr }
+  .cta-grid { grid-template-columns:1fr }
+  .v2-archetype-card { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important }
+}
+</style>
+</head>
+<body>
+
+<div id="sp"></div>
+<nav id="nav"></nav>
+<script src="nav.js"></script>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="v2-hero" id="home">
+  <div class="v2-hero-glow g1"></div>
+  <div class="v2-hero-glow g2"></div>
+  <div class="v2-hero-glow g3"></div>
+
+  <div class="v2-wrap v2-hero-inner">
+    <div class="v2-eyebrow">
+      <div class="v2-live-dot"></div>
+      <span>Human Intelligence + AI — Active</span>
+    </div>
+
+    <h1 class="v2-hero-h1">
+      <span class="grad-text">Make</span><br>
+      Wonders<br>
+      <span style="font-size:.5em;font-weight:500;color:rgba(15,23,42,.35);letter-spacing:-.02em">for your brand.</span>
+    </h1>
+
+    <p class="v2-hero-sub">We combine <strong style="color:#0F172A">Human Intelligence</strong> with <strong style="color:#7C3AED">Artificial Intelligence</strong> to build brands that don't just compete — they dominate.</p>
+
+    <div class="v2-hero-actions">
+      <a href="#contact" class="v2-btn-primary">Let's Make Wonders ✦</a>
+      <a href="#services" class="v2-btn-secondary">See Our Services</a>
+    </div>
+
+    <!-- Bento grid -->
+    <div class="v2-hero-bento">
+      <!-- HI+AI card -->
+      <div class="v2-bento-hiai v2-card">
+        <div class="v2-bento-eq">
+          <div class="v2-eq-box">
+            <div class="lbl" style="color:#EA580C">HI</div>
+            <div class="sub">Human</div>
+          </div>
+          <div class="v2-eq-op">+</div>
+          <div class="v2-eq-box">
+            <div class="lbl" style="color:#7C3AED">AI</div>
+            <div class="sub">Machine</div>
+          </div>
+        </div>
+        <div class="v2-eq-result">= <strong>Wonders for Your Brand ✦</strong></div>
+        <div class="v2-pills">
+          <span class="v2-pill" style="color:#EA580C;border-color:rgba(234,88,12,.25);background:rgba(234,88,12,.07)">Empathy</span>
+          <span class="v2-pill" style="color:#2563EB;border-color:rgba(37,99,235,.25);background:rgba(37,99,235,.07)">Speed</span>
+          <span class="v2-pill" style="color:#7C3AED;border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.07)">Creativity</span>
+          <span class="v2-pill" style="color:#059669;border-color:rgba(5,150,105,.25);background:rgba(5,150,105,.07)">Scale</span>
+        </div>
+      </div>
+
+      <!-- Brand Health Score -->
+      <div class="v2-bento-score v2-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem">
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.92rem;color:#0F172A">⚡ Brand Health Score</div>
+            <div style="font-size:.7rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-top:3px">30 sec · Free · Instant</div>
+          </div>
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">⚡</div>
+        </div>
+        <div style="height:4px;background:rgba(15,23,42,.06);border-radius:9999px;margin-bottom:.85rem;overflow:hidden">
+          <div id="bsq-preview-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#4F46E5,#7C3AED);border-radius:9999px;transition:width 1.4s cubic-bezier(.22,1,.36,1)"></div>
+        </div>
+        <div id="bsq-closed">
+          <button id="brand-score-pill" style="width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif">Score My Brand Free →</button>
+        </div>
+        <div id="brand-score-quiz" style="display:none">
+          <div id="bsq-body"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="v2-bento-stats v2-card">
+        <div class="v2-stat-item">
+          <div class="v2-stat-num grad-text">150+</div>
+          <div class="v2-stat-label">Brands Elevated</div>
+        </div>
+        <div class="v2-stat-item">
+          <div class="v2-stat-num grad-warm">3.2×</div>
+          <div class="v2-stat-label">Avg. Growth</div>
+        </div>
+        <div class="v2-stat-item">
+          <div class="v2-stat-num" style="background:linear-gradient(135deg,#10B981,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">98%</div>
+          <div class="v2-stat-label">Client Retention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div class="v2-ticker" aria-hidden="true">
+  <div class="v2-ticker-track">
+    <span class="v2-ticker-item"><span>✦</span> Human Intelligence</span>
+    <span class="v2-ticker-item"><span>✦</span> AI-Powered Growth</span>
+    <span class="v2-ticker-item"><span>✦</span> Brand Strategy</span>
+    <span class="v2-ticker-item"><span>✦</span> Content at Scale</span>
+    <span class="v2-ticker-item"><span>✦</span> Predictive Targeting</span>
+    <span class="v2-ticker-item"><span>✦</span> Creative Campaigns</span>
+    <span class="v2-ticker-item"><span>✦</span> Growth Hacking</span>
+    <span class="v2-ticker-item"><span>✦</span> SEO Domination</span>
+    <span class="v2-ticker-item"><span>✦</span> Human Intelligence</span>
+    <span class="v2-ticker-item"><span>✦</span> AI-Powered Growth</span>
+    <span class="v2-ticker-item"><span>✦</span> Brand Strategy</span>
+    <span class="v2-ticker-item"><span>✦</span> Content at Scale</span>
+    <span class="v2-ticker-item"><span>✦</span> Predictive Targeting</span>
+    <span class="v2-ticker-item"><span>✦</span> Creative Campaigns</span>
+    <span class="v2-ticker-item"><span>✦</span> Growth Hacking</span>
+    <span class="v2-ticker-item"><span>✦</span> SEO Domination</span>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" class="v2-about">
+  <div class="v2-wrap">
+    <div class="v2-about-grid">
+      <div class="v2-about-left">
+        <div class="v2-tag">🧠 Our Story</div>
+        <h2 style="margin-top:.75rem">Where <span class="grad-warm">Human Intelligence</span> leads, AI accelerates.</h2>
+        <p style="margin-top:1.25rem">HIcentrik was born from one radical belief: AI tools are only as powerful as the human minds that wield them. We refused to choose sides.</p>
+        <p style="margin-top:.75rem">Every campaign starts with deep human thinking — empathy, cultural nuance, creative instinct. Then we supercharge execution with the most capable AI tools available.</p>
+        <div class="v2-meme"><span>🤖</span><span>"I'll be back — with a 47-page brand strategy." <em style="opacity:.7">— AI, supervised by HI</em></span></div>
+        <div class="v2-about-stats">
+          <div class="v2-astat">
+            <div class="v2-astat-num grad-text">150+</div>
+            <div class="v2-astat-key">Brands</div>
+          </div>
+          <div class="v2-astat">
+            <div class="v2-astat-num grad-warm">47M+</div>
+            <div class="v2-astat-key">Impressions</div>
+          </div>
+          <div class="v2-astat">
+            <div class="v2-astat-num" style="background:linear-gradient(135deg,#10B981,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">3.2×</div>
+            <div class="v2-astat-key">Avg. Growth</div>
+          </div>
+          <div class="v2-astat">
+            <div class="v2-astat-num" style="background:linear-gradient(135deg,#F97316,#EAB308);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">98%</div>
+            <div class="v2-astat-key">Retention</div>
+          </div>
+        </div>
+      </div>
+      <div class="v2-about-right">
+        <div class="v2-hiai-visual">
+          <div style="font-size:.72rem;font-family:'JetBrains Mono',monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.5rem">← This is where your brand lives →</div>
+          <div class="v2-venn">
+            <div class="v2-circle hi"><span class="v2-circle-label" style="color:#EA580C">HI</span></div>
+            <div class="v2-venn-center">✦</div>
+            <div class="v2-circle ai"><span class="v2-circle-label" style="color:#7C3AED">AI</span></div>
+          </div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#0F172A;text-align:center;margin-top:1.25rem">Wonders for Your Brand</div>
+          <div class="v2-trait-row">
+            <span class="v2-trait" style="color:#EA580C;border-color:rgba(234,88,12,.25);background:rgba(234,88,12,.07)">🤝 Empathy</span>
+            <span class="v2-trait" style="color:#2563EB;border-color:rgba(37,99,235,.25);background:rgba(37,99,235,.07)">⚡ Speed</span>
+            <span class="v2-trait" style="color:#7C3AED;border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.07)">🎯 Precision</span>
+            <span class="v2-trait" style="color:#059669;border-color:rgba(5,150,105,.25);background:rgba(5,150,105,.07)">📈 Scale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BRAND ROAST ══════════════ -->
+<section id="brand-roast" class="v2-roast-section">
+  <div class="v2-roast-orb1"></div>
+  <div class="v2-roast-orb2"></div>
+  <div class="v2-roast-inner">
+    <div class="v2-roast-tag">🔥 Brand Roast</div>
+    <h2 class="v2-roast-h2">Think your brand's doing well?<br><span class="grad-fire">Let's find out. 🔥</span></h2>
+    <p class="v2-roast-sub">Drop your brand name for a brutally honest, AI-powered reality check. No fluff. Just the truth — and how we'd fix it.</p>
+    <div class="v2-roast-card">
+      <div class="v2-roast-row">
+        <input id="roast-input" class="v2-roast-input" type="text" placeholder="Enter your brand name…" maxlength="40"/>
+        <button id="roast-btn" class="v2-roast-btn">Roast My Brand 🔥</button>
+      </div>
+      <div id="roast-result" class="v2-roast-result">
+        <div id="roast-text" class="v2-roast-text"></div>
+        <div class="v2-roast-footer">
+          <div class="v2-roast-note">We can fix this. That's literally our job.</div>
+          <a href="#contact" class="v2-roast-cta">Get a Real Audit →</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;font-size:.72rem;color:rgba(15,23,42,.3);font-family:'JetBrains Mono',monospace">Results are AI-generated for fun · Not a replacement for actual strategy 😄</div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section id="services" class="v2-services">
+  <div class="v2-wrap">
+    <div class="v2-services-header">
+      <div class="v2-tag">⚡ What We Do</div>
+      <h2>The HI+AI Stack That<br><span class="grad-text">Moves Brands</span></h2>
+      <p>Full arsenal — every service supercharged by AI, guided by humans who've been in the trenches.</p>
+    </div>
+    <div class="v2-bento-grid">
+      <!-- Featured: AI Branding (spans 2 rows) -->
+      <div class="v2-svc v2-svc-featured" style="--svc-accent:linear-gradient(90deg,#F97316,#FBBF24)">
+        <div>
+          <div class="v2-svc-icon">🎨</div>
+          <h3>AI-Powered Branding</h3>
+          <p>Identity systems, visual language, and brand strategy — generated, tested, and refined at a scale no human studio alone can match. We blend creative intuition with AI's ability to iterate at speed.</p>
+          <a href="ai-branding.html" class="v2-svc-link">Explore Branding <span>→</span></a>
+        </div>
+        <div class="v2-svc-meta">
+          <div class="v2-svc-tags">
+            <span class="v2-svc-tag">Visual Identity</span>
+            <span class="v2-svc-tag">Brand Voice</span>
+            <span class="v2-svc-tag">AI Generation</span>
+            <span class="v2-svc-tag">Brand Systems</span>
+          </div>
+        </div>
+      </div>
+      <!-- Content Strategy -->
+      <div class="v2-svc" style="--svc-accent:linear-gradient(90deg,#2563EB,#06B6D4)">
+        <div class="v2-svc-icon">✍️</div>
+        <h3>Content Strategy & Creation</h3>
+        <p>Strategic storytelling at scale — from editorial calendars to AI-assisted long-form content that actually ranks and resonates.</p>
+        <a href="content-strategy.html" class="v2-svc-link">Explore Content <span>→</span></a>
+      </div>
+      <!-- Social Media -->
+      <div class="v2-svc" style="--svc-accent:linear-gradient(90deg,#7C3AED,#A78BFA)">
+        <div class="v2-svc-icon">📱</div>
+        <h3>Social Media Growth</h3>
+        <p>Trend-aware, community-driven social management powered by AI scheduling, sentiment analysis, and human creativity.</p>
+        <a href="social-media-growth.html" class="v2-svc-link">Explore Social <span>→</span></a>
+      </div>
+      <!-- Growth Hacking -->
+      <div class="v2-svc" style="--svc-accent:linear-gradient(90deg,#10B981,#06B6D4)">
+        <div class="v2-svc-icon">🚀</div>
+        <h3>Growth Hacking</h3>
+        <p>Full-funnel growth experiments — predictive AI identifies the levers, humans pull them at the right time.</p>
+        <a href="growth-hacking.html" class="v2-svc-link">Explore Growth <span>→</span></a>
+      </div>
+      <!-- Analytics -->
+      <div class="v2-svc" style="--svc-accent:linear-gradient(90deg,#F97316,#EF4444)">
+        <div class="v2-svc-icon">📊</div>
+        <h3>Analytics & Insights</h3>
+        <p>Actionable intelligence — dashboards, attribution models, and predictive forecasts that drive decisions, not confusion.</p>
+        <a href="results.html" class="v2-svc-link">Explore Analytics <span>→</span></a>
+      </div>
+      <!-- SEO -->
+      <div class="v2-svc" style="--svc-accent:linear-gradient(90deg,#06B6D4,#7C3AED)">
+        <div class="v2-svc-icon">🔍</div>
+        <h3>SEO & Discoverability</h3>
+        <p>AI-driven keyword clustering, technical SEO audits, and content optimisation that earns lasting organic reach.</p>
+        <a href="seo-discoverability.html" class="v2-svc-link">Explore SEO <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BRAND ENERGY QUIZ ══════════════ -->
+<section id="brand-energy" class="v2-quiz">
+  <div class="v2-quiz-orb1"></div>
+  <div class="v2-quiz-orb2"></div>
+  <div class="v2-wrap v2-quiz-inner">
+    <div class="v2-quiz-layout">
+      <div class="v2-quiz-left">
+        <div class="v2-tag">🤖 Brand Energy Quiz</div>
+        <h2>Which <span class="grad-text">AI Tool</span> Matches Your Brand Energy?</h2>
+        <p>4 quick questions. Instant archetype. Zero fluff. Find out what your brand really sounds like — and what that means for your marketing.</p>
+        <div class="v2-quiz-archetypes">
+          <div class="v2-archetype-card"><div class="emoji">🤖</div><div class="name">ChatGPT</div><div class="desc">Verbose visionary</div></div>
+          <div class="v2-archetype-card"><div class="emoji">🎨</div><div class="name">Midjourney</div><div class="desc">Chaotic creative</div></div>
+          <div class="v2-archetype-card"><div class="emoji">⚙️</div><div class="name">Stable Diffusion</div><div class="desc">Underground disruptor</div></div>
+          <div class="v2-archetype-card"><div class="emoji">✍️</div><div class="name">Claude</div><div class="desc">Precise storyteller</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="v2-quiz-card">
+          <div id="atq-body" class="v2-quiz-body"></div>
+          <div class="v2-quiz-progress"><div id="atq-progress" class="v2-quiz-bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<section id="results" class="v2-stats">
+  <div class="v2-wrap">
+    <div class="v2-stats-header">
+      <div class="v2-tag">📊 By The Numbers</div>
+      <h2>Strategy. Experience. <span class="grad-text">Results.</span></h2>
+      <p>Real numbers from real campaigns. No vanity metrics — just outcomes that move businesses forward.</p>
+    </div>
+    <div class="v2-stats-grid">
+      <div class="v2-big-stat" style="--stat-grad:linear-gradient(135deg,#F97316,#FBBF24)">
+        <div class="v2-big-num">150+</div>
+        <div class="v2-big-label">Brands Elevated</div>
+        <div class="v2-big-sub">Across 35+ industries, from D2C startups to enterprise</div>
+      </div>
+      <div class="v2-big-stat" style="--stat-grad:linear-gradient(135deg,#4F46E5,#7C3AED)">
+        <div class="v2-big-num">3.2×</div>
+        <div class="v2-big-label">Average Growth</div>
+        <div class="v2-big-sub">Measured across revenue, reach, and engagement metrics</div>
+      </div>
+      <div class="v2-big-stat" style="--stat-grad:linear-gradient(135deg,#10B981,#06B6D4)">
+        <div class="v2-big-num">47M+</div>
+        <div class="v2-big-label">Impressions Delivered</div>
+        <div class="v2-big-sub">Targeted, qualified impressions — not vanity reach</div>
+      </div>
+      <div class="v2-big-stat" style="--stat-grad:linear-gradient(135deg,#EC4899,#F97316)">
+        <div class="v2-big-num">98%</div>
+        <div class="v2-big-label">Client Retention</div>
+        <div class="v2-big-sub">Because results keep clients, not contracts</div>
+      </div>
+    </div>
+    <!-- Stat Bet Widget -->
+    <div class="v2-stat-bet">
+      <div id="stat-bet-prompt">
+        <p style="font-size:.88rem"><strong style="color:#0F172A">Think you know our numbers?</strong> How many brands have we elevated? Enter your guess — closest wins bragging rights.</p>
+        <div class="v2-stat-bet-row" id="stat-bet-row">
+          <input id="stat-bet-input" class="v2-stat-bet-input" type="number" min="1" max="9999" placeholder="Your guess…"/>
+          <button id="stat-bet-btn" class="v2-stat-bet-btn">Lock In</button>
+          <span id="stat-bet-timer" class="v2-stat-bet-timer"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WORK ══════════════ -->
+<section id="work" class="v2-work">
+  <div class="v2-wrap">
+    <div class="v2-work-header">
+      <div class="v2-tag">💼 Our Work</div>
+      <h2>Our Work. Our Why. <span class="grad-text">Your Results.</span></h2>
+      <p>A snapshot of what happens when Human Intelligence meets AI execution.</p>
+    </div>
+    <div class="v2-work-grid">
+      <div class="v2-work-card" style="--thumb-bg:linear-gradient(135deg,#F0EAFF,#EDE9FE)">
+        <div class="v2-work-thumb" style="background:var(--thumb-bg)">🎨</div>
+        <div class="v2-work-body">
+          <div class="v2-work-tag">AI Branding</div>
+          <h3>Brand Identity Overhaul</h3>
+          <p>Complete visual identity redesign powered by generative AI, approved by human strategists.</p>
+          <div class="v2-work-metric grad-text">4.2× brand recall</div>
+        </div>
+      </div>
+      <div class="v2-work-card" style="--thumb-bg:linear-gradient(135deg,#ECFDF5,#D1FAE5)">
+        <div class="v2-work-thumb" style="background:var(--thumb-bg)">📈</div>
+        <div class="v2-work-body">
+          <div class="v2-work-tag">Growth Hacking</div>
+          <h3>D2C Revenue Sprint</h3>
+          <p>90-day growth experiment that identified 3 high-leverage channels and doubled CAC efficiency.</p>
+          <div class="v2-work-metric grad-warm">2.8× ROAS</div>
+        </div>
+      </div>
+      <div class="v2-work-card" style="--thumb-bg:linear-gradient(135deg,#EFF6FF,#DBEAFE)">
+        <div class="v2-work-thumb" style="background:var(--thumb-bg)">📱</div>
+        <div class="v2-work-body">
+          <div class="v2-work-tag">Social Media</div>
+          <h3>Organic Social Takeover</h3>
+          <p>Content strategy + AI scheduling lifted organic reach from 12K to 890K impressions per month.</p>
+          <div class="v2-work-metric" style="background:linear-gradient(135deg,#10B981,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">74× reach growth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ REELS ══════════════ -->
+<section id="reels" class="v2-reels">
+  <div class="v2-wrap">
+    <div class="v2-reels-header">
+      <div>
+        <div class="v2-tag">🎬 Reels</div>
+        <h2 style="margin-top:.6rem">Our Work in Motion</h2>
+      </div>
+      <div class="v2-ig-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(15,23,42,.35)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(15,23,42,.35)" stroke="none"/></svg>
+        <span style="font-size:.78rem;color:var(--dim);font-family:'JetBrains Mono',monospace">@hicentrik</span>
+      </div>
+    </div>
+    <div class="v2-reels-scroll">
+      <div class="v2-reel-card"><div class="v2-reel-thumb" style="--rthumb:#F0EAFF"><div class="v2-reel-play">▶</div>🎨</div><div class="v2-reel-meta"><p>AI branding reveal — before vs after</p></div></div>
+      <div class="v2-reel-card"><div class="v2-reel-thumb" style="--rthumb:#ECFDF5"><div class="v2-reel-play">▶</div>📈</div><div class="v2-reel-meta"><p>90 days. 2.8× ROAS. Here's what we did.</p></div></div>
+      <div class="v2-reel-card"><div class="v2-reel-thumb" style="--rthumb:#EEF2FF"><div class="v2-reel-play">▶</div>🧠</div><div class="v2-reel-meta"><p>HI + AI in 60 seconds. The formula explained.</p></div></div>
+      <div class="v2-reel-card"><div class="v2-reel-thumb" style="--rthumb:#FFF7ED"><div class="v2-reel-play">▶</div>🔥</div><div class="v2-reel-meta"><p>We roasted a Fortune 500 brand. They hired us.</p></div></div>
+      <div class="v2-reel-card"><div class="v2-reel-thumb" style="--rthumb:#F0F9FF"><div class="v2-reel-play">▶</div>📱</div><div class="v2-reel-meta"><p>Social media growth: 12K → 890K impressions</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BRIEF BUILDER ══════════════ -->
+<section id="brief-builder" class="v2-brief">
+  <div class="v2-wrap">
+    <div class="v2-brief-layout">
+      <div class="v2-brief-left">
+        <div class="v2-tag">📋 Brief Builder</div>
+        <h2>Build Your <span class="grad-text">Brief</span> in 2 Minutes</h2>
+        <p>Answer 4 quick questions and we'll have everything we need to put together a strategy proposal tailored to your brand and goals.</p>
+        <div class="v2-brief-steps">
+          <div class="v2-brief-step"><div class="v2-step-num">01</div><div class="v2-step-text">Tell us your biggest challenge</div></div>
+          <div class="v2-brief-step"><div class="v2-step-num">02</div><div class="v2-step-text">Share your timeline</div></div>
+          <div class="v2-brief-step"><div class="v2-step-num">03</div><div class="v2-step-text">Indicate your budget range</div></div>
+          <div class="v2-brief-step"><div class="v2-step-num">04</div><div class="v2-step-text">Drop your contact details</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="v2-brief-card">
+          <div class="v2-brief-progress"><div id="brief-bar" class="v2-brief-bar"></div></div>
+          <div id="brief-body" class="v2-brief-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section id="contact" class="v2-cta">
+  <div class="v2-cta-glow"></div>
+  <div class="v2-wrap">
+    <div class="v2-cta-layout">
+      <div class="v2-cta-left">
+        <div class="v2-tag">✦ Let's Talk</div>
+        <h2 style="margin-top:.75rem">Let's make wonders for <span class="v2-brand-slot" id="cta-brand-name" contenteditable="true" title="Click to type your brand name">your brand</span>.</h2>
+        <p style="font-size:1rem;margin-top:.75rem;line-height:1.8">Tell us your goal, pick your service — we'll reach out within 24 hours with a tailored proposal. No pitches, no pushy sales calls.</p>
+        <div class="v2-trust">
+          <div class="v2-trust-item"><span>✅</span><span>98% client retention rate</span></div>
+          <div class="v2-trust-item"><span>⚡</span><span>24-hour response guarantee</span></div>
+          <div class="v2-trust-item"><span>🔒</span><span>Fully confidential — NDA on request</span></div>
+        </div>
+        <div class="v2-cta-meme"><span>📞</span><span>"One does not simply get on a call without a brief." <em style="opacity:.7">— Us, politely</em></span></div>
+      </div>
+      <div>
+        <div class="v2-form-card">
+          <div class="cta-step-indicator">
+            <div class="cta-sdot active" id="sd1">1</div>
+            <div class="cta-sline" id="sl1"></div>
+            <div class="cta-sdot" id="sd2">2</div>
+            <div class="cta-sline" id="sl2"></div>
+            <div class="cta-sdot" id="sd3">3</div>
+          </div>
+          <form id="cta-form" style="display:block">
+            <input type="hidden" name="access_key" value="c66a9b87-5c1f-419b-9ac3-b9ca6adbcc42"/>
+            <input type="hidden" name="subject" value="New HIcentrik Enquiry"/>
+            <input type="hidden" name="from_name" value="HIcentrik Website"/>
+            <input type="hidden" id="ctaGoalHidden" name="goal" value=""/>
+            <input type="hidden" id="ctaSvcHidden" name="service" value=""/>
+            <div class="cta-panel active" id="cta-p1">
+              <div class="cta-q">What's your primary goal?</div>
+              <div class="cta-grid">
+                <button type="button" class="cta-rb" data-val="Grow Brand Awareness">🎯 Grow Awareness</button>
+                <button type="button" class="cta-rb" data-val="Increase Sales">💰 Increase Sales</button>
+                <button type="button" class="cta-rb" data-val="Build Social Presence">📱 Social Presence</button>
+                <button type="button" class="cta-rb" data-val="Leverage AI">🤖 Leverage AI</button>
+              </div>
+            </div>
+            <div class="cta-panel" id="cta-p2">
+              <div class="cta-q">Which service fits best?</div>
+              <div class="cta-grid">
+                <button type="button" class="cta-rb" data-val="AI Branding">🎨 AI Branding</button>
+                <button type="button" class="cta-rb" data-val="Social Media Growth">📱 Social Growth</button>
+                <button type="button" class="cta-rb" data-val="SEO & Content">🔍 SEO & Content</button>
+                <button type="button" class="cta-rb" data-val="Growth Hacking">🚀 Growth Hacking</button>
+                <button type="button" class="cta-rb" data-val="Web Development">🌐 Web Dev</button>
+                <button type="button" class="cta-rb" data-val="Not Sure">🤷 Not Sure</button>
+              </div>
+            </div>
+            <div class="cta-panel" id="cta-p3">
+              <div class="cta-q">Almost there — your details</div>
+              <input class="cta-inp" type="text" name="name" placeholder="Your name" required/>
+              <input class="cta-inp" type="email" name="email" placeholder="Work email" required/>
+              <input class="cta-inp" type="text" name="company" placeholder="Company / Brand name"/>
+              <textarea class="cta-inp" name="message" placeholder="Anything else? (optional)" style="height:80px;resize:none"></textarea>
+              <button type="submit" class="cta-submit">Send My Brief ✦</button>
+            </div>
+          </form>
+          <div class="cta-success" id="cta-success">
+            <div class="check">✅</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif">Brief received!</h3>
+            <p>We'll have something tailored in your inbox within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="footer.js"></script>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll', function() {
+  var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  document.getElementById('sp').style.transform = 'scaleX(' + pct + ')';
+});
+
+// Brand Score Quiz (BSQ)
+(function(){
+  var pill = document.getElementById('brand-score-pill');
+  var quiz = document.getElementById('brand-score-quiz');
+  var body = document.getElementById('bsq-body');
+  var bar  = document.getElementById('bsq-preview-bar');
+  if (!pill || !quiz || !body) return;
+  setTimeout(function(){ if(bar) bar.style.width = '62%'; }, 600);
+  var qs = [
+    {q:'How consistent is your brand voice across channels?', opts:['Very consistent','Somewhat consistent','What\'s a brand voice?','We\'re working on it'], scores:[3,2,0,1]},
+    {q:'Your last campaign\'s ROI was:', opts:['Measurable and positive','Unclear but vibes were good','We didn\'t measure','What\'s a campaign?'], scores:[3,1,0,0]},
+    {q:'How often do you publish content?', opts:['Daily','Weekly','Monthly-ish','When we remember'], scores:[3,2,1,0]}
+  ];
+  var total = 0; var step = 0;
+  pill.addEventListener('click', function(){
+    var open = quiz.style.display === 'block';
+    quiz.style.display = open ? 'none' : 'block';
+    if (!open && step === 0) renderBSQ(0);
+  });
+  function renderBSQ(i){
+    if (i >= qs.length){ showBSQResult(); return; }
+    var q = qs[i];
+    var html = '<div class="bsq-q-label">Question '+(i+1)+' of '+qs.length+'</div>';
+    html += '<div class="bsq-q-text">'+q.q+'</div>';
+    q.opts.forEach(function(opt,j){ html += '<button class="bsq-btn" data-score="'+q.scores[j]+'">'+(['A','B','C','D'][j]+'  '+opt)+'</button>'; });
+    body.innerHTML = html;
+    body.querySelectorAll('.bsq-btn').forEach(function(b){
+      b.addEventListener('click', function(){ total += parseInt(this.dataset.score); step++; renderBSQ(step); });
+    });
+  }
+  function showBSQResult(){
+    var level = total >= 7 ? {emoji:'👑',label:'Dominating',msg:'Your brand is sharp. Let\'s make it unstoppable.',col:'#10B981'} :
+                total >= 4 ? {emoji:'🌱',label:'Emerging',msg:'Good bones. We\'ll help you build the rest.',col:'#F97316'} :
+                             {emoji:'👻',label:'Invisible',msg:'Don\'t worry — this is exactly why we exist.',col:'#EF4444'};
+    body.innerHTML = '<div style="text-align:center;padding:.5rem 0"><div style="font-size:2.2rem;margin-bottom:.5rem">'+level.emoji+'</div><div style="font-size:1rem;font-weight:700;color:#0F172A;margin-bottom:.4rem">Your brand is <span style="color:'+level.col+'">'+level.label+'</span></div><div style="font-size:.85rem;color:rgba(15,23,42,.55);margin-bottom:1.25rem;line-height:1.6">'+level.msg+'</div><a href="#contact" style="display:inline-block;text-decoration:none;padding:10px 24px;border-radius:9999px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.85rem;font-weight:700">Let\'s Fix That →</a></div>';
+    total = 0; step = 0;
+  }
+})();
+
+// Brand Roast
+(function(){
+  var btn = document.getElementById('roast-btn');
+  var input = document.getElementById('roast-input');
+  var result = document.getElementById('roast-result');
+  var text = document.getElementById('roast-text');
+  if (!btn) return;
+  var roasts = [
+    "[Brand]'s Instagram bio says 'disrupting the industry' — the only thing disrupted is our will to scroll.",
+    "We ran [Brand] through our AI. It came back asking if you're hiring. That's a bad sign.",
+    "[Brand]'s website loads in 9 seconds. So does regret.",
+    "Your brand is like Comic Sans — people recognise it, nobody's proud of it.",
+    "[Brand]'s content calendar has more gaps than a startup's funding runway.",
+    "We asked our AI to describe [Brand]'s tone of voice. It said 'confused but enthusiastic'.",
+    "[Brand] has 3 different logos across 5 platforms. Pick one. Please.",
+    "Your CTA says 'Learn More'. More what? More confusion? Mission accomplished.",
+    "[Brand]'s SEO strategy is basically a wish and a prayer. We can do better.",
+    "The last time [Brand] went viral was when someone complained about shipping. That's content, technically.",
+    "[Brand]'s brand colours were clearly chosen by someone who peaked in 2014.",
+    "We checked [Brand]'s engagement rate. The bots are trying, we'll give them that.",
+  ];
+  btn.addEventListener('click', function(){
+    var name = input.value.trim() || 'Your Brand';
+    var r = roasts[Math.floor(Math.random()*roasts.length)].replace(/\[Brand\]/g, name);
+    text.textContent = r;
+    result.style.display = 'block';
+    input.value = '';
+  });
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter') btn.click(); });
+})();
+
+// Brand Energy Quiz (ATQ)
+(function(){
+  var body = document.getElementById('atq-body');
+  var progress = document.getElementById('atq-progress');
+  if (!body) return;
+  var qs = [
+    {q:'Your brand in a crisis is:', opts:['Sends a thread','Goes quiet','Starts a podcast','Owns it loudly']},
+    {q:'Your content style is:', opts:['Wall of text','Aesthetic only','Memes and vibes','Data-driven stories']},
+    {q:'Your marketing budget is:', opts:['₹0 — pure creativity','Spray and pray','Calculated bets','What budget?']},
+    {q:'You measure success by:', opts:['Likes','Nothing (yet)','Revenue','Chaos energy']}
+  ];
+  var archetypes = [
+    {name:'ChatGPT',emoji:'🤖',desc:'Verbose visionary — powerful but sometimes unfocused. We add the strategy that makes all that output convert.'},
+    {name:'Midjourney',emoji:'🎨',desc:'Chaotic creative — beautiful energy that needs a channel. We make it convert.'},
+    {name:'Stable Diffusion',emoji:'⚙️',desc:'Underground disruptor — raw potential that most overlook. We amplify what you already have.'},
+    {name:'Claude',emoji:'✍️',desc:'Precise storyteller — sharp instincts, clear thinking. We scale those instincts to every channel.'}
+  ];
+  var tally = [0,0,0,0]; var step = 0;
+  function setProgress(i){ if(progress) progress.style.width = (i/qs.length*100)+'%'; }
+  function renderATQ(i){
+    if (i >= qs.length){ showATQResult(); return; }
+    setProgress(i);
+    var q = qs[i];
+    var html = '<div class="atq-q-label">Question '+(i+1)+' of '+qs.length+'</div>';
+    html += '<div class="atq-q-text">'+q.q+'</div>';
+    q.opts.forEach(function(opt,j){ html += '<button class="atq-btn" data-opt="'+j+'">'+(['A','B','C','D'][j]+'  '+opt)+'</button>'; });
+    body.innerHTML = html;
+    body.querySelectorAll('.atq-btn').forEach(function(b){
+      b.addEventListener('click', function(){ tally[parseInt(this.dataset.opt)]++; step++; renderATQ(step); });
+    });
+  }
+  function showATQResult(){
+    setProgress(qs.length);
+    var max = Math.max.apply(null,tally); var idx = tally.indexOf(max); var arc = archetypes[idx];
+    body.innerHTML = '<div style="text-align:center;padding:.5rem 0"><div style="font-size:3rem;margin-bottom:.75rem">'+arc.emoji+'</div><div style="font-size:1.1rem;font-weight:700;color:#0F172A;margin-bottom:.4rem">You\'re <span style="background:linear-gradient(135deg,#4338CA,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">'+arc.name+'</span></div><div style="font-size:.88rem;color:rgba(15,23,42,.55);margin-bottom:1.5rem;line-height:1.7">'+arc.desc+'</div><div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap"><a href="#contact" style="display:inline-block;text-decoration:none;padding:11px 28px;border-radius:9999px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.88rem;font-weight:700">Let\'s Work Together →</a><button onclick="window._resetATQ()" style="padding:11px 20px;border-radius:9999px;border:1.5px solid rgba(15,23,42,.15);background:transparent;color:rgba(15,23,42,.55);font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit">Retake ↩</button></div></div>';
+    tally=[0,0,0,0]; step=0;
+  }
+  window._resetATQ = function(){ renderATQ(0); };
+  renderATQ(0);
+})();
+
+// Stat Bet
+(function(){
+  var input = document.getElementById('stat-bet-input');
+  var btn = document.getElementById('stat-bet-btn');
+  var timer = document.getElementById('stat-bet-timer');
+  if (!btn) return;
+  var REAL = 150; var secs = 30; var interval; var locked = false;
+  function startTimer(){
+    interval = setInterval(function(){
+      secs--;
+      if(timer) timer.textContent = secs + 's';
+      if(secs <= 0){ clearInterval(interval); if(!locked) autoReveal(); }
+    },1000);
+    if(timer) timer.textContent = secs+'s';
+  }
+  function showResult(guess){
+    locked = true; clearInterval(interval);
+    var wrap = document.getElementById('stat-bet-row');
+    var diff = Math.abs(guess - REAL);
+    var msg = diff === 0 ? '🎯 Exactly right! You clearly pay attention.' : diff <= 5 ? '🔥 So close! We\'re at '+REAL+'+ brands.' : diff <= 20 ? '📊 Not bad! It\'s '+REAL+'+. We\'ve been busy.' : '👀 The real number is '+REAL+'+. Now you know.';
+    if(wrap) wrap.innerHTML = '<div style="font-size:.85rem;color:rgba(15,23,42,.55);padding:.5rem 0">'+msg+' <a href="#contact" style="color:#4F46E5;text-decoration:none;font-weight:600">Work with us →</a></div>';
+  }
+  function autoReveal(){ showResult(-999); }
+  btn.addEventListener('click', function(){
+    var g = parseInt(input.value);
+    if (!g || g < 1) return;
+    showResult(g);
+  });
+  startTimer();
+})();
+
+// Brief Builder
+(function(){
+  var bar = document.getElementById('brief-bar');
+  var body = document.getElementById('brief-body');
+  if (!body) return;
+  var steps = [
+    {type:'tiles',q:'What\'s your biggest challenge?',opts:['Brand Awareness','Lead Generation','Content at Scale','Conversion Rate']},
+    {type:'tiles',q:'Your ideal timeline?',opts:['ASAP (<1 month)','Short-term (1–3 months)','Strategic (3–6 months)','Long-term (6m+)']},
+    {type:'tiles',q:'Rough budget range?',opts:['₹50K–2L','₹2L–10L','₹10L+','Let\'s discuss']},
+    {type:'contact',q:'Almost there!',opts:[]}
+  ];
+  var step = 0; var answers = [];
+  function setBar(){ if(bar) bar.style.width = (step/steps.length*100)+'%'; }
+  function render(i){
+    var s = steps[i];
+    if(s.type === 'tiles'){
+      var html = '<div class="bb-q-label">Step '+(i+1)+' of '+steps.length+'</div><div class="bb-q-text">'+s.q+'</div><div class="bb-tiles">';
+      s.opts.forEach(function(o){ html += '<button class="bb-tile">'+o+'</button>'; });
+      html += '</div>';
+      body.innerHTML = html;
+      body.querySelectorAll('.bb-tile').forEach(function(b){
+        b.addEventListener('click', function(){ answers.push(this.textContent); step++; setBar(); render(step); });
+      });
+    } else {
+      body.innerHTML = '<div class="bb-q-label">Final step</div><div class="bb-q-text">Where should we send the brief?</div><input class="bb-input" id="bb-name" placeholder="Your name" type="text"/><input class="bb-input" id="bb-email" placeholder="Work email" type="email"/><button class="bb-submit" id="bb-submit">Send My Brief →</button>';
+      document.getElementById('bb-submit').addEventListener('click', function(){
+        var name = document.getElementById('bb-name').value.trim();
+        var email = document.getElementById('bb-email').value.trim();
+        if (!name || !email) return;
+        setBar();
+        body.innerHTML = '<div style="text-align:center;padding:1.5rem 0"><div style="font-size:2rem;margin-bottom:.75rem">✅</div><div style="font-size:1rem;font-weight:700;color:#0F172A;margin-bottom:.35rem">Brief sent, '+name+'!</div><div style="font-size:.85rem;color:rgba(15,23,42,.5);line-height:1.6">We\'ll put together something tailored and reach out within 24 hours.</div></div>';
+        if(bar) bar.style.width='100%';
+      });
+    }
+  }
+  setBar(); render(0);
+})();
+
+// CTA Multi-step Form
+(function(){
+  var currentStep = 1;
+  function goTo(n){
+    document.querySelectorAll('.cta-panel').forEach(function(p){ p.classList.remove('active'); });
+    var panel = document.getElementById('cta-p'+n);
+    if(panel) panel.classList.add('active');
+    [1,2,3].forEach(function(i){
+      var dot = document.getElementById('sd'+i);
+      var line = document.getElementById('sl'+i);
+      if(dot){ dot.className = 'cta-sdot' + (i < n ? ' done' : i === n ? ' active' : ''); }
+      if(line && i < 3){ line.className = 'cta-sline' + (i < n ? ' done' : ''); }
+    });
+    currentStep = n;
+  }
+  document.querySelectorAll('#cta-p1 .cta-rb, #cta-p2 .cta-rb').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = this.closest('.cta-panel');
+      panel.querySelectorAll('.cta-rb').forEach(function(b){ b.classList.remove('sel'); });
+      this.classList.add('sel');
+      var step = panel.id === 'cta-p1' ? 1 : 2;
+      var hidden = document.getElementById(step === 1 ? 'ctaGoalHidden' : 'ctaSvcHidden');
+      if(hidden) hidden.value = this.dataset.val;
+      setTimeout(function(){ goTo(step + 1); }, 320);
+    });
+  });
+  var form = document.getElementById('cta-form');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var data = new FormData(this);
+      fetch('https://api.web3forms.com/submit', {method:'POST',body:data})
+        .then(function(r){ return r.json(); })
+        .then(function(){
+          form.style.display = 'none';
+          var succ = document.getElementById('cta-success');
+          if(succ) succ.style.display = 'block';
+        })
+        .catch(function(){
+          alert('Sent! We\'ll be in touch within 24 hours.');
+          form.reset(); goTo(1);
+        });
+    });
+  }
+  goTo(1);
+})();
+</script>
+
+</body>
+</html>

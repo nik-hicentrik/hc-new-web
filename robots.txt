@@ -1,0 +1,40 @@
+User-agent: *
+Allow: /
+
+# Block duplicate / old homepage versions
+Disallow: /index-standalone.html
+Disallow: /index-v2.html
+Disallow: /index-v3.html
+
+# Block internal & design files
+Disallow: /logo-concepts.html
+Disallow: /ANIMATION_SPEC.md
+
+# Block dev/config files (shouldn't be served, but belt-and-suspenders)
+Disallow: /package.json
+Disallow: /vite.config.js
+Disallow: /postcss.config.js
+Disallow: /tailwind.config.js
+Disallow: /serve.ps1
+Disallow: /serve.cmd
+Disallow: /serve.json
+Disallow: /test_server.ps1
+
+# AI training crawlers — opt out
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+# Sitemap
+Sitemap: https://hicentrik.com/sitemap.xml

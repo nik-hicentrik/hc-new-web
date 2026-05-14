@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="NLP and sentiment analysis by HIcentrik. Understand what your audience really thinks — real-time social listening, review analysis, and brand perception tracking." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NLP & Sentiment Analysis | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+:root{--accent:#0891B2;--accent2:#06B6D4}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#0891B2,#06B6D4,#4F46E5);z-index:9999}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease;background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+#nav.scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}.mega-grid-2{grid-template-columns:1fr 1fr}.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04));border:1px solid rgba(79,70,229,.12);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff!important;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0f172a!important;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(8,145,178,.4);background:rgba(8,145,178,.05)}
+.sa{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0891B2,#06B6D4);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem;color:#0f172a!important}
+.section-header p{color:#64748b!important;font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.75}
+.gradient-text{background:linear-gradient(135deg,#0891B2,#06B6D4,#4F46E5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(8,145,178,.06),rgba(6,182,212,.06),rgba(8,145,178,.06));border-top:1px solid rgba(8,145,178,.12);border-bottom:1px solid rgba(8,145,178,.12);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:#64748b;letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#0891B2,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1,h2,h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.footer-link{color:#64748b!important}
+.footer-label{color:#94a3b8!important}
+.faq-item{border-bottom:1px solid rgba(15,23,42,.07);overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:1.25rem 0;background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#0F172A;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:#0891B2}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:.25rem 0 1.25rem;color:#64748b!important;font-size:.95rem;line-height:1.75}
+.service-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0891B2,#06B6D4)}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(8,145,178,.1);border-color:rgba(8,145,178,.2)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+@media(max-width:900px){.nav-menu{display:none}.mobile-menu-btn{display:flex!important}}
+@media(max-width:768px){section{padding:4rem 0!important}.section-wrap{padding:0 1.25rem}.hero-grid{grid-template-columns:1fr!important}.hero-widget{display:none}}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="NLP & Sentiment Analysis | HIcentrik" />
+    <meta property="og:description" content="NLP and sentiment analysis by HIcentrik. Understand what your audience really thinks — real-time social listening, review analysis, and brand perception tracking." />
+    <meta property="og:url" content="https://hicentrik.com/nlp-sentiment" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="NLP & Sentiment Analysis | HIcentrik" />
+    <meta name="twitter:description" content="NLP and sentiment analysis by HIcentrik. Understand what your audience really thinks — real-time social listening, review analysis, and brand perception tracking." />
+    <link rel="canonical" href="https://hicentrik.com/nlp-sentiment" />
+</head>
+<body>
+<div id="sp"></div>
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 70% 55% at 15% 25%,rgba(8,145,178,.09) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 85% 70%,rgba(6,182,212,.07) 0%,transparent 55%),#f8fafc" id="home">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(8,145,178,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0"></div>
+  <div style="position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%">
+    <div class="sa" style="margin-bottom:1.5rem">
+      <span class="section-tag"><span style="width:8px;height:8px;border-radius:50%;background:#34D399;display:inline-block;animation:pulse-dot 1.5s ease-in-out infinite"></span> 🌐 NLP & SENTIMENT</span>
+    </div>
+    <div class="hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div>
+        <h1 class="sa" data-delay="1" style="font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0f172a">Know exactly what<br><span class="gradient-text">your audience feels.</span></h1>
+        <p class="sa" data-delay="2" style="font-size:clamp(1rem,2vw,1.15rem);color:#64748b;max-width:520px;line-height:1.75;margin-bottom:2rem">Real-time sentiment tracking, review mining, and brand perception intelligence. Stop guessing. Start listening at 50,000 signals a day — and actually acting on them.</p>
+        <div class="sa" data-delay="2" style="display:flex;gap:.75rem;font-size:.82rem;font-family:'JetBrains Mono',monospace;margin-bottom:2rem;flex-wrap:wrap">
+          <span style="background:rgba(8,145,178,.08);border:1px solid rgba(8,145,178,.2);border-radius:9999px;padding:4px 12px;color:#0891B2">50K+ signals/day</span>
+          <span style="background:rgba(8,145,178,.08);border:1px solid rgba(8,145,178,.2);border-radius:9999px;padding:4px 12px;color:#0891B2">91% NLP accuracy</span>
+          <span style="background:rgba(8,145,178,.08);border:1px solid rgba(8,145,178,.2);border-radius:9999px;padding:4px 12px;color:#0891B2">2hr crisis window</span>
+        </div>
+        <div class="sa" data-delay="3" style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/index-standalone.html#contact" class="btn-primary">Start Listening at Scale →</a>
+          <a href="#services" class="btn-secondary">See Capabilities</a>
+        </div>
+      </div>
+      <div class="sa hero-widget" data-delay="4">
+        <div style="background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.08);overflow:hidden;max-width:440px;margin-left:auto">
+          <div style="padding:.75rem 1.1rem;border-bottom:1px solid rgba(15,23,42,.07);display:flex;align-items:center;gap:.5rem;background:#f8fafc">
+            <div style="display:flex;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></div><div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></div><div style="width:10px;height:10px;border-radius:50%;background:#28C840"></div></div>
+            <span style="font-size:.72rem;color:rgba(15,23,42,.45);font-family:'JetBrains Mono',monospace;margin-left:auto">sentiment-live.hicentrik.io</span>
+          </div>
+          <div style="padding:1.25rem">
+            <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.875rem">Brand Sentiment — Last 24h</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem">
+              <div style="background:#f0fdf4;border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:.875rem;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#10B981">72%</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Positive</div>
+              </div>
+              <div style="background:#fffbeb;border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:.875rem;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#F59E0B">19%</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Neutral</div>
+              </div>
+              <div style="background:#fef2f2;border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:.875rem;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#EF4444">9%</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Negative</div>
+              </div>
+            </div>
+            <div style="font-size:.75rem;font-weight:600;color:#0f172a;margin-bottom:.625rem">Live Mentions</div>
+            <div style="display:flex;flex-direction:column;gap:.5rem">
+              <div style="padding:.625rem .875rem;background:#f0fdf4;border-radius:10px;border-left:3px solid #10B981">
+                <div style="font-size:.78rem;color:#1e293b">"Absolutely love the new product experience!"</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Twitter · 2 min ago · Positive 97%</div>
+              </div>
+              <div style="padding:.625rem .875rem;background:#fffbeb;border-radius:10px;border-left:3px solid #F59E0B">
+                <div style="font-size:.78rem;color:#1e293b">"Delivery took longer than expected but okay"</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Google · 8 min ago · Neutral 81%</div>
+              </div>
+              <div style="padding:.625rem .875rem;background:#fef2f2;border-radius:10px;border-left:3px solid #EF4444">
+                <div style="font-size:.78rem;color:#1e293b">"Support took 3 days to respond — not great"</div>
+                <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">Trustpilot · 15 min ago · Alert triggered</div>
+              </div>
+            </div>
+            <div style="margin-top:.875rem;padding:.625rem .875rem;background:rgba(8,145,178,.06);border:1px solid rgba(8,145,178,.15);border-radius:10px;display:flex;align-items:center;gap:.5rem">
+              <div style="width:8px;height:8px;border-radius:50%;background:#0891B2;animation:pulse-dot 1.5s infinite"></div>
+              <span style="font-size:.75rem;color:#0891B2;font-weight:600">Monitoring 12 platforms · 50,241 signals today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Social Listening <span>✦</span></span>
+    <span class="ticker-item">Review Intelligence <span>✦</span></span>
+    <span class="ticker-item">Crisis Detection <span>✦</span></span>
+    <span class="ticker-item">Brand Perception <span>✦</span></span>
+    <span class="ticker-item">NLP Tagging <span>✦</span></span>
+    <span class="ticker-item">Competitive Sentiment <span>✦</span></span>
+    <span class="ticker-item">50K+ Signals/Day <span>✦</span></span>
+    <span class="ticker-item">91% NLP Accuracy <span>✦</span></span>
+    <span class="ticker-item">2-Hour Crisis Window <span>✦</span></span>
+    <span class="ticker-item">Social Listening <span>✦</span></span>
+    <span class="ticker-item">Review Intelligence <span>✦</span></span>
+    <span class="ticker-item">Crisis Detection <span>✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section style="padding:7rem 0;background:#fff" id="services">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🔍 Capabilities</span>
+      <h2>Six Ways We Turn<br><span class="gradient-text">Audience Signals Into Strategy</span></h2>
+      <p>From real-time crisis alerts to long-term brand perception trends — our NLP stack covers every dimension of how people talk about your brand.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">📡</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Real-time Social Monitoring</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Track every mention of your brand, competitors, and industry keywords across Twitter, Instagram, LinkedIn, Reddit, and forums — live, 24/7.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">⭐</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Review Intelligence</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Mine Google, Trustpilot, G2, and app store reviews with NLP to extract recurring themes, friction points, and delight drivers at scale.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🚨</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Crisis Detection & Alerts</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Automated spike detection with 2-hour alert windows. Know when sentiment shifts negatively before it becomes a PR problem — and respond first.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🏆</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Competitive Sentiment Analysis</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Benchmark your brand perception against competitors in real time. Spot their weaknesses and capitalise on unmet customer needs before they do.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🌍</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Multilingual NLP</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Sentiment analysis across Hindi, Tamil, Marathi, Bengali, and 20+ Indian languages. Understand your regional audiences without translation bias.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">📊</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">NPS Prediction & CSAT Modelling</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Predict customer satisfaction and churn risk from unstructured feedback before it hits your surveys. Fix issues before they compound into losses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding:7rem 0;background:#f1f5f9" id="process">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🔄 How It Works</span>
+      <h2>From Raw Signal to<br><span class="gradient-text">Actionable Insight</span></h2>
+      <p>Our 4-step NLP pipeline transforms unstructured audience data into clear strategic decisions — in hours, not weeks.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem" class="sa">
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0891B2,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(8,145,178,.3)">📥</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0891B2;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 01</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Data Ingestion</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">We connect to all your mention sources — social, review sites, forums, support tickets, and surveys — via API and scraping.</p>
+      </div>
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0891B2,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(8,145,178,.3)">🏷️</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0891B2;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 02</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">NLP Tagging</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Custom NLP models tag each mention for sentiment, topic, urgency, and intent — with 91% accuracy even for colloquial and regional language.</p>
+      </div>
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0891B2,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(8,145,178,.3)">📈</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0891B2;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 03</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Trend Analysis</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Our system identifies emerging themes, sentiment shifts, and anomalies — giving you the narrative before it goes mainstream.</p>
+      </div>
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0891B2,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(8,145,178,.3)">🎯</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0891B2;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 04</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Actionable Alerts</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Instant notifications with recommended responses. Crisis alerts in under 2 hours. Weekly trend summaries with strategic implications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap" style="max-width:720px">
+    <div class="section-header sa">
+      <span class="section-tag">❓ Questions</span>
+      <h2>Your NLP Questions,<br><span class="gradient-text">Answered</span></h2>
+    </div>
+    <div class="sa" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What platforms do you monitor? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Twitter/X, Instagram, Facebook, LinkedIn, YouTube comments, Reddit, Google Reviews, Trustpilot, G2, app stores, and industry forums. We can also connect to your own data sources (support tickets, CRM notes, survey responses) via API.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How fast is crisis detection? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Our system triggers alerts within 2 hours of a negative sentiment spike — significantly faster than traditional social listening tools. You'll receive a Slack/email alert with context, severity score, and a recommended first response.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can it handle Indian regional languages? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Yes. We support Hindi, Tamil, Telugu, Marathi, Bengali, Gujarati, Kannada, and Malayalam — including code-switched text (Hinglish, Tanglish). Our models are trained on regional social media data, not just translated English text.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do you deliver insights — dashboard or reports? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Both. You get a live dashboard with real-time sentiment trends, weekly PDF/email summaries with strategic analysis, and instant alerts for anomalies. Our strategists also provide a monthly sentiment debrief call.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:#f8fafc;padding:7rem 0;text-align:center;border-top:1px solid #e2e8f0" id="contact">
+  <div class="section-wrap">
+    <div class="sa" style="max-width:680px;margin:0 auto">
+      <span class="section-tag" style="margin-bottom:1.5rem">✦ Get Started</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3.25rem);margin-bottom:1rem">Your brand reputation,<br>always in view.</h2>
+      <p style="color:#64748b;font-size:1.05rem;max-width:480px;margin:0 auto 2rem;line-height:1.75">50,000 signals a day. Actionable in hours. Start understanding your audience at a depth that changes how you make decisions.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <a href="index-standalone.html#contact" class="btn-primary">Start Listening at Scale →</a>
+        <a href="#services" class="btn-secondary">See Capabilities</a>
+      </div>
+      <p style="color:#94a3b8;font-size:.78rem;font-family:'JetBrains Mono',monospace">✦ Free 7-day trial · All platforms · No setup fees</p>
+    </div>
+  </div>
+</section>
+
+<script src="footer.js"></script>
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+function toggleFaq(btn){var item=btn.closest('.faq-item');var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+document.getElementById('mobileBtn').addEventListener('click',()=>{var m=document.getElementById('navMenu');m.style.display=m.style.display==='flex'?'none':'flex';m.style.flexDirection='column';m.style.position='fixed';m.style.top='72px';m.style.left='0';m.style.right='0';m.style.background='rgba(255,255,255,.97)';m.style.padding='1rem';m.style.borderBottom='1px solid rgba(15,23,42,.08)';m.style.zIndex='999';});
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="AI recommendation engines for marketing by HIcentrik. Personalise product discovery, content feeds, and email campaigns at scale." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Recommendation Engines | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#7C3AED,#4F46E5,#06B6D4);z-index:9999}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease;background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+#nav.scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}.mega-grid-2{grid-template-columns:1fr 1fr}.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04));border:1px solid rgba(79,70,229,.12);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7C3AED,#4F46E5);border:none;border-radius:9999px;padding:14px 32px;color:#fff!important;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0f172a!important;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.05)}
+.sa{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#7C3AED,#4F46E5);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.gradient-text{background:linear-gradient(135deg,#7C3AED,#4F46E5,#06B6D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(124,58,237,.06),rgba(79,70,229,.06),rgba(124,58,237,.06));border-top:1px solid rgba(124,58,237,.12);border-bottom:1px solid rgba(124,58,237,.12);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:#64748b;letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#7C3AED,#4F46E5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1,h2,h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.footer-link{color:#64748b!important}
+.faq-item{border-bottom:1px solid rgba(15,23,42,.07);overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:1.25rem 0;background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#0F172A;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:#7C3AED}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:220px}
+.faq-a p{padding:.25rem 0 1.25rem;color:#64748b!important;font-size:.95rem;line-height:1.75}
+.svc-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7C3AED,#4F46E5)}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(124,58,237,.1);border-color:rgba(124,58,237,.2)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+@media(max-width:900px){.nav-menu{display:none}.mobile-menu-btn{display:flex!important}}
+@media(max-width:768px){section{padding:4rem 0!important}.section-wrap{padding:0 1.25rem}.hero-grid{grid-template-columns:1fr!important}.hero-widget{display:none}}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="Recommendation Engines | HIcentrik" />
+    <meta property="og:description" content="AI recommendation engines for marketing by HIcentrik. Personalise product discovery, content feeds, and email campaigns at scale." />
+    <meta property="og:url" content="https://hicentrik.com/recommendation-engines" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="Recommendation Engines | HIcentrik" />
+    <meta name="twitter:description" content="AI recommendation engines for marketing by HIcentrik. Personalise product discovery, content feeds, and email campaigns at scale." />
+    <link rel="canonical" href="https://hicentrik.com/recommendation-engines" />
+</head>
+<body>
+<div id="sp"></div>
+<script src="nav.js"></script>
+
+<section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 70% 55% at 15% 25%,rgba(124,58,237,.08) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 85% 70%,rgba(79,70,229,.07) 0%,transparent 55%),#f8fafc">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(124,58,237,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0"></div>
+  <div style="position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%">
+    <div class="sa" style="margin-bottom:1.5rem">
+      <span class="section-tag"><span style="width:8px;height:8px;border-radius:50%;background:#A78BFA;display:inline-block;animation:pulse-dot 1.5s infinite"></span> 📈 RECOMMENDATION ENGINES</span>
+    </div>
+    <div class="hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div>
+        <h1 class="sa" data-delay="1" style="font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0f172a">Personalised journeys<br><span class="gradient-text">at infinite scale.</span></h1>
+        <p class="sa" data-delay="2" style="font-size:clamp(1rem,2vw,1.15rem);color:#64748b;max-width:520px;line-height:1.75;margin-bottom:2rem">Real-time recommendation systems that learn from every click, scroll, and purchase. Serve each visitor the exact content, product, or offer they're most likely to convert on — automatically, forever.</p>
+        <div class="sa" data-delay="2" style="display:flex;gap:.75rem;font-size:.82rem;font-family:'JetBrains Mono',monospace;margin-bottom:2rem;flex-wrap:wrap">
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:4px 12px;color:#7C3AED">38% AOV lift</span>
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:4px 12px;color:#7C3AED">2.4× CTR</span>
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:4px 12px;color:#7C3AED">91% relevance score</span>
+        </div>
+        <div class="sa" data-delay="3" style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/index-standalone.html#contact" class="btn-primary">Build My Engine →</a>
+          <a href="#services" class="btn-secondary">See Capabilities</a>
+        </div>
+      </div>
+      <div class="sa hero-widget" data-delay="4">
+        <div style="background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.08);overflow:hidden;max-width:440px;margin-left:auto">
+          <div style="padding:.75rem 1.1rem;border-bottom:1px solid rgba(15,23,42,.07);display:flex;align-items:center;gap:.5rem;background:#f8fafc">
+            <div style="display:flex;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></div><div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></div><div style="width:10px;height:10px;border-radius:50%;background:#28C840"></div></div>
+            <span style="font-size:.72rem;color:rgba(15,23,42,.45);font-family:'JetBrains Mono',monospace;margin-left:auto">rec-engine.live · user_7829</span>
+          </div>
+          <div style="padding:1.25rem">
+            <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.875rem">Personalised For You</div>
+            <div style="display:flex;flex-direction:column;gap:.625rem;margin-bottom:1rem">
+              <div style="display:flex;align-items:center;gap:.75rem;padding:.625rem .875rem;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+                <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#7C3AED,#4F46E5);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem">📊</div>
+                <div style="flex:1">
+                  <div style="font-size:.82rem;font-weight:600;color:#0f172a">Growth Analytics Suite</div>
+                  <div style="font-size:.68rem;color:#94a3b8">Based on your browsing · ₹4,299/mo</div>
+                </div>
+                <div style="font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(124,58,237,.1);color:#7C3AED">94% match</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;padding:.625rem .875rem;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+                <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#4F46E5,#06B6D4);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem">🎯</div>
+                <div style="flex:1">
+                  <div style="font-size:.82rem;font-weight:600;color:#0f172a">AI Targeting Starter Pack</div>
+                  <div style="font-size:.68rem;color:#94a3b8">Others like you also bought · ₹2,199/mo</div>
+                </div>
+                <div style="font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(79,70,229,.1);color:#4F46E5">89% match</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;padding:.625rem .875rem;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+                <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#10B981,#0891B2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem">✍️</div>
+                <div style="flex:1">
+                  <div style="font-size:.82rem;font-weight:600;color:#0f172a">Content Engine Pro</div>
+                  <div style="font-size:.68rem;color:#94a3b8">Frequently bundled · ₹3,499/mo</div>
+                </div>
+                <div style="font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(16,185,129,.1);color:#10B981">82% match</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem">
+              <div style="text-align:center;padding:.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:#7C3AED">38%</div>
+                <div style="font-size:.62rem;color:#94a3b8;margin-top:2px">AOV Lift</div>
+              </div>
+              <div style="text-align:center;padding:.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:#4F46E5">2.4×</div>
+                <div style="font-size:.62rem;color:#94a3b8;margin-top:2px">CTR</div>
+              </div>
+              <div style="text-align:center;padding:.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:#10B981">91%</div>
+                <div style="font-size:.62rem;color:#94a3b8;margin-top:2px">Relevance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Product Recommendations <span>✦</span></span><span class="ticker-item">Content Personalisation <span>✦</span></span><span class="ticker-item">Next-Best-Action <span>✦</span></span><span class="ticker-item">Email Sequences <span>✦</span></span><span class="ticker-item">Cross-sell Engines <span>✦</span></span><span class="ticker-item">Real-time A/B <span>✦</span></span><span class="ticker-item">38% AOV Lift <span>✦</span></span><span class="ticker-item">2.4× CTR <span>✦</span></span><span class="ticker-item">91% Relevance <span>✦</span></span><span class="ticker-item">Product Recommendations <span>✦</span></span><span class="ticker-item">Content Personalisation <span>✦</span></span><span class="ticker-item">Next-Best-Action <span>✦</span></span>
+  </div>
+</div>
+
+<section style="padding:7rem 0;background:#fff" id="services">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">⚡ Capabilities</span>
+      <h2 style="color:#0f172a">Six Engines That Make<br><span class="gradient-text">Every Journey Personal</span></h2>
+      <p style="color:#64748b">From product carousels to next-best-action triggers — we build the recommendation layer your business runs on.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div class="svc-card"><div style="font-size:2rem;margin-bottom:1rem">🛍️</div><h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Product Recommendations</h3><p style="font-size:.88rem;color:#64748b;line-height:1.65">Collaborative filtering + content-based models that serve the right product to the right user at the right moment — on homepage, PDP, cart, and post-purchase pages.</p></div>
+      <div class="svc-card"><div style="font-size:2rem;margin-bottom:1rem">📰</div><h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Content Personalisation</h3><p style="font-size:.88rem;color:#64748b;line-height:1.65">Personalised blog feeds, resource libraries, and homepage sections — every visitor sees the content most relevant to their role, stage, and past behaviour.</p></div>
+      <div class="svc-card"><div style="font-size:2rem;margin-bottom:1rem">📧</div><h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Personalised Email Sequences</h3><p style="font-size:.88rem;color:#64748b;line-height:1.65">Dynamic email content that adapts to each recipient's browsing history, purchase behaviour, and predicted intent — not static segments from 3 months ago.</p></div>
+      <div class="svc-card"><div style="font-size:2rem;margin-bottom:1rem">🎯</div><h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Next-Best-Action Engine</h3><p style="font-size:.88rem;color:#64748b;line-height:1.65">Predict what each user should do or see next — upgrade prompt, feature highlight, support article, or sales outreach — based on real-time behaviour signals.</p></div>
+      <div class="svc-card"><div style="font-size:2rem;margin-bottom:1rem">🔗</div><h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Cross-sell & Upsell Engines</h3><p style="font-size:.88rem;color:#64748b;line-height:1.65">Bundle recommendations, upgrade prompts, and complementary product suggestions — ML-optimised for AOV lift without feeling pushy or irrelevant.</p></div>
+      <div class="svc-card"><div style="font-size:2rem;margin-bottom:1rem">🧪</div><h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Real-time A/B & Bandit Testing</h3><p style="font-size:.88rem;color:#64748b;line-height:1.65">Multi-armed bandit algorithms that continuously allocate traffic to winning recommendation strategies — faster learning, less wasted exposure than traditional A/B tests.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:7rem 0;background:#f1f5f9" id="process">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🔄 How It Works</span>
+      <h2 style="color:#0f172a">From Behavioural Data<br><span class="gradient-text">to Personalised Experience</span></h2>
+      <p style="color:#64748b">Four stages from data integration to live recommendations — typically live within 3 weeks, improving continuously from day one.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem" class="sa">
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px"><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">📥</div><div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 01</div><h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Data Integration</h4><p style="font-size:.82rem;color:#64748b;line-height:1.55">Connect your product catalogue, user events, purchase history, and CRM data — we handle the ETL so nothing's lost in translation.</p></div>
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px"><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">🤖</div><div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 02</div><h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Model Training</h4><p style="font-size:.82rem;color:#64748b;line-height:1.55">We train collaborative filtering, content-based, and hybrid models on your specific data — not generic off-the-shelf engines.</p></div>
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px"><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">⚡</div><div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 03</div><h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Real-time Serving</h4><p style="font-size:.82rem;color:#64748b;line-height:1.55">Recommendations served via API with sub-50ms latency — seamlessly integrated into your website, app, and email platform.</p></div>
+      <div style="text-align:center;padding:1.75rem 1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:16px"><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(124,58,237,.3)">📈</div><div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7C3AED;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 04</div><h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Continuous Learning</h4><p style="font-size:.82rem;color:#64748b;line-height:1.55">The engine retrains on fresh signals daily — getting smarter about your users every single day, compounding performance gains over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap" style="max-width:720px">
+    <div class="section-header sa">
+      <span class="section-tag">❓ Questions</span>
+      <h2 style="color:#0f172a">Recommendation Engine<br><span class="gradient-text">Questions Answered</span></h2>
+    </div>
+    <div class="sa">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you need a lot of data to start? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><p>No. We use cold-start techniques for new users and sparse catalogues. Even with 1,000 products and 10,000 monthly users, we can build meaningful recommendation models. The engine improves rapidly as data accumulates — most clients see strong performance signals within the first 30 days.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do you integrate with our platform? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><p>Via REST API or JavaScript snippet. We integrate natively with Shopify, WooCommerce, custom React/Next.js apps, and most ESPs (Klaviyo, Mailchimp, Brevo). Integration typically takes 3–5 engineering days on your side. We provide full documentation and sandbox environments.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How is this different from Shopify's built-in recommendations? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><p>Native platform recommendations use simple co-purchase rules. Our engines use deep collaborative filtering, session-based models, and real-time behavioural signals — producing dramatically more relevant recommendations. In head-to-head tests, our engine averages 2.4× higher CTR and 38% higher AOV vs native recommendations.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can we A/B test our existing setup vs your engine? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><p>Yes — we always recommend a controlled rollout. We'll run your existing recommendation logic against ours on a 50/50 traffic split for the first 2–3 weeks. You see the performance delta in real data before committing to full rollout. No leap of faith required.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f8fafc;padding:7rem 0;text-align:center;border-top:1px solid #e2e8f0" id="contact">
+  <div class="section-wrap">
+    <div class="sa" style="max-width:680px;margin:0 auto">
+      <span class="section-tag" style="margin-bottom:1.5rem">✦ Get Started</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3.25rem);margin-bottom:1rem">Every visitor deserves<br>a personalised experience.</h2>
+      <p style="color:#64748b;font-size:1.05rem;max-width:480px;margin:0 auto 2rem;line-height:1.75">Stop serving the same page to everyone. Build the recommendation layer that turns browsers into buyers.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <a href="index-standalone.html#contact" class="btn-primary">Build My Engine →</a>
+        <a href="#services" class="btn-secondary">See Capabilities</a>
+      </div>
+      <p style="color:#94a3b8;font-size:.78rem;font-family:'JetBrains Mono',monospace">✦ Free data audit · Live in 3 weeks · A/B tested rollout</p>
+    </div>
+  </div>
+</section>
+
+<script src="footer.js"></script>
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+function toggleFaq(btn){var item=btn.closest('.faq-item');var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+document.getElementById('mobileBtn').addEventListener('click',()=>{var m=document.getElementById('navMenu');m.style.display=m.style.display==='flex'?'none':'flex';m.style.flexDirection='column';m.style.position='fixed';m.style.top='72px';m.style.left='0';m.style.right='0';m.style.background='rgba(255,255,255,.97)';m.style.padding='1rem';m.style.borderBottom='1px solid rgba(15,23,42,.08)';m.style.zIndex='999';});
+</script>
+</body>
+</html>

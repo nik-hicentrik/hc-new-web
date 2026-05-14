@@ -1,0 +1,891 @@
+﻿﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="HIcentrik delivers expert Shopify website development — custom themes, AI-powered upsells, CRO &amp; platform migrations. Build a Shopify store engineered to convert and scale." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Shopify Website Development | HIcentrik — AI-Powered Shopify Agency</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+:root{--navy:#FFFFFF;--navy2:#F7F5FF;--blue:#4F46E5;--violet:#7C3AED;--accent:#F97316;--white:#0F172A;--muted:rgba(15,23,42,0.52);--border:rgba(15,23,42,0.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#0F172A;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#F97316,#EC4899,#7C3AED);z-index:9999}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease}
+#nav.scrolled{background:rgba(255,255,255,.97)!important;border-bottom:1px solid rgba(15,23,42,.07)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;gap:0;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s ease;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}
+.mega-grid-2{grid-template-columns:1fr 1fr}
+.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04));border:1px solid rgba(79,70,229,.12);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none;letter-spacing:-.01em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0F172A;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(79,70,229,.4);background:rgba(79,70,229,.05)}
+.sa{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}.sa[data-delay="5"]{transition-delay:.5s}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#4F46E5,#6D28D9);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem}
+.section-header p{color:var(--muted);font-size:16px;max-width:580px;margin:0 auto;line-height:1.75}
+.gradient-text{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gradient-orange{background:linear-gradient(135deg,#F97316,#DC2626);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(249,115,22,.05),rgba(124,58,237,.05));border-top:1px solid rgba(249,115,22,.1);border-bottom:1px solid rgba(124,58,237,.1);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 35s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:rgba(15,23,42,.4);letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#F97316,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* MEME */
+.meme-card{background:linear-gradient(135deg,rgba(249,115,22,.06),rgba(124,58,237,.04));border:1px dashed rgba(249,115,22,.3);border-radius:14px;padding:1rem 1.25rem;font-size:.85rem;color:rgba(15,23,42,.65);font-style:italic;line-height:1.6;margin-top:1.5rem;max-width:540px}
+.meme-card .emoji{font-style:normal}
+/* HERO */
+.hero-section{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(249,115,22,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 60% at 90% 70%,rgba(79,70,229,.07) 0%,transparent 55%),#fff}
+.hero-content{position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%}
+.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;line-height:.97;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0F172A}
+.hero-sub{font-size:17px;color:rgba(15,23,42,.6);max-width:540px;line-height:1.75;margin-bottom:2rem}
+.hero-stats{display:flex;gap:3rem;margin-top:2.5rem;flex-wrap:wrap}
+.hstat-val{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;line-height:1}
+.hstat-label{font-size:12px;color:rgba(15,23,42,.5);margin-top:4px;font-family:'JetBrains Mono',monospace}
+/* SERVICE CARDS */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:18px;padding:2rem;position:relative;overflow:hidden;transition:all .3s;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--card-accent,linear-gradient(90deg,#F97316,#7C3AED));opacity:0;transition:opacity .3s}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(249,115,22,.1)}
+.svc-card:hover::after{opacity:1}
+.svc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem}
+/* BEFORE/AFTER */
+.ba-toggle{display:flex;background:rgba(15,23,42,.05);border-radius:9999px;padding:4px;width:fit-content;margin:0 auto 2rem}
+.ba-btn{padding:10px 28px;border-radius:9999px;border:none;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;color:rgba(15,23,42,.5);background:transparent}
+.ba-btn.active{background:#fff;color:#0F172A;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.ba-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;max-width:600px;margin:0 auto}
+.ba-metric{background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:14px;padding:1.5rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:all .4s}
+.ba-metric-val{font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;margin-bottom:.25rem;transition:color .4s}
+.ba-metric-label{font-size:.78rem;color:rgba(15,23,42,.5);font-family:'JetBrains Mono',monospace}
+.val-red{color:#EF4444}
+.val-green{color:#10B981}
+/* CHALLENGE PICKER */
+.challenge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.challenge-tile{background:#fff;border:1.5px solid rgba(15,23,42,.08);border-radius:14px;padding:1.25rem;cursor:pointer;transition:all .2s;text-align:left}
+.challenge-tile:hover{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.03);transform:translateY(-2px)}
+.challenge-tile.active{border-color:#F97316;background:rgba(249,115,22,.06)}
+.challenge-tile-icon{font-size:1.5rem;margin-bottom:.5rem}
+.challenge-tile-title{font-size:.88rem;font-weight:600;color:#0F172A;line-height:1.3}
+.challenge-tip{background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(124,58,237,.05));border:1px solid rgba(249,115,22,.2);border-radius:14px;padding:1.25rem 1.5rem;margin-top:1.5rem;font-size:.9rem;color:#0F172A;line-height:1.6;display:none}
+.challenge-tip.show{display:block;animation:slideUp .3s ease}
+/* PROOF */
+.proof-section{background:linear-gradient(160deg,#07091A,#0F0B2A);padding:7rem 0}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.case-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;transition:all .3s}
+.case-card:hover{transform:translateY(-4px);border-color:rgba(249,115,22,.25);box-shadow:0 20px 48px rgba(249,115,22,.08)}
+.case-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.75rem}
+.before-after{display:flex;gap:.75rem;margin:1.25rem 0}
+.ba-box{flex:1;border-radius:10px;padding:.875rem;text-align:center}
+.ba-box.before{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.ba-box.after{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)}
+.ba-box-val{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700}
+.ba-box.before .ba-box-val{color:#F87171}
+.ba-box.after .ba-box-val{color:#34D399}
+.ba-box-label{font-size:.7rem;color:rgba(255,255,255,.4);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.result-tag{display:inline-flex;align-items:center;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.2);border-radius:9999px;padding:5px 14px;font-size:.78rem;font-weight:600;color:#FB923C;font-family:'JetBrains Mono',monospace;margin-top:1rem}
+/* QUIZ */
+.quiz-wrap{background:linear-gradient(135deg,rgba(79,70,229,.04),rgba(124,58,237,.03));border:1px solid rgba(79,70,229,.1);border-radius:24px;padding:3rem;max-width:700px;margin:0 auto}
+.quiz-q{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:#0F172A}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
+.quiz-opt{padding:1rem 1.25rem;border:1.5px solid rgba(15,23,42,.1);border-radius:12px;background:#fff;cursor:pointer;font-size:.9rem;font-weight:500;text-align:left;transition:all .2s;font-family:inherit}
+.quiz-opt:hover{border-color:#7C3AED;background:rgba(124,58,237,.04)}
+.quiz-opt.selected{border-color:#4F46E5;background:rgba(79,70,229,.06);color:#4F46E5;font-weight:600}
+.quiz-progress{height:4px;background:rgba(15,23,42,.08);border-radius:9999px;margin-bottom:2rem;overflow:hidden}
+.quiz-bar{height:100%;background:linear-gradient(90deg,#F97316,#7C3AED);border-radius:9999px;transition:width .4s ease}
+.quiz-result{text-align:center}
+/* TIMELINE */
+.timeline{display:flex;position:relative;margin-top:3rem}
+.timeline::before{content:'';position:absolute;top:28px;left:0;right:0;height:2px;background:linear-gradient(90deg,#F97316,#7C3AED,#4F46E5);z-index:0}
+.tl-step{flex:1;text-align:center;position:relative;z-index:1;padding:0 1rem}
+.tl-dot{width:56px;height:56px;border-radius:50%;background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 1rem;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+/* CTA */
+.cta-section{background:linear-gradient(160deg,#07091A,#0C0E2B,#060816);padding:8rem 0;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 20% 50%,rgba(249,115,22,.1) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 50%,rgba(79,70,229,.12) 0%,transparent 60%);pointer-events:none}
+/* FOOTER */
+footer{background:#040611;border-top:1px solid rgba(255,255,255,.05)}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:2.5rem;padding:4rem 0 3rem}
+.footer-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);font-family:'JetBrains Mono',monospace;margin-bottom:1rem}
+.footer-link{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;padding:3px 0;transition:color .2s}
+.footer-link:hover{color:#A5B4FC}
+.footer-social{width:34px;height:34px;border-radius:8px;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:all .2s;font-size:.8rem}
+.footer-social:hover{border-color:rgba(165,180,252,.5);color:#A5B4FC}
+/* ANIMATIONS */
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* MOBILE */
+@media(max-width:900px){.nav-menu{display:none}.mobile-menu-btn{display:flex!important}.mega-drop{display:none!important}.footer-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:768px){
+  .hero-h1{font-size:clamp(1.8rem,7vw,2.4rem)!important}
+  .hero-content{padding:2.5rem 1.25rem 3rem!important}
+  .svc-grid{grid-template-columns:1fr!important}
+  .challenge-grid{grid-template-columns:1fr 1fr!important}
+  .case-grid{grid-template-columns:1fr!important}
+  .timeline{flex-direction:column!important}
+  .timeline::before{display:none}
+  .ba-metrics{grid-template-columns:1fr 1fr!important}
+  .quiz-options{grid-template-columns:1fr!important}
+  .section-wrap{padding:0 1.25rem}
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem!important}
+  section{padding:4rem 0!important}
+}
+
+/* --- Light Mode --- */
+body{background:#f8fafc!important;color:#1e293b!important}
+#nav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+.nav-logo-text .hi{color:#0f172a!important}
+.nav-item>button{color:#475569!important}
+.nav-item:hover>button{color:#0f172a!important;background:rgba(0,0,0,.05)!important}
+.mega-drop{background:#fff!important;border-color:rgba(0,0,0,.09)!important;box-shadow:0 20px 60px rgba(0,0,0,.1)!important}
+.mega-col-label{color:#94a3b8!important;border-bottom-color:rgba(0,0,0,.05)!important}
+.mega-link{color:#475569!important}
+.mega-link:hover{background:rgba(0,0,0,.04)!important;color:#0f172a!important}
+.mega-link-title{color:#0f172a!important}
+.mega-link-desc{color:#94a3b8!important}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.07),rgba(124,58,237,.07))!important}
+.mega-featured-text{color:#64748b!important}
+.mobile-menu-btn{border-color:rgba(0,0,0,.15)!important;color:#0f172a!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.footer-logo-text .hi{color:#0f172a!important}
+.footer-tagline{color:#64748b!important}
+.footer-social-btn{background:rgba(0,0,0,.04)!important;border-color:#e2e8f0!important}
+.footer-col-title{color:#94a3b8!important}
+.footer-link{color:#64748b!important}
+.footer-contact-item{color:#64748b!important}
+
+p{color:#64748b!important}
+.hero-sub{color:#64748b!important}
+.hero-eyebrow{opacity:.85}
+.hero-stat-label{color:#94a3b8!important}
+.section-tag{opacity:.9}
+.service-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.service-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.06)!important}
+.ba-section{background:#f1f5f9!important}
+.ba-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.ba-metric-name{color:#64748b!important}
+.ba-metric-sub{color:#94a3b8!important}
+.ba-toggle{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.ba-btn:not(.active){color:#64748b!important}
+.challenge-section{background:#f8fafc!important}
+.challenge-tile{background:#fff!important;border:1px solid #e2e8f0!important}
+.challenge-tile h4{color:#0f172a!important}
+.challenge-tile p{color:#64748b!important}
+.challenge-answer{background:#f8fafc!important}
+.challenge-answer p{color:#475569!important}
+.proof-section{background:#f1f5f9!important}
+.case-card{background:#fff!important;border:1px solid #e2e8f0!important}
+.case-metric{background:#f8fafc!important}
+.case-metric-label{color:#64748b!important}
+.quiz-section{background:#f8fafc!important}
+.quiz-q{color:#0f172a!important}
+.quiz-opt{background:#fff!important;border:1px solid #e2e8f0!important;color:#475569!important}
+.quiz-opt:hover{background:#f1f5f9!important;color:#0f172a!important}
+.quiz-result{background:#f1f5f9!important;border:1px solid #e2e8f0!important}
+.quiz-result h3{color:#0f172a!important}
+.quiz-result p{color:#64748b!important}
+.process-section{background:#f1f5f9!important}
+.timeline-content h4{color:#0f172a!important}
+.timeline-content p{color:#64748b!important}
+.ticker-item{color:#64748b!important}
+.cta-section{background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(79,70,229,.06),transparent 70%)!important}
+.cta-wrap h2{color:#0f172a!important}
+.cta-wrap p{color:#64748b!important}
+.cta-trust-item{color:#64748b!important}
+/* Hero widget light mode */
+.serp-mockup,.brand-preview,.content-calendar,.ideation-board,.ranking-viz{background:#fff!important;border-color:#e2e8f0!important}
+.serp-bar{background:#f1f5f9!important}
+.serp-bar-url,.serp-bar-lock{color:#475569!important}
+.serp-result.rank-2,.serp-result.rank-3{background:#f8fafc!important}
+.serp-title{color:#0f172a!important}
+.serp-desc{color:#64748b!important}
+.brand-type-row{background:#f1f5f9!important}
+.brand-logo-variant{background:#f1f5f9!important;color:#64748b!important}
+.cal-day-label{color:#94a3b8!important}
+.cal-cell.day{color:#94a3b8!important}
+.ib-card{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.ib-card-idea{color:#1e293b!important}
+.ib-card-hook{color:#64748b!important}
+.ib-metric{background:#f1f5f9!important}
+.ib-metric-label{color:#94a3b8!important}
+.content-type-chip{background:#f1f5f9!important;border-color:#e2e8f0!important}
+.content-type-chip .label{color:#94a3b8!important}
+/* Growth loop / ranking viz */
+.loop-node{background:#f1f5f9!important;border-color:#e2e8f0!important;color:#0f172a!important}
+.loop-node.active{background:rgba(79,70,229,.08)!important}
+.rank-bar-bg{background:#e2e8f0!important}
+/* Meme / code cards */
+.meme-card{background:#f1f5f9!important;border-color:#e2e8f0!important;color:#0f172a!important}
+.meme-caption{color:#64748b!important}
+/* Misc dark overrides */
+.section h2,.section-center h2{color:#0f172a!important}
+.section p,.section-center p{color:#64748b!important}
+
+/* --- Heading Style Fix (match homepage) --- */
+h1,h2{font-weight:700!important}
+h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+.hero-sub{color:#64748b!important}
+.service-card p{color:#64748b!important}
+.case-card p{color:#64748b!important}
+.timeline-content p{color:#64748b!important}
+.cta-wrap p{color:#64748b!important}
+.quiz-result p{color:#64748b!important}
+/* Keep accent gradient text on hero spans */
+.hero h1 .accent{-webkit-text-fill-color:transparent!important}
+/* Keep stat numbers gradient */
+.hero-stat-num{-webkit-text-fill-color:transparent!important}
+.case-metric-val{-webkit-text-fill-color:transparent!important}
+
+/* â”€â”€ Hero 2-col grid â”€â”€ */
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-left{display:flex;flex-direction:column}
+.hero-right{display:flex;align-items:center;justify-content:center}
+.hw{background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.08),0 4px 16px rgba(15,23,42,.04);overflow:hidden;width:100%;max-width:440px}
+.hw-header{padding:.75rem 1.1rem;border-bottom:1px solid rgba(15,23,42,.07);display:flex;align-items:center;gap:.5rem;background:#f8fafc}
+.hw-dots{display:flex;gap:5px}.hw-dot{width:10px;height:10px;border-radius:50%}
+.hw-title{font-size:.72rem;color:rgba(15,23,42,.45);font-family:'JetBrains Mono',monospace;margin-left:auto}
+.hw-body{padding:1.1rem}
+.hw-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.9rem}
+.hw-metric{background:#f8fafc;border:1px solid rgba(15,23,42,.07);border-radius:10px;padding:.7rem .6rem;text-align:center}
+.hw-metric-val{font-size:1.05rem;font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1}
+.hw-metric-lbl{font-size:.65rem;color:rgba(15,23,42,.45);margin-top:.2rem;line-height:1.3}
+.hw-bars{display:flex;align-items:flex-end;gap:5px;height:64px;padding:.5rem 0}
+.hw-bar{flex:1;border-radius:4px 4px 0 0}
+.hw-ring-row{display:flex;gap:.8rem;align-items:center;margin-bottom:.7rem}
+.hw-ring{position:relative;width:52px;height:52px;flex-shrink:0}
+.hw-ring svg{transform:rotate(-90deg)}
+.hw-ring-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#0f172a}
+.hw-ring-info{flex:1}
+.hw-ring-label{font-size:.8rem;font-weight:600;color:#0f172a;line-height:1.3}
+.hw-ring-sub{font-size:.7rem;color:rgba(15,23,42,.45);margin-top:.15rem}
+.hw-pill-row{display:flex;align-items:center;justify-content:space-between;padding:.5rem .65rem;border-radius:8px;margin-bottom:.4rem;font-size:.78rem}
+.hw-pill-label{font-weight:600;color:#0f172a}
+.hw-pill-val{font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:20px;letter-spacing:.01em}
+.hw-terminal{background:#0f172a;border-radius:10px;padding:.9rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.85;color:#94A3B8}
+.t-green{color:#34D399}.t-blue{color:#60A5FA}.t-purple{color:#C084FC}.t-cyan{color:#22D3EE}.t-orange{color:#FB923C}.t-dim{color:rgba(148,163,184,.4)}
+.hw-plat{display:flex;align-items:center;gap:.7rem;padding:.55rem .65rem;border-radius:10px;margin-bottom:.4rem;border:1px solid rgba(15,23,42,.06);background:#fafafa}
+.hw-plat-icon{font-size:1.1rem;width:28px;text-align:center;flex-shrink:0}
+.hw-plat-name{font-size:.78rem;font-weight:600;color:#0f172a;flex:1}
+.hw-plat-stat{font-size:.78rem;font-weight:700;color:#10B981}
+.hw-plat-sub{font-size:.67rem;color:rgba(15,23,42,.4)}
+.hw-exp{display:flex;align-items:center;gap:.6rem;padding:.45rem .65rem;border-radius:8px;margin-bottom:.35rem;background:#f8fafc;border:1px solid rgba(15,23,42,.06)}
+.hw-exp-name{font-size:.75rem;font-weight:600;color:#0f172a;flex:1}
+.hw-exp-badge{font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:20px}
+.hw-exp-lift{font-size:.75rem;font-weight:700;color:#10B981}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr!important;gap:2.5rem}.hero-right{justify-content:flex-start}}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="Shopify Website Development | HIcentrik — AI-Powered Shopify Agency" />
+    <meta property="og:description" content="HIcentrik delivers expert Shopify website development — custom themes, AI-powered upsells, CRO &amp; platform migrations. Build a Shopify store engineered to convert and scale." />
+    <meta property="og:url" content="https://hicentrik.com/shopify" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="Shopify Website Development | HIcentrik — AI-Powered Shopify Agency" />
+    <meta name="twitter:description" content="HIcentrik delivers expert Shopify website development — custom themes, AI-powered upsells, CRO &amp; platform migrations. Build a Shopify store engineered to convert and scale." />
+    <link rel="canonical" href="https://hicentrik.com/shopify" />
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://hicentrik.com/shopify#service",
+    "name": "Shopify Website Development",
+    "description": "Expert Shopify website development including custom theme design, AI-powered upsells, CRO, platform migrations, and Shopify Plus builds. Built to convert and scale.",
+    "provider": {
+      "@type": "Organization",
+      "name": "HIcentrik",
+      "url": "https://hicentrik.com"
+    },
+    "serviceType": "Shopify Website Development",
+    "areaServed": "Worldwide",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Shopify Development Services",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom Shopify Theme Development"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Shopify Plus Development"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Shopify Store Migration"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Shopify CRO & Optimisation"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI-Powered Shopify Upsells"}}
+      ]
+    },
+    "url": "https://hicentrik.com/shopify"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does Shopify website development take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A standard Shopify website development project takes 3–5 weeks from kick-off to launch. Complex Shopify Plus builds with custom integrations typically run 6–10 weeks. We provide a detailed timeline after the discovery call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Shopify website development cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopify development projects at HIcentrik start from £3,500 for theme customisation and go up to £25,000+ for fully bespoke Shopify Plus builds. Pricing depends on scope, custom features, and integrations required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you migrate my existing store to Shopify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We handle full platform migrations to Shopify from WooCommerce, Magento, BigCommerce, Wix, and custom-built stores — including product data, customer records, SEO redirects, and order history."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you build custom Shopify themes from scratch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We design and develop fully bespoke Shopify themes built on Shopify's Liquid templating language. Every component is coded to your brand, optimised for Core Web Vitals, and tested across devices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Shopify and Shopify Plus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopify Plus is the enterprise tier designed for high-volume merchants. It offers advanced checkout customisation, dedicated support, higher API call limits, multi-store management, and B2B wholesale features not available on standard Shopify plans. HIcentrik builds on both."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div id="sp"></div>
+<script src="nav.js"></script>
+
+<!-- ── HERO ── -->
+<section class="hero-section" id="home">
+  <div class="hero-content"><div class="hero-grid"><div class="hero-left">
+    <div class="sa">
+      <span class="section-tag">🛒 Shopify Development</span>
+    </div>
+    <h1 class="hero-h1 sa" data-delay="1">
+      <span style="display:block;font-size:.32em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(15,23,42,.38);margin-bottom:.45em">Shopify Website Development</span>
+      Your Store,<br>Their Wallet.<br>
+      <span class="gradient-orange">Our Strategy.</span>
+    </h1>
+    <p class="hero-sub sa" data-delay="2">Our <strong>Shopify website development</strong> doesn't stop at launch — we engineer revenue machines. Every theme, flow, and automation is built to convert visitors into buyers, and buyers into brand loyalists.</p>
+    <div class="sa" data-delay="3" style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="/index-standalone.html#contact" class="btn-primary">Build My Store →</a>
+      <a href="#proof" class="btn-secondary">See Our Work</a>
+    </div>
+    <div class="hero-stats sa" data-delay="4">
+      <div>
+        <div class="hstat-val" style="background:linear-gradient(135deg,#F97316,#DC2626);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">$42M+</div>
+        <div class="hstat-label">Revenue Generated</div>
+      </div>
+      <div>
+        <div class="hstat-val" style="background:linear-gradient(135deg,#F97316,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">340%</div>
+        <div class="hstat-label">Avg Conversion Lift</div>
+      </div>
+      <div>
+        <div class="hstat-val" style="background:linear-gradient(135deg,#4F46E5,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">97</div>
+        <div class="hstat-label">Avg PageSpeed Score</div>
+      </div>
+    </div>
+    <div class="meme-card sa" data-delay="5">
+      <span class="emoji">🛒</span> <em>"Store owners: 'I'll just use the free Shopify theme.' Their bounce rate: 84%."</em>
+      <div style="font-size:.72rem;color:rgba(15,23,42,.35);margin-top:.5rem;font-family:'JetBrains Mono',monospace">— Every conversion specialist, silently weeping</div>
+    </div>
+
+    </div><!-- /hero-left -->
+        <div class="hero-right sa" data-delay="4">
+          <div class="hw">
+            <div class="hw-header">
+              <div class="hw-dots"><div class="hw-dot" style="background:#FC5F59"></div><div class="hw-dot" style="background:#FDBC2C"></div><div class="hw-dot" style="background:#33C748"></div></div>
+              <span class="hw-title">store-dashboard.hicentrik.io</span>
+            </div>
+            <div class="hw-body">
+              <div class="hw-metrics">
+                <div class="hw-metric">
+                  <div class="hw-metric-val" style="background:linear-gradient(135deg,#F97316,#DC2626);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">$84K</div>
+                  <div class="hw-metric-lbl">Revenue (30d)</div>
+                </div>
+                <div class="hw-metric">
+                  <div class="hw-metric-val" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">4.8%</div>
+                  <div class="hw-metric-lbl">Conv. Rate</div>
+                </div>
+                <div class="hw-metric">
+                  <div class="hw-metric-val" style="background:linear-gradient(135deg,#10B981,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">97</div>
+                  <div class="hw-metric-lbl">PageSpeed</div>
+                </div>
+              </div>
+              <div style="font-size:.7rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace;margin-bottom:.35rem">Revenue — last 7 days</div>
+              <div class="hw-bars">
+                <div class="hw-bar" style="height:38%;background:linear-gradient(0deg,#F97316,#FCD34D)"></div>
+                <div class="hw-bar" style="height:55%;background:linear-gradient(0deg,#F97316,#FCD34D)"></div>
+                <div class="hw-bar" style="height:45%;background:linear-gradient(0deg,#F97316,#FCD34D)"></div>
+                <div class="hw-bar" style="height:70%;background:linear-gradient(0deg,#F97316,#FCD34D)"></div>
+                <div class="hw-bar" style="height:62%;background:linear-gradient(0deg,#F97316,#FCD34D)"></div>
+                <div class="hw-bar" style="height:85%;background:linear-gradient(0deg,#F97316,#DC2626)"></div>
+                <div class="hw-bar" style="height:100%;background:linear-gradient(0deg,#F97316,#DC2626)"></div>
+              </div>
+              <div style="height:.6rem"></div>
+              <div class="hw-pill-row" style="background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.15)">
+                <span class=”hw-pill-label”>🛒 Avg Order Value</span>
+                <span class=”hw-pill-val” style=”background:rgba(249,115,22,.12);color:#EA580C”>$127</span>
+              </div>
+              <div class=”hw-pill-row” style=”background:rgba(79,70,229,.05);border:1px solid rgba(79,70,229,.12)”>
+                <span class=”hw-pill-label”>📦 Cart Abandonment</span>
+                <span class=”hw-pill-val” style=”background:rgba(16,185,129,.12);color:#059669”>↓ 18%</span>
+              </div>
+              <div class=”hw-pill-row” style=”background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.12)”>
+                <span class=”hw-pill-label”>🔄 Repeat Purchase Rate</span>
+                <span class="hw-pill-val" style="background:rgba(16,185,129,.12);color:#059669">41%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div><!-- /hero-grid -->
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Shopify Stores Built <span>✦</span></span>
+    <span class="ticker-item">Avg Conversion Lift <span>340%</span></span>
+    <span class="ticker-item">Revenue Generated <span>$42M+</span></span>
+    <span class="ticker-item">PageSpeed Score <span>97</span></span>
+    <span class="ticker-item">Mobile-First Design <span>✦</span></span>
+    <span class="ticker-item">AI-Powered Upsells <span>✦</span></span>
+    <span class="ticker-item">0-to-Launch in 30 Days <span>✦</span></span>
+    <span class="ticker-item">Klaviyo & Gorgias Pro <span>✦</span></span>
+    <span class="ticker-item">Shopify Stores Built <span>✦</span></span>
+    <span class="ticker-item">Avg Conversion Lift <span>340%</span></span>
+    <span class="ticker-item">Revenue Generated <span>$42M+</span></span>
+    <span class="ticker-item">PageSpeed Score <span>97</span></span>
+    <span class="ticker-item">Mobile-First Design <span>✦</span></span>
+    <span class="ticker-item">AI-Powered Upsells <span>✦</span></span>
+    <span class="ticker-item">0-to-Launch in 30 Days <span>✦</span></span>
+    <span class="ticker-item">Klaviyo & Gorgias Pro <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">⚡ WHAT WE BUILD</span>
+      <h2>The Full Shopify Stack</h2>
+      <p>From blank canvas to revenue-generating machine — every component engineered to perform.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card sa" style="--card-accent:linear-gradient(90deg,#F97316,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">🎨</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:.75rem">Custom Theme Design</h3>
+        <p style="color:rgba(15,23,42,.6);font-size:14px;line-height:1.7">Pixel-perfect, brand-native themes built from scratch. No templates, no compromises — just stores that look and feel like <em>you</em>.</p>
+      </div>
+      <div class="svc-card sa" data-delay="1" style="--card-accent:linear-gradient(90deg,#F97316,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">⚡</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:.75rem">Speed & Performance</h3>
+        <p style="color:rgba(15,23,42,.6);font-size:14px;line-height:1.7">Sub-2s load times on mobile. Lazy loading, image optimisation, Core Web Vitals all green. Speed is the conversion hack nobody talks about.</p>
+      </div>
+      <div class="svc-card sa" data-delay="2" style="--card-accent:linear-gradient(90deg,#F97316,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">🤖</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:.75rem">AI-Powered Upsells</h3>
+        <p style="color:rgba(15,23,42,.6);font-size:14px;line-height:1.7">Smart product recommendations, dynamic bundles, and post-purchase flows that add 18–35% to every order value automatically.</p>
+      </div>
+      <div class="svc-card sa" style="--card-accent:linear-gradient(90deg,#F97316,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">📦</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:.75rem">Platform Migration</h3>
+        <p style="color:rgba(15,23,42,.6);font-size:14px;line-height:1.7">Move from WooCommerce, Magento, or BigCommerce seamlessly. Zero downtime, zero data loss, full feature parity — and usually faster.</p>
+      </div>
+      <div class="svc-card sa" data-delay="1" style="--card-accent:linear-gradient(90deg,#F97316,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">🔗</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:.75rem">App & Integration Stack</h3>
+        <p style="color:rgba(15,23,42,.6);font-size:14px;line-height:1.7">Klaviyo, Gorgias, Recharge, Yotpo — we configure, integrate, and customise your entire tech stack so it works as one.</p>
+      </div>
+      <div class="svc-card sa" data-delay="2" style="--card-accent:linear-gradient(90deg,#F97316,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">📈</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:.75rem">CRO & Analytics</h3>
+        <p style="color:rgba(15,23,42,.6);font-size:14px;line-height:1.7">Heatmaps, A/B testing, checkout funnel analysis. We find the leaks and fix them with data and human judgement — not guesses.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── BEFORE/AFTER ── -->
+<section style="padding:7rem 0;background:#F8F7FF">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">📊 TRANSFORMATION</span>
+      <h2>What Happens When We Take Over</h2>
+      <p>Real numbers. Real stores. Before and after HIcentrik builds and optimises.</p>
+    </div>
+    <div class="ba-toggle sa">
+      <button class="ba-btn active" onclick="toggleBA('before',this)">Before HIcentrik</button>
+      <button class="ba-btn" onclick="toggleBA('after',this)">After HIcentrik</button>
+    </div>
+    <div class="ba-metrics sa">
+      <div class="ba-metric">
+        <div class="ba-metric-val val-red" id="bm1">1.2%</div>
+        <div class="ba-metric-label">Conversion Rate</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-val val-red" id="bm2">78%</div>
+        <div class="ba-metric-label">Cart Abandonment</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-val val-red" id="bm3">34</div>
+        <div class="ba-metric-label">Mobile Speed Score</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-val val-red" id="bm4">$0.87</div>
+        <div class="ba-metric-label">Revenue / Visitor</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CHALLENGE PICKER ── -->
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🎯 DIAGNOSE</span>
+      <h2>What's Killing Your Conversions?</h2>
+      <p>Click your biggest problem — we'll tell you exactly how we fix it.</p>
+    </div>
+    <div class="challenge-grid sa">
+      <div class="challenge-tile" onclick="showTip(this,'We compress images, lazy-load assets, and eliminate render-blocking scripts. Average result: 97 PageSpeed score in 2 weeks.')">
+        <div class="challenge-tile-icon">🐢</div>
+        <div class="challenge-tile-title">Slow load times</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'Our mobile-first builds are tested across 12 device types. Thumb-friendly navigation, fast scroll, optimised tap targets.')">
+        <div class="challenge-tile-icon">📱</div>
+        <div class="challenge-tile-title">Bad mobile UX</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'Abandoned cart flows, smart exit-intent popups, and urgency triggers recover 22–35% of lost carts on average.')">
+        <div class="challenge-tile-icon">🛒</div>
+        <div class="challenge-tile-title">High cart abandonment</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'Smart search, filter UX, and AI recommendations surface the right product at the right moment. Discovery = conversion.')">
+        <div class="challenge-tile-icon">🔍</div>
+        <div class="challenge-tile-title">Poor product discovery</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'One-page checkout, Shop Pay optimisation, trust signals at every friction point. Average result: 60% checkout completion rate.')">
+        <div class="challenge-tile-icon">💳</div>
+        <div class="challenge-tile-title">Clunky checkout</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'GA4, Hotjar, and Klaviyo set up so you actually know what\'s happening — and why. No more flying blind.')">
+        <div class="challenge-tile-icon">📊</div>
+        <div class="challenge-tile-title">No data visibility</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'Custom theme from scratch. Your brand identity, not a template 10,000 other stores are also using.')">
+        <div class="challenge-tile-icon">🎨</div>
+        <div class="challenge-tile-title">Generic-looking store</div>
+      </div>
+      <div class="challenge-tile" onclick="showTip(this,'We audit your app stack, remove bloat, and replace over-engineered solutions with lean custom code where it matters.')">
+        <div class="challenge-tile-icon">⚙️</div>
+        <div class="challenge-tile-title">Tech stack mess</div>
+      </div>
+    </div>
+    <div class="challenge-tip" id="challengeTip"></div>
+
+  </div>
+</section>
+
+<!-- ── PROOF ── -->
+<section class="proof-section" id="proof">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">📂 CASE STUDIES</span>
+      <h2 style="color:#0f172a">Shopify Stores We've Scaled</h2>
+      <p style="color:#64748b">Real clients. Real transformations. Real revenue.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-card sa">
+        <div class="case-label">Lifestyle & Beauty — D2C</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:.5rem">Skincare Brand</h3>
+        <p style="color:#64748b;font-size:.875rem;line-height:1.6;margin-bottom:1rem">68% bounce rate and 1.1% CVR on mobile was strangling growth. Custom theme redesign + AI product quiz + speed overhaul changed everything.</p>
+        <div class="before-after">
+          <div class="ba-box before"><div class="ba-box-val">1.1%</div><div class="ba-box-label">Conversion Rate</div></div>
+          <div class="ba-box after"><div class="ba-box-val">5.3%</div><div class="ba-box-label">Conversion Rate</div></div>
+        </div>
+        <div class="result-tag">+382% revenue in 90 days</div>
+      </div>
+      <div class="case-card sa" data-delay="1">
+        <div class="case-label">Fashion D2C — Accessories</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:.5rem">Fashion Accessories Brand</h3>
+        <p style="color:#64748b;font-size:.875rem;line-height:1.6;margin-bottom:1rem">Zero post-purchase revenue, low repeat rate. Recharge subscriptions + Klaviyo flows + bundle builder turned one-time buyers into loyalists.</p>
+        <div class="before-after">
+          <div class="ba-box before"><div class="ba-box-val">$38</div><div class="ba-box-label">Avg Order Value</div></div>
+          <div class="ba-box after"><div class="ba-box-val">$91</div><div class="ba-box-label">Avg Order Value</div></div>
+        </div>
+        <div class="result-tag">+139% average order value</div>
+      </div>
+      <div class="case-card sa" data-delay="2">
+        <div class="case-label">Health & Wellness — Supplements</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:.5rem">Supplement Company</h3>
+        <p style="color:#64748b;font-size:.875rem;line-height:1.6;margin-bottom:1rem">PageSpeed of 31 was losing 40% of mobile visitors before the first scroll. Theme rebuild + image pipeline + CDN config fixed it in 3 weeks.</p>
+        <div class="before-after">
+          <div class="ba-box before"><div class="ba-box-val">31</div><div class="ba-box-label">PageSpeed Score</div></div>
+          <div class="ba-box after"><div class="ba-box-val">96</div><div class="ba-box-label">PageSpeed Score</div></div>
+        </div>
+        <div class="result-tag">2.1× revenue from organic alone</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── QUIZ ── -->
+<section style="padding:7rem 0;background:#F8F7FF">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🎯 FIND YOUR FIT</span>
+      <h2>Which Shopify Package Do You Need?</h2>
+      <p>3 questions. 30 seconds. Your personalised recommendation.</p>
+    </div>
+    <div class="quiz-wrap sa">
+      <div class="quiz-progress"><div class="quiz-bar" id="qBar" style="width:0%"></div></div>
+      <div id="quizBody">
+        <div class="quiz-q" id="qQ">What stage is your Shopify store?</div>
+        <div class="quiz-options" id="qOpts">
+          <button class="quiz-opt" onclick="quizAnswer(this,0)">🌱 Just starting out</button>
+          <button class="quiz-opt" onclick="quizAnswer(this,0)">📈 Existing store — under $10K/mo</button>
+          <button class="quiz-opt" onclick="quizAnswer(this,1)">🚀 Scaling — $10K–$100K/mo</button>
+          <button class="quiz-opt" onclick="quizAnswer(this,2)">🏢 Enterprise — $100K+/mo</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🗺️ OUR PROCESS</span>
+      <h2>Zero to Revenue in 30 Days</h2>
+      <p>A proven sprint that gets your store live, fast, and optimised from day one.</p>
+    </div>
+    <div class="timeline sa">
+      <div class="tl-step">
+        <div class="tl-dot">🔍</div>
+        <h4 style="font-weight:700;margin-bottom:.4rem;font-size:.95rem">Discovery & Audit</h4>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.6">We analyse your store (or your competitors') for conversion gaps, speed issues, and missed revenue.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">🎨</div>
+        <h4 style="font-weight:700;margin-bottom:.4rem;font-size:.95rem">Design & UX</h4>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.6">Wireframes → high-fidelity mockups → approval. Mobile-first, brand-native, conversion-focused.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">⚙️</div>
+        <h4 style="font-weight:700;margin-bottom:.4rem;font-size:.95rem">Build & Integrate</h4>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.6">Theme development, app configuration, Klaviyo/Gorgias/Recharge integration. Everything wired up.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">🚀</div>
+        <h4 style="font-weight:700;margin-bottom:.4rem;font-size:.95rem">Launch & QA</h4>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.6">Multi-device testing, UAT, soft launch with real traffic before full go-live.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">📈</div>
+        <h4 style="font-weight:700;margin-bottom:.4rem;font-size:.95rem">Optimise & Scale</h4>
+        <p style="font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.6">Post-launch CRO: A/B tests, heatmaps, funnel tracking. We don't stop at launch.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" style="padding:6rem 0;background:#f8fafc">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag">✦ FAQ</div>
+      <h2>Shopify Website Development — <span class="gradient-text">Common Questions</span></h2>
+      <p>Everything you need to know before starting your Shopify project.</p>
+    </div>
+    <div style="max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:1rem">
+
+      <details style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem 1.5rem;cursor:pointer">
+        <summary style="font-weight:700;font-size:1rem;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center">
+          How long does Shopify website development take?
+          <span style="color:#7C3AED;font-size:1.2rem;line-height:1">+</span>
+        </summary>
+        <p style="margin-top:.875rem;color:#64748b;line-height:1.75;font-size:.95rem">A standard Shopify website development project takes <strong>3–5 weeks</strong> from kick-off to launch. Complex Shopify Plus builds with custom integrations typically run 6–10 weeks. We provide a detailed timeline after the discovery call.</p>
+      </details>
+
+      <details style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem 1.5rem;cursor:pointer">
+        <summary style="font-weight:700;font-size:1rem;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center">
+          How much does Shopify website development cost?
+          <span style="color:#7C3AED;font-size:1.2rem;line-height:1">+</span>
+        </summary>
+        <p style="margin-top:.875rem;color:#64748b;line-height:1.75;font-size:.95rem">Projects start from <strong>£3,500</strong> for theme customisation and go up to £25,000+ for fully bespoke Shopify Plus builds. Pricing depends on scope, custom features, and integrations required. Every project gets a fixed-price proposal — no surprises.</p>
+      </details>
+
+      <details style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem 1.5rem;cursor:pointer">
+        <summary style="font-weight:700;font-size:1rem;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center">
+          Can you migrate my existing store to Shopify?
+          <span style="color:#7C3AED;font-size:1.2rem;line-height:1">+</span>
+        </summary>
+        <p style="margin-top:.875rem;color:#64748b;line-height:1.75;font-size:.95rem">Yes. We handle full platform migrations to Shopify from <strong>WooCommerce, Magento, BigCommerce, Wix</strong>, and custom-built stores — including product data, customer records, SEO redirects, and order history. Zero downtime migrations included.</p>
+      </details>
+
+      <details style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem 1.5rem;cursor:pointer">
+        <summary style="font-weight:700;font-size:1rem;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center">
+          Do you build custom Shopify themes from scratch?
+          <span style="color:#7C3AED;font-size:1.2rem;line-height:1">+</span>
+        </summary>
+        <p style="margin-top:.875rem;color:#64748b;line-height:1.75;font-size:.95rem">Absolutely. We design and develop fully bespoke Shopify themes built on Shopify's Liquid templating language. Every component is coded to your brand, <strong>optimised for Core Web Vitals</strong>, and rigorously tested across all devices and browsers.</p>
+      </details>
+
+      <details style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem 1.5rem;cursor:pointer">
+        <summary style="font-weight:700;font-size:1rem;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center">
+          What is the difference between Shopify and Shopify Plus?
+          <span style="color:#7C3AED;font-size:1.2rem;line-height:1">+</span>
+        </summary>
+        <p style="margin-top:.875rem;color:#64748b;line-height:1.75;font-size:.95rem"><strong>Shopify Plus</strong> is the enterprise tier for high-volume merchants. It unlocks advanced checkout customisation, dedicated support, higher API call limits, multi-store management, and B2B wholesale features. HIcentrik builds on both — we'll recommend the right plan for your revenue stage.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="section-wrap" style="text-align:center;position:relative;z-index:1">
+    <div class="sa"><span class="section-tag">🛒 SHOPIFY EXPERTS</span></div>
+    <h2 class="sa" data-delay="1" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:#0f172a;margin-bottom:1.25rem">Your next $1M Shopify month<br>starts with a conversation.</h2>
+    <p class="sa" data-delay="2" style="color:#475569;font-size:1.05rem;max-width:540px;margin:0 auto 2.5rem;line-height:1.75">We've helped D2C brands go from 1% to 5%+ conversion rates. Let's see what your store is actually capable of.</p>
+    <div class="sa" data-delay="3">
+      <a href="/index-standalone.html#contact" class="btn-primary" style="font-size:1.1rem;padding:16px 40px">Start Your Store →</a>
+    </div>
+    <p class="sa" data-delay="4" style="margin-top:1.5rem;color:#94a3b8;font-size:.82rem;font-family:'JetBrains Mono',monospace">Average project: 3–5 weeks · Average ROI: 4.2× in year one</p>
+
+  </div>
+</section>
+
+<script src="footer.js"></script>
+
+<script>
+// Scroll progress + nav
+window.addEventListener('scroll',function(){
+  var s=window.scrollY,h=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('sp').style.transform='scaleX('+(h>0?s/h:0)+')';
+  document.getElementById('nav').classList.toggle('scrolled',s>60);
+});
+// Scroll animations
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:.12});
+document.querySelectorAll('.sa').forEach(function(el){obs.observe(el)});
+// Mobile menu
+document.getElementById('mobileBtn').addEventListener('click',function(){
+  var m=document.getElementById('navMenu');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+});
+// Before/After toggle
+var baData={
+  before:{bm1:{v:'1.2%',c:'val-red'},bm2:{v:'78%',c:'val-red'},bm3:{v:'34',c:'val-red'},bm4:{v:'$0.87',c:'val-red'}},
+  after:{bm1:{v:'4.8%',c:'val-green'},bm2:{v:'41%',c:'val-green'},bm3:{v:'97',c:'val-green'},bm4:{v:'$3.42',c:'val-green'}}
+};
+function toggleBA(state,btn){
+  document.querySelectorAll('.ba-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  var d=baData[state];
+  Object.keys(d).forEach(function(id){
+    var el=document.getElementById(id);
+    el.textContent=d[id].v;
+    el.className='ba-metric-val '+d[id].c;
+  });
+}
+// Challenge picker
+function showTip(tile,text){
+  document.querySelectorAll('.challenge-tile').forEach(function(t){t.classList.remove('active')});
+  tile.classList.add('active');
+  var tip=document.getElementById('challengeTip');
+  tip.innerHTML='<strong>💡 How we fix it:</strong> '+text;
+  tip.classList.add('show');
+}
+// Quiz
+var quizStep=0;
+var quizAnswers=[];
+var quizSteps=[
+  {q:'What stage is your Shopify store?',opts:['🌱 Just starting out','📈 Existing store — under $10K/mo','🚀 Scaling — $10K–$100K/mo','🏢 Enterprise — $100K+/mo']},
+  {q:'What\'s your main bottleneck?',opts:['🎨 Looks & branding','⚡ Speed & performance','📊 Conversion rate','⚙️ Tech stack chaos']},
+  {q:'What\'s your timeline?',opts:['🔥 ASAP (< 2 weeks)','📅 1 month','🗓️ Flexible','🤝 Ongoing partnership']}
+];
+var quizResults=['Full Store Build','CRO Overhaul','Performance Sprint','Enterprise Partnership'];
+function quizAnswer(btn,val){
+  document.querySelectorAll('.quiz-opt').forEach(function(b){b.classList.remove('selected')});
+  btn.classList.add('selected');
+  quizAnswers[quizStep]=val;
+  setTimeout(function(){
+    quizStep++;
+    if(quizStep<quizSteps.length){
+      var progress=Math.round((quizStep/quizSteps.length)*100);
+      document.getElementById('qBar').style.width=progress+'%';
+      document.getElementById('qQ').textContent=quizSteps[quizStep].q;
+      var opts=document.getElementById('qOpts');
+      opts.innerHTML='';
+      quizSteps[quizStep].opts.forEach(function(o,i){
+        opts.innerHTML+='<button class="quiz-opt" onclick="quizAnswer(this,'+i+')">'+o+'</button>';
+      });
+    } else {
+      document.getElementById('qBar').style.width='100%';
+      var result=quizResults[quizAnswers[0]]||'Full Store Build';
+      document.getElementById('quizBody').innerHTML='<div class="quiz-result"><div style="font-size:2.5rem;margin-bottom:1rem">🎯</div><h3 style="font-family:\'Syne\',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.75rem">Your Store Blueprint Is Ready!</h3><p style="color:rgba(15,23,42,.6);margin-bottom:1.5rem">Based on your answers, you need a <strong>'+result+'</strong>. Our Shopify team is ready to scope it out.</p><a href="/index-standalone.html#contact" class="btn-primary">Talk to a Shopify Expert →</a></div>';
+    }
+  },300);
+}
+</script>
+</body>
+</html>

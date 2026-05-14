@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="AI-assisted visual identity design by HIcentrik. Logos, colour systems, typography, and brand guidelines built with generative AI and refined by expert designers." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Visual Identity | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#EC4899,#7C3AED,#4F46E5);z-index:9999}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease;background:rgba(255,255,255,.95)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+#nav.scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important;backdrop-filter:blur(20px)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15));border:1px solid rgba(79,70,229,.3);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)}
+.nav-menu{display:flex;align-items:center;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(15,23,42,.6);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:16px;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-left:1px solid rgba(15,23,42,.08);border-top:1px solid rgba(15,23,42,.08);rotate:45deg}
+.mega-grid{display:grid;gap:0}.mega-grid-2{grid-template-columns:1fr 1fr}.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid rgba(15,23,42,.06);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s;color:#0F172A}
+.mega-link:hover{background:rgba(79,70,229,.05)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-title{font-size:.85rem;font-weight:600;color:#0F172A;line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:rgba(15,23,42,.5);margin-top:1px;line-height:1.4}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04));border:1px solid rgba(79,70,229,.12);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4F46E5;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:rgba(15,23,42,.55);line-height:1.5}
+.mobile-menu-btn{display:none;background:none;border:1px solid rgba(15,23,42,.12);border-radius:8px;padding:7px 10px;color:#0F172A;cursor:pointer;font-family:inherit}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#EC4899,#7C3AED);border:none;border-radius:9999px;padding:14px 32px;color:#fff!important;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0f172a!important;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.05)}
+.sa{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}.sa[data-delay="2"]{transition-delay:.2s}.sa[data-delay="3"]{transition-delay:.3s}.sa[data-delay="4"]{transition-delay:.4s}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#EC4899,#7C3AED);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem;color:#0f172a!important}
+.section-header p{color:#64748b!important;font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.75}
+.gradient-text{background:linear-gradient(135deg,#EC4899,#7C3AED,#4F46E5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(236,72,153,.06),rgba(124,58,237,.06),rgba(236,72,153,.06));border-top:1px solid rgba(236,72,153,.12);border-bottom:1px solid rgba(236,72,153,.12);padding:14px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 2.5rem;font-size:.82rem;font-weight:600;color:#64748b;letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{background:linear-gradient(135deg,#EC4899,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1,h2,h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.footer-link{color:#64748b!important}
+.faq-item{border-bottom:1px solid rgba(15,23,42,.07);overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:1.25rem 0;background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#0F172A;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:#EC4899}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:.25rem 0 1.25rem;color:#64748b!important;font-size:.95rem;line-height:1.75}
+.service-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#EC4899,#7C3AED)}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(236,72,153,.1);border-color:rgba(236,72,153,.2)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+@media(max-width:900px){.nav-menu{display:none}.mobile-menu-btn{display:flex!important}}
+@media(max-width:768px){section{padding:4rem 0!important}.section-wrap{padding:0 1.25rem}.hero-grid{grid-template-columns:1fr!important}.hero-widget{display:none}}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="AI Visual Identity | HIcentrik" />
+    <meta property="og:description" content="AI-assisted visual identity design by HIcentrik. Logos, colour systems, typography, and brand guidelines built with generative AI and refined by expert designers." />
+    <meta property="og:url" content="https://hicentrik.com/ai-visual-identity" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="AI Visual Identity | HIcentrik" />
+    <meta name="twitter:description" content="AI-assisted visual identity design by HIcentrik. Logos, colour systems, typography, and brand guidelines built with generative AI and refined by expert designers." />
+    <link rel="canonical" href="https://hicentrik.com/ai-visual-identity" />
+</head>
+<body>
+<div id="sp"></div>
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px;background:radial-gradient(ellipse 70% 55% at 15% 25%,rgba(236,72,153,.08) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 85% 70%,rgba(124,58,237,.07) 0%,transparent 55%),#f8fafc" id="home">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(236,72,153,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(236,72,153,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0"></div>
+  <div style="position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%">
+    <div class="sa" style="margin-bottom:1.5rem">
+      <span class="section-tag"><span style="width:8px;height:8px;border-radius:50%;background:#EC4899;display:inline-block;animation:pulse-dot 1.5s ease-in-out infinite"></span> 🔮 AI VISUAL IDENTITY</span>
+    </div>
+    <div class="hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div>
+        <h1 class="sa" data-delay="1" style="font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-bottom:1.75rem;color:#0f172a">Brand aesthetics<br><span class="gradient-text">powered by diffusion.</span></h1>
+        <p class="sa" data-delay="2" style="font-size:clamp(1rem,2vw,1.15rem);color:#64748b;max-width:520px;line-height:1.75;margin-bottom:2rem">We use the latest generative visual models — guided by senior designers — to build brand identities that are distinctive, scalable, and genuinely modern. Not generic. Not template-based. Yours.</p>
+        <div class="sa" data-delay="2" style="display:flex;gap:.75rem;font-size:.82rem;font-family:'JetBrains Mono',monospace;margin-bottom:2rem;flex-wrap:wrap">
+          <span style="background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2);border-radius:9999px;padding:4px 12px;color:#EC4899">3× faster delivery</span>
+          <span style="background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2);border-radius:9999px;padding:4px 12px;color:#EC4899">280+ brand assets</span>
+          <span style="background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2);border-radius:9999px;padding:4px 12px;color:#EC4899">94% client NPS</span>
+        </div>
+        <div class="sa" data-delay="3" style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/index-standalone.html#contact" class="btn-primary">Build My Brand Identity →</a>
+          <a href="#services" class="btn-secondary">See Our Work</a>
+        </div>
+      </div>
+      <div class="sa hero-widget" data-delay="4">
+        <div style="background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.08);overflow:hidden;max-width:440px;margin-left:auto">
+          <div style="padding:.75rem 1.1rem;border-bottom:1px solid rgba(15,23,42,.07);display:flex;align-items:center;gap:.5rem;background:#f8fafc">
+            <div style="display:flex;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></div><div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></div><div style="width:10px;height:10px;border-radius:50%;background:#28C840"></div></div>
+            <span style="font-size:.72rem;color:rgba(15,23,42,.45);font-family:'JetBrains Mono',monospace;margin-left:auto">brand_system.figma — live preview</span>
+          </div>
+          <div style="padding:1.25rem">
+            <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;margin-bottom:.875rem">Colour Palette</div>
+            <div style="display:flex;gap:.5rem;margin-bottom:1.25rem">
+              <div style="flex:1;height:52px;border-radius:10px;background:#EC4899;display:flex;align-items:flex-end;padding:4px 6px"><span style="font-size:.6rem;color:rgba(255,255,255,.8);font-family:'JetBrains Mono',monospace">#EC4899</span></div>
+              <div style="flex:1;height:52px;border-radius:10px;background:#8B5CF6;display:flex;align-items:flex-end;padding:4px 6px"><span style="font-size:.6rem;color:rgba(255,255,255,.8);font-family:'JetBrains Mono',monospace">#8B5CF6</span></div>
+              <div style="flex:1;height:52px;border-radius:10px;background:#0F172A;display:flex;align-items:flex-end;padding:4px 6px"><span style="font-size:.6rem;color:rgba(255,255,255,.7);font-family:'JetBrains Mono',monospace">#0F172A</span></div>
+              <div style="flex:1;height:52px;border-radius:10px;background:linear-gradient(135deg,#EC4899,#8B5CF6);display:flex;align-items:flex-end;padding:4px 6px"><span style="font-size:.6rem;color:rgba(255,255,255,.8);font-family:'JetBrains Mono',monospace">Gradient</span></div>
+            </div>
+            <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;margin-bottom:.75rem">Typography</div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.25rem">
+              <div style="padding:.625rem .875rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center">
+                <span style="font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:#0f172a">Syne</span>
+                <span style="font-size:.68rem;color:#94a3b8;font-family:'JetBrains Mono',monospace">Display / Headlines</span>
+              </div>
+              <div style="padding:.625rem .875rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:.9rem;font-weight:500;color:#475569">Inter</span>
+                <span style="font-size:.68rem;color:#94a3b8;font-family:'JetBrains Mono',monospace">Body / UI</span>
+              </div>
+            </div>
+            <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;margin-bottom:.75rem">Logo Variants</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">
+              <div style="padding:.625rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;text-align:center">
+                <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#EC4899,#7C3AED);margin:0 auto .4rem;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;font-weight:700">H</div>
+                <div style="font-size:.62rem;color:#94a3b8;font-family:'JetBrains Mono',monospace">Primary</div>
+              </div>
+              <div style="padding:.625rem;background:#0f172a;border-radius:10px;border:1px solid #1e293b;text-align:center">
+                <div style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);margin:0 auto .4rem;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;font-weight:700">H</div>
+                <div style="font-size:.62rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace">Dark</div>
+              </div>
+              <div style="padding:.625rem;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;text-align:center">
+                <div style="width:28px;height:28px;border-radius:8px;border:1.5px solid #e2e8f0;margin:0 auto .4rem;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#94a3b8;font-weight:700">H</div>
+                <div style="font-size:.62rem;color:#94a3b8;font-family:'JetBrains Mono',monospace">Mono</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Logo & Identity <span>✦</span></span>
+    <span class="ticker-item">Visual Language <span>✦</span></span>
+    <span class="ticker-item">Diffusion Models <span>✦</span></span>
+    <span class="ticker-item">Brand Guidelines <span>✦</span></span>
+    <span class="ticker-item">Motion Identity <span>✦</span></span>
+    <span class="ticker-item">Illustration Systems <span>✦</span></span>
+    <span class="ticker-item">3× Faster Delivery <span>✦</span></span>
+    <span class="ticker-item">280+ Brand Assets <span>✦</span></span>
+    <span class="ticker-item">94% Client NPS <span>✦</span></span>
+    <span class="ticker-item">Logo & Identity <span>✦</span></span>
+    <span class="ticker-item">Visual Language <span>✦</span></span>
+    <span class="ticker-item">Diffusion Models <span>✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section style="padding:7rem 0;background:#fff" id="services">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">✨ Deliverables</span>
+      <h2>Everything Your Brand<br><span class="gradient-text">Needs to Look Unmissable</span></h2>
+      <p>Six core visual identity deliverables, from logo system to motion principles — all powered by generative AI and refined by senior designers.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="sa">
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🎨</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Logo & Identity System</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Primary mark, responsive variants, colour system, and usage guidelines — generated at AI speed, refined by brand strategists until it's distinctively yours.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🖼️</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Visual Language & Aesthetic</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Photography style, colour palette, texture, and compositional principles that make every piece of your communication feel cohesively, unmistakably you.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">✏️</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Custom Illustration Style</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">AI-generated illustration systems trained on your brand's aesthetic — icons, spot illustrations, and full-scene artwork that scale across all touchpoints.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">🎬</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Motion & Animation Principles</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Motion identity guidelines, logo animations, and transition principles for video, web, and app — so your brand moves as distinctively as it looks.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">📘</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Brand Guidelines Document</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">A comprehensive, Figma-native brand guide covering every rule and rationale — so any designer, anywhere can produce on-brand work without asking questions.</p>
+      </div>
+      <div class="service-card">
+        <div style="font-size:2rem;margin-bottom:1rem">📱</div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:.625rem;color:#0f172a">Social & Template Library</h3>
+        <p style="font-size:.88rem;color:#64748b;line-height:1.65">Ready-to-use Canva and Figma templates for Instagram, LinkedIn, ads, and presentations — so your team never starts from a blank page again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding:7rem 0;background:#f1f5f9" id="process">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <span class="section-tag">🔄 Our Process</span>
+      <h2>From Discovery to<br><span class="gradient-text">Distinctive Identity</span></h2>
+      <p>Five stages from brand audit to final delivery — typically 3× faster than a traditional design agency, without cutting corners on strategy.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem" class="sa">
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(236,72,153,.3)">🔍</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EC4899;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 01</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Brand Discovery</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Deep brand audit, competitor mapping, and positioning workshop to establish your unique territory.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(236,72,153,.3)">🧭</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EC4899;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 02</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Visual Direction</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Moodboards, colour psychology, and typographic direction agreed before any generation begins.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(236,72,153,.3)">🤖</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EC4899;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 03</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">AI Generation</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Diffusion models generate hundreds of visual directions in hours — we present curated options, not a data dump.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(236,72,153,.3)">✏️</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EC4899;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 04</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Human Refinement</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Senior designers refine the selected direction to pixel-perfection — this is where AI output becomes brand excellence.</p>
+      </div>
+      <div style="text-align:center;padding:1.5rem 1rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 1rem;box-shadow:0 4px 14px rgba(236,72,153,.3)">📦</div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EC4899;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem">Step 05</div>
+        <h4 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#0f172a">Delivery</h4>
+        <p style="font-size:.82rem;color:#64748b;line-height:1.55">Brand guide, Figma files, all asset formats, and a handover session — everything your team needs to use the brand confidently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:7rem 0;background:#fff">
+  <div class="section-wrap" style="max-width:720px">
+    <div class="section-header sa">
+      <span class="section-tag">❓ Questions</span>
+      <h2>AI Branding Questions,<br><span class="gradient-text">Honestly Answered</span></h2>
+    </div>
+    <div class="sa">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Will it look like every other AI brand? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>No — because AI is a tool, not the designer. We use diffusion models to generate volume and direction, then senior brand strategists and designers select, refine, and craft the final identity. The result is distinctive because human strategic thinking drives every decision. The AI just makes the process 3× faster.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Which AI models do you use for generation? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>We use a combination of Midjourney, Stable Diffusion XL, Adobe Firefly, and proprietary fine-tuned models depending on the brief. For logo work specifically, we combine generative output with vectorisation and manual refinement in Figma and Illustrator — no AI-generated SVGs delivered raw.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do we own the IP on everything you create? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Yes — full IP transfer on all final deliverables. We retain nothing after delivery. All Figma files, source assets, and brand documents are yours. We use commercially safe models and workflows specifically to ensure this.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How many revisions are included? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><p>Three rounds of revisions are included in the standard engagement. In practice, most clients close in one or two because our discovery process means we've already aligned on direction before we begin generating. We'd rather get it right the first time than bill for revision rounds.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:#f8fafc;padding:7rem 0;text-align:center;border-top:1px solid #e2e8f0" id="contact">
+  <div class="section-wrap">
+    <div class="sa" style="max-width:680px;margin:0 auto">
+      <span class="section-tag" style="margin-bottom:1.5rem">✦ Get Started</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3.25rem);margin-bottom:1rem">Your brand identity,<br>built for the AI era.</h2>
+      <p style="color:#64748b;font-size:1.05rem;max-width:480px;margin:0 auto 2rem;line-height:1.75">Distinctive, scalable, and impossible to ignore — without the 6-month agency timeline or the ₹25L retainer.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <a href="index-standalone.html#contact" class="btn-primary">Start My Brand Project →</a>
+        <a href="#services" class="btn-secondary">View Deliverables</a>
+      </div>
+      <p style="color:#94a3b8;font-size:.78rem;font-family:'JetBrains Mono',monospace">✦ Free brand audit · 3-week turnaround · Full IP transfer</p>
+    </div>
+  </div>
+</section>
+
+<script src="footer.js"></script>
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+function toggleFaq(btn){var item=btn.closest('.faq-item');var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+document.getElementById('mobileBtn').addEventListener('click',()=>{var m=document.getElementById('navMenu');m.style.display=m.style.display==='flex'?'none':'flex';m.style.flexDirection='column';m.style.position='fixed';m.style.top='72px';m.style.left='0';m.style.right='0';m.style.background='rgba(255,255,255,.97)';m.style.padding='1rem';m.style.borderBottom='1px solid rgba(15,23,42,.08)';m.style.zIndex='999';});
+</script>
+</body>
+</html>

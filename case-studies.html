@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="HIcentrik case studies — Real results for real brands. Explore how we have driven growth for D2C, SaaS, healthcare, and finance clients using HI + AI." />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Case Studies | HIcentrik</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📂</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4F46E5,#7C3AED);z-index:9999}
+h1,h2,h3,h4{color:#0f172a!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.sa{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.sa.visible{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.1s}[data-delay="2"]{transition-delay:.2s}[data-delay="3"]{transition-delay:.3s}
+.container{max-width:1280px;margin:0 auto;padding:0 2rem}
+.accent{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.hero{padding:8rem 0 4rem;background:#f8fafc;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.07),transparent 70%)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.25);border-radius:9999px;padding:6px 16px;font-size:.8rem;font-weight:600;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:1.5rem;letter-spacing:.04em}
+.hero h1{font-size:clamp(2.4rem,4.5vw,3.6rem);margin-bottom:1rem;max-width:640px;margin-left:auto;margin-right:auto}
+.hero p{font-size:1.1rem;max-width:500px;margin:0 auto}
+
+/* FILTERS */
+.filter-section{padding:2.5rem 0;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:72px;z-index:100}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:7px 16px;border-radius:9999px;border:1.5px solid #e2e8f0;background:#f8fafc;font-size:.82rem;font-weight:600;color:#64748b;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,#4F46E5,#7C3AED);border-color:transparent;color:#fff}
+
+/* CASE STUDY GRID */
+.cs-section{padding:5rem 0 6rem}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.cs-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;transition:all .3s;text-decoration:none;display:block}
+.cs-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.1);border-color:rgba(79,70,229,.2)}
+.cs-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden}
+.cs-thumb-label{position:absolute;top:.75rem;left:.75rem;background:rgba(255,255,255,.9);border-radius:9999px;padding:4px 10px;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:#0f172a}
+.cs-body{padding:1.5rem}
+.cs-industry{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.5rem}
+.cs-card h3{font-size:1.05rem!important;margin-bottom:.6rem;color:#0f172a!important}
+.cs-card p{font-size:.85rem!important;line-height:1.5;margin-bottom:1rem}
+.cs-metrics{display:flex;gap:.75rem;flex-wrap:wrap}
+.cs-metric{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:.4rem .7rem;text-align:center}
+.cs-metric-val{font-size:.9rem;font-weight:700;color:#0f172a;font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.cs-metric-lbl{font-size:.65rem;color:#94a3b8;margin-top:1px}
+.cs-arrow{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:600;color:#4F46E5;margin-top:1rem}
+
+/* FEATURED */
+.featured-card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden}
+.featured-card:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.1);border-color:rgba(79,70,229,.2)}
+.featured-thumb{display:flex;align-items:center;justify-content:center;font-size:5rem;min-height:280px;background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(124,58,237,.06))}
+.featured-body{padding:2.5rem}
+.featured-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.2);border-radius:9999px;padding:4px 12px;font-size:.72rem;font-weight:700;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:1rem}
+.featured-body h2{font-size:1.5rem!important;margin-bottom:.75rem}
+.featured-body p{font-size:.9rem!important;line-height:1.6;margin-bottom:1.5rem}
+.featured-metrics{display:flex;gap:1.5rem;flex-wrap:wrap}
+.fm-item .fm-val{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:#4F46E5;letter-spacing:-.04em}
+.fm-item .fm-lbl{font-size:.75rem;color:#94a3b8;margin-top:2px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4F46E5,#7C3AED);border:none;border-radius:9999px;padding:12px 26px;color:#fff!important;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none;margin-top:1.5rem}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.35)}
+
+/* CTA */
+.cta-section{padding:7rem 0;background:#f8fafc;text-align:center;border-top:1px solid #e2e8f0;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.07),transparent 70%)}
+.cta-inner{position:relative;z-index:1}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(15,23,42,.15);border-radius:9999px;padding:13px 30px;color:#0f172a!important;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(15,23,42,.3);transform:translateY(-1px)}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+  .cs-grid { grid-template-columns: 1fr !important; }
+  .featured-card { grid-template-columns: 1fr !important; }
+}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="Case Studies | HIcentrik" />
+    <meta property="og:description" content="HIcentrik case studies — Real results for real brands. Explore how we have driven growth for D2C, SaaS, healthcare, and finance clients using HI + AI." />
+    <meta property="og:url" content="https://hicentrik.com/case-studies" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="Case Studies | HIcentrik" />
+    <meta name="twitter:description" content="HIcentrik case studies — Real results for real brands. Explore how we have driven growth for D2C, SaaS, healthcare, and finance clients using HI + AI." />
+    <link rel="canonical" href="https://hicentrik.com/case-studies" />
+</head>
+<body>
+<div id="sp"></div>
+<nav id="nav"></nav>
+<script src="nav.js"></script>
+
+<section class="hero">
+  <div class="container">
+    <div class="sa"><div class="hero-eyebrow">📂 Case Studies</div></div>
+    <div class="sa"><h1>Real Brands.<br><span class="accent">Real Results.</span></h1></div>
+    <div class="sa"><p>Deep dives into how we've helped brands across industries grow faster, spend smarter, and build lasting equity.</p></div>
+  </div>
+</section>
+
+<div class="filter-section">
+  <div class="container">
+    <div class="filter-row">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">D2C & Retail</button>
+      <button class="filter-btn">SaaS & Tech</button>
+      <button class="filter-btn">Healthcare</button>
+      <button class="filter-btn">Finance</button>
+      <button class="filter-btn">EdTech</button>
+      <button class="filter-btn">Real Estate</button>
+      <button class="filter-btn">Startups</button>
+    </div>
+  </div>
+</div>
+
+<section class="cs-section">
+  <div class="container">
+    <div class="cs-grid">
+
+      <!-- Featured -->
+      <div class="featured-card sa">
+        <div class="featured-thumb">🛍️</div>
+        <div class="featured-body">
+          <div class="featured-tag">✦ Featured Case Study</div>
+          <h2>How a D2C Skincare Brand Scaled from ₹12L to ₹1.4Cr MRR in 11 Months</h2>
+          <p>A premium skincare brand came to us with good products and low brand awareness. We built a full-funnel D2C engine — from creator-led content to performance retargeting — that compounded monthly.</p>
+          <div class="featured-metrics">
+            <div class="fm-item"><div class="fm-val">11.6×</div><div class="fm-lbl">Revenue growth</div></div>
+            <div class="fm-item"><div class="fm-val">3.8×</div><div class="fm-lbl">ROAS achieved</div></div>
+            <div class="fm-item"><div class="fm-val">44%</div><div class="fm-lbl">Repeat purchase rate</div></div>
+          </div>
+          <a href="contact.html" class="btn-primary">Read Full Case Study →</a>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="cs-card sa" data-delay="1">
+        <div class="cs-thumb" style="background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(79,70,229,.06))"><span>💻</span><span class="cs-thumb-label">SaaS</span></div>
+        <div class="cs-body">
+          <div class="cs-industry" style="color:#4F46E5">SaaS & Tech</div>
+          <h3>B2B SaaS Demo Pipeline: 0 to 200 Qualified Demos/Month</h3>
+          <p>Built an inbound demand gen engine using SEO, LinkedIn, and retargeting that turned a product-led startup into a sales-ready pipeline machine.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">200+</div><div class="cs-metric-lbl">Demos/mo</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">68%</div><div class="cs-metric-lbl">MQL→SQL rate</div></div>
+          </div>
+          <div class="cs-arrow">Read more →</div>
+        </div>
+      </div>
+
+      <div class="cs-card sa" data-delay="2">
+        <div class="cs-thumb" style="background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(5,150,105,.06))"><span>🏥</span><span class="cs-thumb-label">Healthcare</span></div>
+        <div class="cs-body">
+          <div class="cs-industry" style="color:#059669">Healthcare</div>
+          <h3>Multi-Speciality Hospital: 3× Appointment Volume in 90 Days</h3>
+          <p>Rebuilt the hospital's Google Ads, local SEO, and WhatsApp booking flow — resulting in a dramatic improvement in appointment volume and cost per booking.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">3×</div><div class="cs-metric-lbl">More bookings</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">₹380</div><div class="cs-metric-lbl">Cost/appt</div></div>
+          </div>
+          <div class="cs-arrow">Read more →</div>
+        </div>
+      </div>
+
+      <div class="cs-card sa" data-delay="3">
+        <div class="cs-thumb" style="background:linear-gradient(135deg,rgba(249,115,22,.08),rgba(239,68,68,.06))"><span>🎓</span><span class="cs-thumb-label">EdTech</span></div>
+        <div class="cs-body">
+          <div class="cs-industry" style="color:#F97316">EdTech</div>
+          <h3>Ed-Platform Cuts Student CAC by 58% with AI Targeting</h3>
+          <p>Deployed predictive lookalike models and dynamic creative optimisation to cut acquisition costs while scaling seat fills across 6 new course verticals.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">58%</div><div class="cs-metric-lbl">CAC reduction</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">2.9×</div><div class="cs-metric-lbl">Enrolment growth</div></div>
+          </div>
+          <div class="cs-arrow">Read more →</div>
+        </div>
+      </div>
+
+      <div class="cs-card sa" data-delay="1">
+        <div class="cs-thumb" style="background:linear-gradient(135deg,rgba(8,145,178,.08),rgba(79,70,229,.06))"><span>🏦</span><span class="cs-thumb-label">Finance</span></div>
+        <div class="cs-body">
+          <div class="cs-industry" style="color:#0891B2">Finance & BFSI</div>
+          <h3>Fintech Lending App: Lead Quality Up 61% with Intent Scoring</h3>
+          <p>Built a bureau-grade lead scoring framework on top of Meta and Google campaigns that filtered out low-intent users and improved disbursal rates significantly.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">61%</div><div class="cs-metric-lbl">Quality uplift</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">8.2×</div><div class="cs-metric-lbl">ROAS</div></div>
+          </div>
+          <div class="cs-arrow">Read more →</div>
+        </div>
+      </div>
+
+      <div class="cs-card sa" data-delay="2">
+        <div class="cs-thumb" style="background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(79,70,229,.06))"><span>🏠</span><span class="cs-thumb-label">Real Estate</span></div>
+        <div class="cs-body">
+          <div class="cs-industry" style="color:#7C3AED">Real Estate</div>
+          <h3>Luxury Developer: 42 Site Visits in 30 Days via AI Lead Gen</h3>
+          <p>Hyper-targeted Google Search and Meta campaigns backed by geofencing and NRI audience segments filled the project's site visit calendar within the launch month.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">42</div><div class="cs-metric-lbl">Site visits/mo</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">₹4,200</div><div class="cs-metric-lbl">Cost/visit</div></div>
+          </div>
+          <div class="cs-arrow">Read more →</div>
+        </div>
+      </div>
+
+      <div class="cs-card sa" data-delay="3">
+        <div class="cs-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(239,68,68,.06))"><span>⚡</span><span class="cs-thumb-label">Startup</span></div>
+        <div class="cs-body">
+          <div class="cs-industry" style="color:#F59E0B">Startups</div>
+          <h3>Pre-Seed Startup: Brand Built & 10K Users in 60 Days</h3>
+          <p>Took a pre-launch startup from zero brand presence to a viral launch — combining AI-generated brand identity, waitlist funnels, and community-first GTM strategy.</p>
+          <div class="cs-metrics">
+            <div class="cs-metric"><div class="cs-metric-val">10K</div><div class="cs-metric-lbl">Users in 60d</div></div>
+            <div class="cs-metric"><div class="cs-metric-val">₹28</div><div class="cs-metric-lbl">CAC</div></div>
+          </div>
+          <div class="cs-arrow">Read more →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="sa"><h2>Want Results Like These?</h2></div>
+    <div class="sa"><p style="font-size:1.1rem;max-width:480px;margin:0 auto 2.5rem">Every brand's story is different. Let's figure out yours.</p></div>
+    <div class="cta-btns sa">
+      <a href="contact.html" class="btn-primary">Start Your Story →</a>
+      <a href="about.html" class="btn-secondary">About HIcentrik</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="footer.js"></script>
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('sp').style.transform='scaleX('+window.scrollY/(document.body.scrollHeight-window.innerHeight)+')';document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.sa').forEach(el=>obs.observe(el));
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');});});
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title id="page-title">Article | HIcentrik Blog</title>
+<meta name="description" id="page-desc" content="HIcentrik Blog"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f8fafc!important;color:#1e293b!important;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4F46E5,#7C3AED);z-index:9999}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1.1!important}
+p{color:#64748b!important}
+footer{background:#f1f5f9!important;border-top:1px solid #e2e8f0!important}
+.container{max-width:1280px;margin:0 auto;padding:0 2rem}
+.accent{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ── ARTICLE HERO ── */
+.article-hero{padding:8rem 0 3rem;background:#fff;border-bottom:1px solid #e2e8f0}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:#64748b;text-decoration:none;margin-bottom:2rem;transition:color .2s}
+.back-link:hover{color:#4F46E5}
+.article-cat{display:inline-flex;align-items:center;gap:6px;border-radius:9999px;padding:4px 12px;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem;border:1px solid}
+.article-h1{font-size:clamp(1.9rem,4vw,3rem)!important;color:#0f172a!important;max-width:820px;margin-bottom:1.25rem;line-height:1.15!important;letter-spacing:-.04em!important}
+.article-meta{display:flex;align-items:center;gap:.75rem;font-size:.82rem;color:#94a3b8;flex-wrap:wrap;margin-bottom:2.5rem}
+.article-meta .author{font-weight:600;color:#475569}
+.article-meta .dot{width:3px;height:3px;border-radius:50%;background:#cbd5e1;flex-shrink:0}
+.article-emoji-hero{font-size:5rem;display:block;margin-bottom:1.5rem}
+
+/* ── ARTICLE LAYOUT ── */
+.article-layout{display:grid;grid-template-columns:1fr 300px;gap:4rem;align-items:start;padding:4rem 0 7rem}
+
+/* ── ARTICLE BODY ── */
+.article-body{max-width:720px}
+.article-body p{font-size:1.05rem!important;line-height:1.85;color:#334155!important;margin-bottom:1.5rem}
+.article-body h2{font-size:1.5rem!important;color:#0f172a!important;margin:2.5rem 0 1rem!important;padding-top:.5rem}
+.article-body h3{font-size:1.15rem!important;color:#0f172a!important;margin:1.75rem 0 .75rem!important}
+.article-body ul,.article-body ol{margin:1rem 0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.article-body li{font-size:1rem;color:#334155;line-height:1.7}
+.article-body strong{color:#0f172a;font-weight:700}
+.article-body a{color:#4F46E5;text-decoration:underline;text-underline-offset:2px}
+
+/* Reading progress */
+#read-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#7C3AED);width:0%;z-index:9998;transition:width .1s}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:6rem;display:flex;flex-direction:column;gap:1.5rem}
+.sidebar-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.5rem}
+.sidebar-card h4{font-size:.85rem!important;color:#0f172a!important;margin-bottom:1rem;letter-spacing:-.02em!important}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.toc-list a{font-size:.82rem;color:#64748b;text-decoration:none;padding:4px 8px;border-radius:6px;display:block;transition:all .2s;border-left:2px solid transparent}
+.toc-list a:hover,.toc-list a.active{color:#4F46E5;background:rgba(79,70,229,.06);border-left-color:#4F46E5}
+
+.share-btns{display:flex;flex-direction:column;gap:.5rem}
+.share-btn{display:flex;align-items:center;gap:.5rem;padding:9px 14px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff;font-size:.82rem;font-weight:600;color:#475569;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-decoration:none}
+.share-btn:hover{border-color:rgba(79,70,229,.3);color:#4F46E5;background:rgba(79,70,229,.04)}
+.share-btn svg{width:16px;height:16px;flex-shrink:0}
+
+.cta-card{background:linear-gradient(135deg,#4F46E5,#7C3AED);border-radius:16px;padding:1.5rem;color:#fff}
+.cta-card h4{font-size:.95rem!important;color:#fff!important;margin-bottom:.5rem}
+.cta-card p{font-size:.82rem!important;color:rgba(255,255,255,.75)!important;margin-bottom:1.25rem;line-height:1.6}
+.cta-card a{display:block;text-align:center;padding:10px 16px;border-radius:9999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;transition:all .2s}
+.cta-card a:hover{background:rgba(255,255,255,.25)}
+
+/* ── AUTHOR BOX ── */
+.author-box{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:2rem;display:flex;align-items:flex-start;gap:1.25rem;margin-top:3rem}
+.author-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.author-info h4{font-size:1rem!important;color:#0f172a!important;margin-bottom:.25rem}
+.author-info p{font-size:.85rem!important;line-height:1.6;color:#64748b!important}
+
+/* ── RELATED POSTS ── */
+.related-section{padding:4rem 0 7rem;background:#f8fafc;border-top:1px solid #e2e8f0}
+.related-section h2{font-size:1.5rem!important;color:#0f172a!important;margin-bottom:2rem}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.related-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;text-decoration:none;display:block;transition:all .3s}
+.related-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08);border-color:rgba(79,70,229,.2)}
+.rel-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.rel-body{padding:1.25rem}
+.rel-cat{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.4rem}
+.related-card h3{font-size:.92rem!important;color:#0f172a!important;line-height:1.4!important;margin-bottom:.35rem}
+.related-card .meta{font-size:.73rem;color:#94a3b8}
+
+/* NOT FOUND */
+.not-found{padding:10rem 0;text-align:center}
+.not-found h1{font-size:2rem!important;color:#0f172a!important;margin-bottom:1rem}
+.not-found a{display:inline-flex;align-items:center;gap:6px;margin-top:1.5rem;padding:12px 28px;border-radius:9999px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-weight:600;text-decoration:none}
+
+@media(max-width:1024px){
+  .article-layout{grid-template-columns:1fr;gap:3rem}
+  .sidebar{position:static}
+  .related-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .article-hero{padding:6rem 0 2.5rem}
+  .related-grid{grid-template-columns:1fr}
+  .author-box{flex-direction:column}
+}
+</style>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="Article | HIcentrik Blog" />
+    <meta property="og:description" content="HIcentrik Blog" />
+    <meta property="og:url" content="https://hicentrik.com/blog" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="Article | HIcentrik Blog" />
+    <meta name="twitter:description" content="HIcentrik Blog" />
+    <link rel="canonical" href="https://hicentrik.com/blog" />
+</head>
+<body>
+<div id="sp"></div>
+<div id="read-progress"></div>
+<nav id="nav"></nav>
+<script src="nav.js"></script>
+
+<div id="article-content">
+  <!-- injected by JS -->
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="footer.js"></script>
+<script src="blogs-data.js"></script>
+<script>
+var BLOGS = window.HICENTRIK_BLOGS || [];
+
+/* ── Scroll Progress ── */
+window.addEventListener('scroll', function(){
+  var sp = document.getElementById('sp');
+  var rp = document.getElementById('read-progress');
+  var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  if(sp) sp.style.transform = 'scaleX(' + pct + ')';
+  if(rp) rp.style.width = (pct * 100) + '%';
+
+  var nav = document.getElementById('nav');
+  if(nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+/* ── Get Slug from URL ── */
+function getSlug(){
+  var params = new URLSearchParams(window.location.search);
+  return params.get('slug') || '';
+}
+
+/* ── Build TOC from headings ── */
+function buildTOC(htmlStr){
+  var div = document.createElement('div');
+  div.innerHTML = htmlStr;
+  var headings = div.querySelectorAll('h2');
+  var items = [];
+  headings.forEach(function(h, i){
+    var id = 'section-' + i;
+    h.id = id;
+    items.push({id: id, text: h.textContent});
+  });
+  return {html: div.innerHTML, items: items};
+}
+
+/* ── Render Article ── */
+function render(){
+  var slug = getSlug();
+  var wrap = document.getElementById('article-content');
+
+  if(!slug){
+    window.location.href = 'blog.html';
+    return;
+  }
+
+  var blog = BLOGS.find(function(b){ return b.slug === slug; });
+
+  if(!blog){
+    wrap.innerHTML = '<div class="not-found container"><h1>Article not found</h1><p>The article you\'re looking for doesn\'t exist or may have moved.</p><a href="blog.html">← Back to Blog</a></div>';
+    return;
+  }
+
+  // Update page meta
+  document.getElementById('page-title').textContent = blog.title + ' | HIcentrik Blog';
+  document.getElementById('page-desc').content = blog.excerpt;
+
+  // Process content + build TOC
+  var processed = buildTOC(blog.content.trim());
+  var tocHTML = '';
+  if(processed.items.length > 0){
+    tocHTML = '<ul class="toc-list">';
+    processed.items.forEach(function(item){
+      tocHTML += '<li><a href="#'+item.id+'">'+item.text+'</a></li>';
+    });
+    tocHTML += '</ul>';
+  }
+
+  // Related posts (same category, excluding current)
+  var related = BLOGS.filter(function(b){ return b.slug !== slug && b.category === blog.category; });
+  if(related.length < 3){
+    var others = BLOGS.filter(function(b){ return b.slug !== slug && b.category !== blog.category; });
+    related = related.concat(others).slice(0, 3);
+  } else {
+    related = related.slice(0, 3);
+  }
+
+  var relatedHTML = related.map(function(r){
+    return '<a href="blog-detail.html?slug='+r.slug+'" class="related-card">'+
+      '<div class="rel-thumb" style="background:'+r.thumbBg+'">'+r.emoji+'</div>'+
+      '<div class="rel-body">'+
+        '<div class="rel-cat" style="color:'+r.categoryColor+'">'+r.category+'</div>'+
+        '<h3>'+r.title+'</h3>'+
+        '<div class="meta">'+r.date+' · '+r.readTime+'</div>'+
+      '</div>'+
+    '</a>';
+  }).join('');
+
+  var shareURL = encodeURIComponent(window.location.href);
+  var shareTitle = encodeURIComponent(blog.title);
+
+  wrap.innerHTML =
+    /* ARTICLE HERO */
+    '<section class="article-hero">'+
+      '<div class="container">'+
+        '<a href="blog.html" class="back-link">← Back to Blog</a>'+
+        '<span class="article-emoji-hero">'+blog.emoji+'</span>'+
+        '<div class="article-cat" style="color:'+blog.categoryColor+';border-color:'+blog.categoryColor+'22;background:'+blog.categoryColor+'11">'+blog.category+'</div>'+
+        '<h1 class="article-h1">'+blog.title+'</h1>'+
+        '<div class="article-meta">'+
+          '<span class="author">✦ '+blog.author+'</span>'+
+          '<span class="dot"></span>'+
+          '<span>'+blog.date+'</span>'+
+          '<span class="dot"></span>'+
+          '<span>'+blog.readTime+'</span>'+
+        '</div>'+
+      '</div>'+
+    '</section>'+
+
+    /* ARTICLE LAYOUT */
+    '<section style="background:#fff">'+
+      '<div class="container">'+
+        '<div class="article-layout">'+
+
+          /* BODY */
+          '<div>'+
+            '<div class="article-body" id="article-body">'+processed.html+'</div>'+
+
+            /* AUTHOR */
+            '<div class="author-box">'+
+              '<div class="author-avatar">✦</div>'+
+              '<div class="author-info">'+
+                '<h4>HIcentrik Team</h4>'+
+                '<p>We\'re a team of strategists, creatives, and AI practitioners who\'ve spent years in the trenches building brands and running campaigns. We write what we\'ve actually tried — not what sounds good on a whitepaper.</p>'+
+              '</div>'+
+            '</div>'+
+          '</div>'+
+
+          /* SIDEBAR */
+          '<aside class="sidebar">'+
+            (tocHTML ? '<div class="sidebar-card"><h4>In this article</h4>'+tocHTML+'</div>' : '')+
+            '<div class="sidebar-card">'+
+              '<h4>Share this article</h4>'+
+              '<div class="share-btns">'+
+                '<a href="https://twitter.com/intent/tweet?url='+shareURL+'&text='+shareTitle+'" target="_blank" rel="noopener" class="share-btn">'+
+                  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'+
+                  'Share on X'+
+                '</a>'+
+                '<a href="https://www.linkedin.com/sharing/share-offsite/?url='+shareURL+'" target="_blank" rel="noopener" class="share-btn">'+
+                  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'+
+                  'Share on LinkedIn'+
+                '</a>'+
+                '<button class="share-btn" id="copy-link-btn">'+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>'+
+                  'Copy Link'+
+                '</button>'+
+              '</div>'+
+            '</div>'+
+            '<div class="cta-card">'+
+              '<h4>Ready to make wonders?</h4>'+
+              '<p>Let\'s build a strategy that actually works for your brand.</p>'+
+              '<a href="contact.html">Start a Conversation →</a>'+
+            '</div>'+
+          '</aside>'+
+
+        '</div>'+
+      '</div>'+
+    '</section>'+
+
+    /* RELATED POSTS */
+    '<section class="related-section">'+
+      '<div class="container">'+
+        '<h2>More from HIcentrik</h2>'+
+        '<div class="related-grid">'+relatedHTML+'</div>'+
+      '</div>'+
+    '</section>';
+
+  /* ── TOC Active State on Scroll ── */
+  var tocLinks = document.querySelectorAll('.toc-list a');
+  if(tocLinks.length > 0){
+    window.addEventListener('scroll', function(){
+      var fromTop = window.scrollY + 120;
+      tocLinks.forEach(function(link){
+        var section = document.getElementById(link.getAttribute('href').replace('#',''));
+        if(section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+          tocLinks.forEach(function(l){ l.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, {passive:true});
+  }
+
+  /* ── Copy Link ── */
+  var copyBtn = document.getElementById('copy-link-btn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.location.href).then(function(){
+        copyBtn.innerHTML = copyBtn.innerHTML.replace('Copy Link', 'Copied! ✓');
+        setTimeout(function(){ copyBtn.innerHTML = copyBtn.innerHTML.replace('Copied! ✓', 'Copy Link'); }, 2000);
+      });
+    });
+  }
+}
+
+render();
+</script>
+</body>
+</html>

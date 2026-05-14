@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="HIcentrik is an AI marketing agency fusing human creativity with artificial intelligence. Brand strategy, content creation &amp; growth campaigns engineered to make your brand dominate." />
+<title>AI Marketing Agency | HIcentrik — Human Intelligence + AI Power</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/></noscript>
+<link rel="stylesheet" href="global.css"/>
+<style>
+:root{
+  --navy:#FFFFFF;
+  --navy2:#F7F5FF;
+  --blue:#4F46E5;
+  --violet:#7C3AED;
+  --cyan:#0891B2;
+  --orange:#F97316;
+  --warm:#FFF7ED;
+  --white:#0F172A;
+  --muted:rgba(15,23,42,0.52);
+  --border:rgba(15,23,42,0.08);
+  --card:rgba(15,23,42,0.02);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#0F172A;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── SCROLL PROGRESS ─────────── */
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));z-index:9999;box-shadow:0 0 8px rgba(37,99,235,.7)}
+
+/* ── NAVBAR ──────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s ease}
+#nav.scrolled{background:rgba(7,9,26,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;height:72px;gap:0}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;margin-right:2.5rem}
+.nav-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(124,58,237,.25));border:1px solid rgba(37,99,235,.4);display:flex;align-items:center;justify-content:center}
+.nav-logo-box span{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text{font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo-text .hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo-text .centrik{color:rgba(248,250,255,.65)}
+
+/* ── MEGAMENU ────────────────── */
+.nav-menu{display:flex;align-items:center;gap:0;flex:1}
+.nav-item{position:relative}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:5px;padding:8px 14px;color:rgba(248,250,255,.75);font-size:.875rem;font-weight:500;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit;transition:color .2s ease;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover,.nav-item.active>button{color:var(--white)}
+.nav-item>button svg{width:12px;height:12px;transition:transform .25s ease;flex-shrink:0}
+.nav-item:hover>button svg{transform:rotate(180deg)}
+.nav-cta{margin-left:auto;flex-shrink:0}
+.btn-nav{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--blue),var(--violet));border:none;border-radius:9999px;padding:10px 22px;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;transition:all .2s ease;text-decoration:none}
+.btn-nav:hover{transform:translateY(-1px);box-shadow:0 0 20px rgba(37,99,235,.4),0 4px 15px rgba(0,0,0,.3)}
+
+/* Mega dropdown container */
+.mega-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1);min-width:680px;background:rgba(10,13,36,.97);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(37,99,235,.08);backdrop-filter:blur(20px);padding:1.5rem;z-index:1001}
+.mega-drop.wide{min-width:820px}
+.nav-item:hover .mega-drop{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mega-drop::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:rgba(10,13,36,.97);border-left:1px solid var(--border);border-top:1px solid var(--border);rotate:45deg}
+.mega-grid{display:grid;gap:0}
+.mega-grid-2{grid-template-columns:1fr 1fr}
+.mega-grid-3{grid-template-columns:1fr 1fr 1fr}
+.mega-grid-4{grid-template-columns:1fr 1fr 1fr 1fr}
+.mega-col-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,250,255,.3);font-family:'JetBrains Mono',monospace;padding:0 .75rem .6rem;border-bottom:1px solid var(--border);margin-bottom:.5rem}
+.mega-link{display:flex;align-items:flex-start;gap:10px;padding:.55rem .75rem;border-radius:8px;text-decoration:none;transition:background .15s ease;color:var(--white)}
+.mega-link:hover{background:rgba(37,99,235,.1)}
+.mega-link-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.mega-link-body{}
+.mega-link-title{font-size:.85rem;font-weight:600;color:var(--white);line-height:1.3}
+.mega-link-desc{font-size:.75rem;color:var(--muted);margin-top:1px;line-height:1.4}
+.mega-divider{width:1px;background:var(--border);margin:0 .5rem}
+.mega-featured{background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(124,58,237,.08));border:1px solid rgba(37,99,235,.15);border-radius:10px;padding:1rem;margin-top:.5rem}
+.mega-featured-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.4rem;font-family:'JetBrains Mono',monospace}
+.mega-featured-text{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+/* ── BUTTONS ─────────────────── */
+.btn-primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue),var(--violet));border:none;border-radius:9999px;padding:14px 32px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .2s ease;text-decoration:none;letter-spacing:-.01em}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(37,99,235,.5),0 8px 25px rgba(0,0,0,.35)}
+.btn-primary:hover::before{opacity:1}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(248,250,255,.15);border-radius:9999px;padding:13px 30px;color:var(--white);font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .25s ease;text-decoration:none}
+.btn-secondary:hover{border-color:rgba(37,99,235,.6);background:rgba(37,99,235,.06);transform:translateY(-1px)}
+.btn-outline-orange{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(249,115,22,.4);border-radius:9999px;padding:11px 24px;color:var(--orange);font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .25s ease;text-decoration:none}
+.btn-outline-orange:hover{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.7)}
+
+/* ── SCROLL ANIMATIONS ───────── */
+.sa{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sa.from-left{transform:translateX(-36px)}
+.sa.from-right{transform:translateX(36px)}
+.sa.scale{transform:scale(.95) translateY(20px)}
+.sa.visible{opacity:1;transform:none}
+.sa[data-delay="1"]{transition-delay:.1s}
+.sa[data-delay="2"]{transition-delay:.2s}
+.sa[data-delay="3"]{transition-delay:.3s}
+.sa[data-delay="4"]{transition-delay:.4s}
+.sa[data-delay="5"]{transition-delay:.5s}
+.sa[data-delay="6"]{transition-delay:.6s}
+
+/* ── COMMON COMPONENTS ───────── */
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4F46E5;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.section-tag.orange{background:rgba(249,115,22,.1);border-color:rgba(249,115,22,.25);color:#C2410C}
+.section-tag.violet{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.25);color:#6D28D9}
+.section-tag.green{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:#6EE7B7}
+.gradient-text{background:linear-gradient(135deg,#60A5FA 0%,#A78BFA 50%,#67E8F9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gradient-text-warm{background:linear-gradient(135deg,#FCD34D,#F97316,#EF4444);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem}
+.section-header p{color:var(--muted);font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.75}
+
+/* ── MEME BADGE ──────────────── */
+.meme-aside{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;font-size:.78rem;color:rgba(248,250,255,.45);font-style:italic;margin-top:1rem}
+.meme-aside .ref{color:rgba(15,23,42,.3);font-size:.7rem;margin-left:4px}
+
+/* ── GLASS CARD ──────────────── */
+.glass-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.glass-card:hover{background:rgba(255,255,255,.05);border-color:rgba(37,99,235,.2);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.3),0 0 0 1px rgba(37,99,235,.1)}
+
+/* ── SERVICE CARD ────────────── */
+.svc-card{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:18px;padding:2rem;position:relative;overflow:hidden;transition:all .3s cubic-bezier(.22,1,.36,1);cursor:default}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--card-accent,linear-gradient(90deg,var(--blue),var(--violet)));opacity:0;transition:opacity .3s}
+.svc-card:hover{background:rgba(255,255,255,.05);transform:translateY(-5px);box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.svc-card:hover::after{opacity:1}
+.svc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;flex-shrink:0}
+
+/* ── ORB ─────────────────────── */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;mix-blend-mode:multiply;opacity:.6}
+
+/* ── ANIMATIONS ──────────────── */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-14px) rotate(1deg)}66%{transform:translateY(-6px) rotate(-1deg)}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+@keyframes spin-slow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+@keyframes gradient-x{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes shimmer{0%{transform:translateX(-100%) skewX(-15deg)}100%{transform:translateX(300%) skewX(-15deg)}}
+@keyframes char-in{0%{opacity:0;transform:translateY(16px) rotateX(80deg)}100%{opacity:1;transform:none}}
+@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes count-pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes slide-up{0%{transform:translateY(100%);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+/* ── PARTICLES (CSS only) ─────── */
+.particle-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.p{position:absolute;border-radius:50%;animation:float2 var(--d,20s) ease-in-out infinite var(--delay,0s)}
+.p:nth-child(1){width:3px;height:3px;background:rgba(37,99,235,.8);left:8%;top:70%;--d:22s;--delay:0s}
+.p:nth-child(2){width:2px;height:2px;background:rgba(124,58,237,.7);left:18%;top:45%;--d:18s;--delay:3s}
+.p:nth-child(3){width:4px;height:4px;background:rgba(6,182,212,.6);left:32%;top:80%;--d:26s;--delay:1s}
+.p:nth-child(4){width:3px;height:3px;background:rgba(249,115,22,.5);left:55%;top:60%;--d:20s;--delay:5s}
+.p:nth-child(5){width:2px;height:2px;background:rgba(37,99,235,.6);left:70%;top:75%;--d:16s;--delay:2s}
+.p:nth-child(6){width:3px;height:3px;background:rgba(124,58,237,.8);left:82%;top:50%;--d:24s;--delay:4s}
+.p:nth-child(7){width:2px;height:2px;background:rgba(6,182,212,.5);left:45%;top:35%;--d:19s;--delay:6s}
+.p:nth-child(8){width:4px;height:4px;background:rgba(249,115,22,.4);left:90%;top:65%;--d:28s;--delay:1.5s}
+.p:nth-child(9){width:2px;height:2px;background:rgba(255,255,255,.3);left:25%;top:90%;--d:21s;--delay:7s}
+.p:nth-child(10){width:3px;height:3px;background:rgba(37,99,235,.5);left:62%;top:88%;--d:17s;--delay:3.5s}
+
+/* ── TICKER ──────────────────── */
+.ticker-wrap{overflow:hidden;background:rgba(37,99,235,.06);border-top:1px solid rgba(37,99,235,.12);border-bottom:1px solid rgba(37,99,235,.12);padding:14px 0}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:ticker 30s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 3rem;font-size:.82rem;font-weight:600;color:rgba(15,23,42,.5);letter-spacing:.04em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.ticker-item span{color:var(--blue)}
+
+/* ── INDUSTRIES GRID ─────────── */
+.industry-card{border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:12px;background:var(--card);transition:all .25s ease;text-decoration:none;color:var(--white)}
+.industry-card:hover{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.25);transform:translateY(-3px)}
+.industry-card .ic-icon{font-size:1.5rem;flex-shrink:0}
+.industry-card .ic-label{font-size:.9rem;font-weight:600}
+.industry-card .ic-count{font-size:.75rem;color:var(--muted);margin-top:2px;font-family:'JetBrains Mono',monospace}
+
+/* ── STATS ───────────────────── */
+.stat-card{text-align:center;padding:2.5rem 1.5rem;border:1px solid var(--border);border-radius:18px;background:var(--card);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient,linear-gradient(90deg,var(--blue),var(--violet)))}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:700;line-height:1;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:count-pop .6s ease forwards}
+.stat-label{color:var(--muted);font-size:.9rem;margin-top:.5rem;font-weight:500}
+.stat-sub{color:rgba(15,23,42,.3);font-size:.75rem;margin-top:.25rem;font-family:'JetBrains Mono',monospace}
+
+/* ── TESTIMONIALS ────────────── */
+.testi-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:20px;padding:2rem;transition:all .3s ease}
+.testi-card:hover{border-color:rgba(124,58,237,.25);box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateY(-4px)}
+.testi-quote{font-size:2.5rem;line-height:1;color:rgba(124,58,237,.5);font-family:Georgia,serif;margin-bottom:.75rem}
+.testi-text{color:rgba(15,23,42,.8);line-height:1.75;font-size:.95rem;font-style:italic;margin-bottom:1.5rem}
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:1rem;border-top:1px solid var(--border)}
+.testi-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.testi-name{font-weight:700;font-size:.9rem}
+.testi-role{font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.stars{color:#FBBF24;font-size:.85rem;letter-spacing:2px}
+
+/* ── PROCESS STEP ────────────── */
+.step{display:flex;gap:1.5rem;align-items:flex-start}
+.step-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.2));border:1px solid rgba(37,99,235,.3);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:#4F46E5;flex-shrink:0}
+.step-line{position:absolute;left:24px;top:48px;bottom:-1rem;width:1px;background:linear-gradient(to bottom,rgba(37,99,235,.3),transparent)}
+
+/* ── CTA SECTION ─────────────── */
+.cta-section{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(124,58,237,.08),rgba(6,182,212,.05));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cta-hex{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(37,99,235,.08) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+
+/* ── FOOTER ──────────────────── */
+footer{background:#040611;border-top:1px solid rgba(255,255,255,.05)}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:2.5rem;padding:4rem 0 3rem}
+.footer-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,250,255,.3);font-family:'JetBrains Mono',monospace;margin-bottom:1rem}
+.footer-link{display:block;color:rgba(15,23,42,.5);text-decoration:none;font-size:.875rem;padding:3px 0;transition:color .2s}
+.footer-link:hover{color:#4F46E5}
+.footer-social{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;color:rgba(15,23,42,.4);text-decoration:none;transition:all .2s;font-size:.8rem}
+.footer-social:hover{border-color:rgba(37,99,235,.5);color:#60A5FA}
+
+/* ── EDGE SECTION ────────────── */
+.edge-card{border-radius:16px;padding:2rem;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden}
+.edge-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ec-accent)}
+.edge-card:hover{border-color:rgba(37,99,235,.2);background:rgba(255,255,255,.045);transform:translateY(-3px);transition:all .3s ease}
+
+/* ── TYPEWRITER ──────────────── */
+#tw::after{content:'|';animation:cursor-blink .7s step-end infinite;color:var(--blue);margin-left:2px}
+
+/* ── HERO VIDEO ──────────────── */
+.hero-video-wrap{background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:20px;overflow:hidden;box-shadow:0 16px 60px rgba(79,70,229,.1),0 4px 24px rgba(0,0,0,.07);position:relative;z-index:2;width:100%;animation:float2 7s ease-in-out infinite}
+.hero-video-label{padding:.65rem 1.1rem;font-size:.7rem;font-weight:600;color:rgba(15,23,42,.5);border-bottom:1px solid rgba(15,23,42,.06);display:flex;align-items:center;gap:8px;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.hero-video-frame{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.hero-video-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block}
+.hero-video-footer{padding:.55rem 1.1rem;font-size:.7rem;color:rgba(15,23,42,.3);font-family:'JetBrains Mono',monospace;border-top:1px solid rgba(15,23,42,.06);text-align:center;letter-spacing:.05em}
+
+/* ── INSTAGRAM REELS ─────────── */
+.reel-card{border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(15,23,42,.07);box-shadow:0 2px 16px rgba(0,0,0,.05);transition:all .3s cubic-bezier(.22,1,.36,1)}
+.reel-header{display:flex;align-items:center;gap:9px;padding:.7rem .9rem;border-bottom:1px solid rgba(15,23,42,.06)}
+.reel-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#F97316,#EC4899,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff;font-weight:700;flex-shrink:0;border:1.5px solid rgba(255,255,255,.6)}
+.reel-meta .reel-username{font-size:.82rem;font-weight:600;color:#0F172A;line-height:1.2}
+.reel-meta .reel-handle{font-size:.68rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace}
+.reel-ig-logo{margin-left:auto;flex-shrink:0}
+.reel-video-area{position:relative;aspect-ratio:9/16;overflow:hidden;background:linear-gradient(160deg,#F5F0FF 0%,#FFF0F8 50%,#F0F4FF 100%)}
+.reel-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem}
+.reel-play-btn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;box-shadow:0 8px 24px rgba(79,70,229,.3);transition:transform .2s ease}
+.reel-card:hover .reel-play-btn{transform:scale(1.1)}
+.reel-placeholder-label{font-size:.7rem;color:rgba(15,23,42,.35);font-family:'JetBrains Mono',monospace;text-align:center;padding:0 1rem;line-height:1.5}
+.reel-actions{display:flex;align-items:center;gap:1rem;padding:.7rem .9rem;border-top:1px solid rgba(15,23,42,.05)}
+.reel-action{display:flex;align-items:center;gap:4px;font-size:.75rem;color:rgba(15,23,42,.45);cursor:pointer;transition:color .2s}
+.reel-action:hover{color:#E1306C}
+.reel-caption{padding:0 .9rem .8rem;font-size:.78rem;color:rgba(15,23,42,.6);line-height:1.55}
+.reel-caption strong{color:#0F172A;font-weight:600}
+
+/* ── MOBILE ──────────────────── */
+@media(max-width:900px){
+  .nav-menu{display:none}
+  .mobile-menu-btn{display:flex!important}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .mega-drop{display:none!important}
+}
+
+/* ── COMPREHENSIVE MOBILE RESPONSIVE ── */
+@media(max-width:768px){
+  /* Hero */
+  .hero-h1{font-size:clamp(2.5rem,11vw,3.5rem)!important;line-height:.97!important;letter-spacing:-.04em!important}
+  .hero-content{padding:2.5rem 1.25rem 3rem!important}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{display:none}
+  .hero-eyebrow{font-size:.7rem}
+
+  /* Section spacing */
+  .section-wrap{padding:0 1.25rem}
+  section[id]{padding:4rem 0!important}
+  .section-header{margin-bottom:2.5rem!important}
+  .section-header h2{font-size:clamp(1.75rem,7vw,2.5rem)!important}
+
+  /* About */
+  #about > .section-wrap > div{grid-template-columns:1fr!important;gap:2.5rem!important}
+
+  /* Services — 1 col */
+  #services .section-wrap > div:last-child{grid-template-columns:1fr!important}
+
+  /* Stats section */
+  section:has(.stat-card) .section-wrap > div{flex-direction:column!important}
+  section:has(.stat-card) > .section-wrap > div > div:first-child{grid-template-columns:1fr!important}
+
+  /* Stats grid — 2 col on mobile */
+  .stat-card{padding:1.75rem 1rem!important}
+
+  /* Edge cards — 1 col */
+  section:has(.edge-card) .section-wrap > div{grid-template-columns:1fr!important}
+
+  /* Industries — 2 col */
+  section:has(.industry-card) .section-wrap > div{grid-template-columns:1fr 1fr!important}
+
+  /* Testimonials — 1 col */
+  #work .section-wrap > div{grid-template-columns:1fr!important}
+
+  /* Instagram+Brief — stack on mobile */
+  #insta-brief .ib-split{grid-template-columns:1fr!important;gap:2.5rem!important}
+
+  /* CTA */
+  #contact .section-wrap > div{padding:3rem 1.5rem!important}
+  #contact .section-wrap > div > div{flex-direction:column!important;gap:1rem!important}
+
+  /* Footer */
+  .footer-grid{grid-template-columns:1fr!important;gap:2rem!important}
+
+  /* Ticker text size */
+  .ticker-item{font-size:.7rem!important;padding:0 1.5rem!important}
+
+  /* Buttons */
+  .btn-primary,.btn-secondary{padding:12px 22px!important;font-size:.9rem!important}
+
+  /* Stat-bet widget */
+  #stat-bet-row{flex-direction:column!important;align-items:stretch!important}
+  #stat-bet-input{max-width:100%!important;width:100%!important}
+  #stat-bet-btn,#stat-bet-timer{width:100%!important;text-align:center!important}
+
+  /* Stat cards grid — 2 col */
+  section:has(.stat-card) > .section-wrap > div > div:first-child{grid-template-columns:1fr 1fr!important}
+
+  /* Instagram grid — tighten gap on mobile */
+  .insta-grid{gap:2px!important}
+}
+.mobile-menu-btn{display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--white);cursor:pointer;font-family:inherit}
+
+/* ═══════════════════════════════════════════
+   LIGHT THEME + VIBRANT COLOR SYSTEM
+═══════════════════════════════════════════ */
+
+/* Nav */
+#nav.scrolled{background:rgba(255,255,255,.97)!important;border-bottom:1px solid rgba(15,23,42,.07)!important;box-shadow:0 4px 24px rgba(0,0,0,.07)!important}
+.nav-logo-text .centrik{color:rgba(15,23,42,.45)!important}
+.nav-item>a,.nav-item>button{color:rgba(15,23,42,.6)!important}
+.nav-item>a:hover,.nav-item>button:hover{color:#0F172A!important}
+.mobile-menu-btn{border-color:rgba(15,23,42,.12)!important;color:#0F172A!important}
+.nav-logo-box{background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.15))!important;border-color:rgba(79,70,229,.3)!important}
+
+/* Megamenu dropdown */
+.mega-drop{background:#fff!important;border:1px solid rgba(15,23,42,.08)!important;box-shadow:0 32px 64px rgba(15,23,42,.12),0 4px 16px rgba(15,23,42,.06)!important}
+.mega-drop::before{background:#fff!important;border-left-color:rgba(15,23,42,.08)!important;border-top-color:rgba(15,23,42,.08)!important}
+.mega-col-label{color:rgba(15,23,42,.35)!important}
+.mega-link{color:#0F172A!important}
+.mega-link:hover{background:rgba(79,70,229,.05)!important}
+.mega-link-title{color:#0F172A!important;font-weight:600!important}
+.mega-link-desc{color:rgba(15,23,42,.5)!important}
+.mega-featured{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.04))!important;border-color:rgba(79,70,229,.12)!important}
+.mega-featured-text{color:rgba(15,23,42,.55)!important}
+.mega-featured-label{color:var(--blue)!important}
+
+/* Gradients — deeper for light bg */
+.gradient-text{background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 50%,#0891B2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.gradient-text-warm{background:linear-gradient(135deg,#D97706,#EA580C,#DC2626)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+
+/* Buttons */
+.btn-primary{background:linear-gradient(135deg,#4F46E5,#7C3AED)!important}
+.btn-secondary{border-color:rgba(15,23,42,.15)!important;color:#0F172A!important}
+.btn-secondary:hover{border-color:rgba(79,70,229,.4)!important;background:rgba(79,70,229,.05)!important}
+.btn-outline-orange{border-color:rgba(249,115,22,.4)!important;color:#C2410C!important}
+.btn-outline-orange:hover{background:rgba(249,115,22,.07)!important}
+.btn-nav{background:linear-gradient(135deg,#4F46E5,#7C3AED)!important}
+
+/* Hero */
+.hero-section{background:#fff}
+.hero-bg{background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(79,70,229,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 85% 65%,rgba(124,58,237,.06) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 50% 90%,rgba(249,115,22,.05) 0%,transparent 60%),#fff!important}
+.hi-ai-card{background:#fff!important;border-color:rgba(79,70,229,.15)!important;box-shadow:0 12px 50px rgba(79,70,229,.1),0 4px 20px rgba(0,0,0,.06)!important}
+.ftag{background:#fff!important;border-color:rgba(15,23,42,.1)!important;color:rgba(15,23,42,.6)!important;box-shadow:0 4px 12px rgba(0,0,0,.07)!important}
+.hero-meme{background:rgba(249,115,22,.05)!important;border-color:rgba(249,115,22,.25)!important;color:rgba(15,23,42,.55)!important}
+.hero-meme .source{color:rgba(15,23,42,.3)!important}
+
+/* Ticker */
+.ticker-wrap{background:linear-gradient(90deg,rgba(79,70,229,.05),rgba(124,58,237,.05),rgba(79,70,229,.05))!important;border-top-color:rgba(79,70,229,.1)!important;border-bottom-color:rgba(79,70,229,.1)!important}
+.ticker-item{color:rgba(15,23,42,.4)!important}
+.ticker-item span{color:var(--blue)!important}
+
+/* Cards */
+.glass-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 20px rgba(0,0,0,.05)!important}
+.glass-card:hover{background:#fafbff!important;border-color:rgba(79,70,229,.15)!important;box-shadow:0 20px 50px rgba(79,70,229,.08)!important}
+.svc-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 12px rgba(0,0,0,.04)!important}
+.svc-card:hover{background:#fafbff!important;border-color:rgba(79,70,229,.12)!important;box-shadow:0 20px 48px rgba(0,0,0,.08)!important}
+.edge-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 12px rgba(0,0,0,.04)!important}
+.edge-card:hover{background:#fafbff!important;border-color:rgba(79,70,229,.12)!important}
+.stat-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 12px rgba(0,0,0,.04)!important}
+.testi-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 20px rgba(0,0,0,.05)!important}
+.testi-card:hover{border-color:rgba(124,58,237,.2)!important;box-shadow:0 20px 50px rgba(79,70,229,.08)!important}
+.testi-quote{color:rgba(124,58,237,.2)!important}
+.testi-text{color:rgba(15,23,42,.7)!important}
+.testi-author{border-top-color:rgba(15,23,42,.07)!important}
+.industry-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;color:#0F172A!important;box-shadow:0 2px 8px rgba(0,0,0,.04)!important}
+.industry-card:hover{background:rgba(79,70,229,.04)!important;border-color:rgba(79,70,229,.18)!important;box-shadow:0 8px 24px rgba(79,70,229,.08)!important}
+.ic-count{color:rgba(15,23,42,.4)!important}
+
+/* Stats */
+.stat-num{font-weight:600!important;background:linear-gradient(135deg,#4F46E5,#7C3AED)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.stat-label{color:rgba(15,23,42,.6)!important;font-weight:500!important}
+.stat-sub{color:rgba(15,23,42,.35)!important}
+
+/* About section */
+.about-visual{background:linear-gradient(135deg,rgba(79,70,229,.05),rgba(124,58,237,.03))!important;border-color:rgba(15,23,42,.07)!important}
+.venn-center-text .wonder{background:#fff!important;border-color:rgba(15,23,42,.12)!important;color:#0F172A!important}
+.mini-stat .val{font-weight:600!important;background:linear-gradient(135deg,#4F46E5,#7C3AED)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.mini-stat .key{color:rgba(15,23,42,.5)!important}
+
+/* Process steps */
+.step-num{background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(124,58,237,.08))!important;border-color:rgba(79,70,229,.2)!important;color:#4F46E5!important}
+
+/* Section tags */
+.section-tag{background:rgba(79,70,229,.07)!important;border-color:rgba(79,70,229,.15)!important;color:#4338CA!important}
+.section-tag.orange{background:rgba(249,115,22,.07)!important;border-color:rgba(249,115,22,.2)!important;color:#C2410C!important}
+.section-tag.violet{background:rgba(124,58,237,.07)!important;border-color:rgba(124,58,237,.2)!important;color:#6D28D9!important}
+.section-tag.green{background:rgba(16,185,129,.07)!important;border-color:rgba(16,185,129,.2)!important;color:#065F46!important}
+
+/* Meme blocks */
+.meme-aside{background:rgba(15,23,42,.03)!important;border-color:rgba(15,23,42,.1)!important;color:rgba(15,23,42,.5)!important}
+.meme-aside .ref{color:rgba(15,23,42,.3)!important}
+
+/* CTA section */
+.cta-section{background:linear-gradient(135deg,#F5F0FF,#FFF5F0,#F0F7FF)!important;border-color:rgba(15,23,42,.07)!important}
+.cta-hex{background-image:radial-gradient(circle,rgba(79,70,229,.07) 1px,transparent 1px)!important}
+
+/* Footer */
+footer{background:#0F172A!important;border-top-color:rgba(255,255,255,.06)!important}
+.footer-label{color:rgba(255,255,255,.35)!important}
+.footer-link{color:rgba(255,255,255,.5)!important}
+.footer-link:hover{color:#A5B4FC!important}
+.footer-social{border-color:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.4)!important}
+.footer-social:hover{border-color:rgba(165,180,252,.5)!important;color:#A5B4FC!important}
+.nav-logo-box span{background:linear-gradient(135deg,#A5B4FC,#C4B5FD)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+
+/* Font weights — lighter throughout */
+.hero-h1{font-weight:700!important}
+.section-header h2{font-weight:700!important}
+.testi-name{font-weight:600!important}
+.testi-role{color:rgba(15,23,42,.45)!important}
+
+/* ── REDUCED MOTION ──────────── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .sa{opacity:1;transform:none}
+}
+
+/* ── HERO SPECIFIC ───────────── */
+.hero-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:72px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 20% 30%,rgba(37,99,235,.13) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 60%,rgba(124,58,237,.1) 0%,transparent 60%),var(--navy);pointer-events:none}
+.hero-content{position:relative;z-index:5;padding:5rem 2rem 4rem;max-width:1280px;margin:0 auto;width:100%}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,.4);animation:live-pulse 2s ease-out infinite}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:700;line-height:.95;letter-spacing:-.05em;margin-bottom:1.5rem}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:540px;line-height:1.75;margin-bottom:2.5rem}
+.hero-meme{background:rgba(255,255,255,.03);border:1px dashed rgba(249,115,22,.25);border-radius:12px;padding:.75rem 1.25rem;display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:rgba(15,23,42,.5);margin-bottom:2.5rem;font-style:italic}
+.hero-meme .emoji{font-style:normal;font-size:1rem}
+.hero-meme .source{font-size:.7rem;color:rgba(15,23,42,.3);margin-left:4px;font-family:'JetBrains Mono',monospace}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:768px){.hero-grid{grid-template-columns:1fr}.hero-visual{display:none}}
+
+/* ── HERO VISUAL ─────────────── */
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1.25rem}
+.hi-ai-card{background:rgba(255,255,255,.04);border:1px solid rgba(37,99,235,.2);border-radius:24px;padding:2.5rem;text-align:center;backdrop-filter:blur(10px);position:relative;z-index:2;animation:float2 6s ease-in-out infinite;width:100%}
+.hi-ai-equation{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:1.5rem}
+.eq-box{width:80px;height:80px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.eq-box.hi-box{background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(249,115,22,.05));border:1.5px solid rgba(249,115,22,.3)}
+.eq-box.ai-box{background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(124,58,237,.1));border:1.5px solid rgba(37,99,235,.3)}
+.eq-box .label{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;line-height:1}
+.eq-box.hi-box .label{color:#FB923C}
+.eq-box.ai-box .label{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eq-box .sublabel{font-size:.6rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.6;text-transform:uppercase}
+.eq-op{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:rgba(248,250,255,.3)}
+.eq-result{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-top:.5rem}
+.eq-result span{background:linear-gradient(135deg,#D97706,#EA580C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.floating-tags{position:absolute;pointer-events:none;width:100%;height:100%}
+.ftag{position:absolute;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:9999px;padding:6px 14px;font-size:.72rem;font-weight:600;color:rgba(248,250,255,.6);white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.ftag:nth-child(1){top:5%;left:-15%;animation:float2 7s ease-in-out infinite}
+.ftag:nth-child(2){top:20%;right:-20%;animation:float2 9s ease-in-out infinite 1s}
+.ftag:nth-child(3){bottom:25%;left:-18%;animation:float2 8s ease-in-out infinite 2s}
+.ftag:nth-child(4){bottom:5%;right:-12%;animation:float2 6s ease-in-out infinite .5s}
+
+/* ── ABOUT SPLIT ─────────────── */
+.about-visual{position:relative;padding:3rem 2rem;background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(124,58,237,.04));border:1px solid var(--border);border-radius:24px;overflow:hidden}
+.venn-container{display:flex;align-items:center;justify-content:center;gap:0;position:relative;padding:1.5rem 0}
+.venn-circle{width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.venn-circle.hi{background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.35);margin-right:-50px;z-index:1;animation:float2 8s ease-in-out infinite}
+.venn-circle.ai{background:rgba(37,99,235,.1);border:2px solid rgba(37,99,235,.35);margin-left:-50px;z-index:1;animation:float2 8s ease-in-out infinite 2s}
+.venn-label{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700}
+.venn-label.hi{color:#FB923C}
+.venn-label.ai{background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.venn-center-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:5;pointer-events:none}
+.venn-center-text .wonder{font-size:.75rem;font-weight:700;color:var(--white);background:rgba(10,13,36,.9);border:1px solid rgba(255,255,255,.12);border-radius:9999px;padding:4px 12px;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.mini-stat{text-align:center}
+.mini-stat .val{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mini-stat .key{font-size:.8rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+
+/* ── FRONTEND DEV: LAYOUT & COMPONENTS ── */
+
+/* 1. Hero content padding */
+.hero-content{padding-top:5rem!important;padding-bottom:6rem!important}
+
+/* 2. Service cards — unique color coding */
+.svc-card:nth-child(1){--card-accent:linear-gradient(90deg,#F97316,#FBBF24)}
+.svc-card:nth-child(2){--card-accent:linear-gradient(90deg,#2563EB,#06B6D4)}
+.svc-card:nth-child(3){--card-accent:linear-gradient(90deg,#7C3AED,#A78BFA)}
+.svc-card:nth-child(4){--card-accent:linear-gradient(90deg,#10B981,#06B6D4)}
+.svc-card:nth-child(5){--card-accent:linear-gradient(90deg,#F97316,#EF4444)}
+.svc-card:nth-child(6){--card-accent:linear-gradient(90deg,#06B6D4,#7C3AED)}
+.svc-card::after{opacity:.35!important;height:4px!important;border-radius:0 0 18px 18px!important}
+.svc-card:hover::after{opacity:1!important}
+
+/* 3. Stat cards — distinct gradient top bars */
+.stat-card:nth-child(1){--gradient:linear-gradient(90deg,#F97316,#FBBF24)}
+.stat-card:nth-child(2){--gradient:linear-gradient(90deg,#2563EB,#06B6D4)}
+.stat-card:nth-child(3){--gradient:linear-gradient(90deg,#7C3AED,#A78BFA)}
+.stat-card:nth-child(4){--gradient:linear-gradient(90deg,#10B981,#06B6D4)}
+.stat-card::before{height:3px!important;border-radius:18px 18px 0 0!important}
+
+/* 4. Venn diagram — labels + glowing center */
+.venn-circle.hi{justify-content:flex-start!important;padding-left:22px!important}
+.venn-circle.ai{justify-content:flex-end!important;padding-right:22px!important}
+.venn-circle.hi::before{content:'Empathy\ACreativity\AStrategy';white-space:pre;position:absolute;bottom:26px;left:14px;font-size:.57rem;font-family:'JetBrains Mono',monospace;line-height:1.6;color:rgba(251,146,60,.72);letter-spacing:.03em;pointer-events:none}
+.venn-circle.ai::before{content:'Speed\AScale\APrecision';white-space:pre;position:absolute;bottom:26px;right:14px;font-size:.57rem;font-family:'JetBrains Mono',monospace;line-height:1.6;color:rgba(79,70,229,.72);letter-spacing:.03em;text-align:right;pointer-events:none}
+.venn-center-text{z-index:10!important}
+.venn-center-text .wonder{background:linear-gradient(135deg,#4F46E5,#7C3AED)!important;border:none!important;color:#fff!important;padding:6px 16px!important;font-size:.78rem!important;font-weight:700!important;box-shadow:0 0 20px rgba(124,58,237,.55),0 0 40px rgba(124,58,237,.25)!important;animation:glow-pulse 2.8s ease-in-out infinite!important}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 16px rgba(124,58,237,.5),0 0 32px rgba(79,70,229,.2)}50%{box-shadow:0 0 28px rgba(124,58,237,.75),0 0 56px rgba(79,70,229,.35)}}
+.venn-container::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.28) 0%,rgba(79,70,229,.12) 55%,transparent 80%);pointer-events:none;animation:breathe 3.5s ease-in-out infinite;z-index:4}
+
+/* 5. CTA section — dark navy/purple mesh */
+.cta-section{background:radial-gradient(ellipse 70% 55% at 15% 50%,rgba(79,70,229,.22) 0%,transparent 60%),radial-gradient(ellipse 55% 50% at 80% 30%,rgba(124,58,237,.2) 0%,transparent 55%),radial-gradient(ellipse 45% 60% at 50% 100%,rgba(6,182,212,.12) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 90% 80%,rgba(249,115,22,.1) 0%,transparent 55%),linear-gradient(160deg,#07091A 0%,#0C0E2B 40%,#0A0B20 70%,#060816 100%)!important;border-top:1px solid rgba(79,70,229,.2)!important;border-bottom:1px solid rgba(79,70,229,.1)!important}
+.cta-hex{background-image:radial-gradient(circle,rgba(124,58,237,.14) 1px,transparent 1px)!important;background-size:32px 32px!important;opacity:.9!important}
+.cta-section .section-tag{background:rgba(124,58,237,.2)!important;border-color:rgba(124,58,237,.35)!important;color:#C4B5FD!important}
+.cta-section h2{color:#F8FAFF!important}
+.cta-section .meme-aside{background:rgba(255,255,255,.04)!important;border-color:rgba(249,115,22,.2)!important;color:rgba(248,250,255,.5)!important}
+.cta-section .btn-secondary{border-color:rgba(248,250,255,.18)!important;color:#F8FAFF!important}
+.cta-section .btn-secondary:hover{border-color:rgba(124,58,237,.5)!important;background:rgba(124,58,237,.1)!important}
+
+/* 6. Hero H1 — Syne display typography */
+.hero-h1{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(3.5rem,9vw,7.5rem)!important;font-weight:700!important;line-height:.95!important;letter-spacing:-.02em!important;margin-bottom:1.75rem!important}
+.hero-h1>span:last-child{display:inline-block!important;letter-spacing:-.015em!important;line-height:1.3!important;margin-top:.25em!important}
+
+/* 7. Section background rhythm */
+.hero-section{background:#FFFFFF!important}
+.ticker-wrap{background:linear-gradient(90deg,#EEF0FF,#F5F0FF,#EEF0FF)!important;border-top-color:rgba(79,70,229,.1)!important;border-bottom-color:rgba(79,70,229,.1)!important}
+#about{background:#F7F5FF!important}
+#services{background:#FFFFFF!important}
+#work{background:#FFFFFF!important}
+
+/* ── UI DESIGNER: VIBRANT OVERHAUL ── */
+:root{--pink:#EC4899;--emerald:#10B981;--amber:#F59E0B}
+.gradient-text{background:linear-gradient(135deg,#4338CA 0%,#7C3AED 40%,#0891B2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.gradient-text-warm{background:linear-gradient(135deg,#D97706 0%,#EA580C 45%,#DC2626 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.section-tag{background:linear-gradient(135deg,#4F46E5,#6D28D9)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 2px 12px rgba(79,70,229,.35)!important}
+.section-tag.orange{background:linear-gradient(135deg,#F97316,#DC2626)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 2px 12px rgba(249,115,22,.35)!important}
+.section-tag.violet{background:linear-gradient(135deg,#7C3AED,#EC4899)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 2px 12px rgba(124,58,237,.35)!important}
+.section-tag.green{background:linear-gradient(135deg,#059669,#0891B2)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 2px 12px rgba(5,150,105,.35)!important}
+.btn-primary{background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 60%,#6D28D9 100%)!important;box-shadow:0 4px 18px rgba(79,70,229,.35)!important}
+.btn-primary:hover{box-shadow:0 0 32px rgba(124,58,237,.6),0 8px 24px rgba(79,70,229,.4)!important}
+.btn-nav{background:linear-gradient(135deg,#4F46E5,#7C3AED)!important;box-shadow:0 2px 12px rgba(79,70,229,.3)!important}
+.btn-nav:hover{box-shadow:0 0 20px rgba(124,58,237,.55),0 4px 16px rgba(0,0,0,.2)!important}
+.btn-outline-orange{border-color:rgba(249,115,22,.6)!important;color:#C2410C!important;background:rgba(249,115,22,.06)!important}
+.btn-outline-orange:hover{background:rgba(249,115,22,.12)!important;border-color:#F97316!important;box-shadow:0 0 16px rgba(249,115,22,.3)!important}
+#sp{background:linear-gradient(90deg,#4F46E5,#7C3AED,#EC4899,#0891B2)!important;box-shadow:0 0 12px rgba(124,58,237,.7)!important}
+.ticker-wrap{background:linear-gradient(90deg,#3730A3,#4C1D95,#3730A3)!important;border-top-color:transparent!important;border-bottom-color:transparent!important;padding:16px 0!important}
+.ticker-item{color:rgba(255,255,255,.75)!important}
+.ticker-item span{color:#67E8F9!important;text-shadow:0 0 10px rgba(103,232,249,.65)!important}
+.hero-section{background:#07091A!important}
+.hero-bg{background:radial-gradient(ellipse 55% 50% at 5% 20%,rgba(79,70,229,.45) 0%,transparent 65%),radial-gradient(ellipse 40% 45% at 90% 15%,rgba(124,58,237,.35) 0%,transparent 60%),radial-gradient(ellipse 35% 40% at 55% 80%,rgba(8,145,178,.28) 0%,transparent 55%),radial-gradient(ellipse 30% 35% at 75% 60%,rgba(249,115,22,.18) 0%,transparent 50%),#07091A!important}
+.hero-sub{color:rgba(248,250,255,.65)!important}
+.hero-eyebrow span{color:rgba(248,250,255,.5)!important}
+.hi-ai-card{background:rgba(255,255,255,.06)!important;border-color:rgba(124,58,237,.4)!important;box-shadow:0 0 0 1px rgba(124,58,237,.15),0 24px 64px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+.eq-op{color:rgba(248,250,255,.4)!important}
+.eq-result{color:rgba(248,250,255,.9)!important}
+.ftag{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.15)!important;color:rgba(248,250,255,.75)!important;backdrop-filter:blur(8px)!important}
+.hero-meme{background:rgba(249,115,22,.1)!important;border-color:rgba(249,115,22,.4)!important;color:rgba(248,250,255,.65)!important}
+.hero-meme .source{color:rgba(248,250,255,.35)!important}
+#about{background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(249,115,22,.13) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 0% 100%,rgba(236,72,153,.09) 0%,transparent 60%),#FFF7ED!important}
+.venn-center-text .wonder{background:linear-gradient(135deg,#F97316,#EC4899)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 4px 16px rgba(249,115,22,.3)!important}
+.mini-stat .val{background:linear-gradient(135deg,#F97316,#DC2626)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#about .meme-aside{background:rgba(249,115,22,.07)!important;border-color:rgba(249,115,22,.25)!important;color:rgba(15,23,42,.6)!important}
+#services{background:radial-gradient(ellipse 60% 55% at 0% 50%,rgba(67,56,202,.14) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 100% 20%,rgba(124,58,237,.11) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 60% 90%,rgba(8,145,178,.09) 0%,transparent 50%),#EEF2FF!important}
+.svc-card{background:#fff!important;border-left-width:4px!important;border-left-style:solid!important;box-shadow:0 2px 16px rgba(79,70,229,.06)!important}
+.svc-card:hover{background:#FAFBFF!important;box-shadow:0 16px 48px rgba(79,70,229,.12),0 2px 8px rgba(0,0,0,.04)!important}
+.svc-card::after{opacity:1!important;height:3px!important}
+#services .meme-aside{background:rgba(79,70,229,.06)!important;border-color:rgba(79,70,229,.2)!important;color:rgba(15,23,42,.55)!important}
+section:has(.stat-card){background:radial-gradient(ellipse 55% 60% at 100% 0%,rgba(8,145,178,.15) 0%,transparent 55%),radial-gradient(ellipse 45% 50% at 0% 100%,rgba(79,70,229,.1) 0%,transparent 55%),#F0F9FF!important}
+.stat-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 4px 20px rgba(0,0,0,.06)!important}
+.stat-card::before{height:4px!important;opacity:1!important}
+.stat-num{background:linear-gradient(135deg,#4F46E5,#7C3AED 50%,#0891B2)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.step-num{background:linear-gradient(135deg,#4F46E5,#7C3AED)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 4px 16px rgba(79,70,229,.3)!important}
+section:has(.edge-card){background:radial-gradient(ellipse 50% 55% at 100% 50%,rgba(124,58,237,.13) 0%,transparent 55%),radial-gradient(ellipse 40% 45% at 0% 20%,rgba(16,185,129,.09) 0%,transparent 55%),#F5F3FF!important}
+.edge-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 16px rgba(124,58,237,.06)!important}
+.edge-card::before{height:4px!important;opacity:1!important}
+.edge-card:hover{background:#FAFAFF!important;border-color:rgba(124,58,237,.2)!important;box-shadow:0 20px 48px rgba(124,58,237,.12)!important;transform:translateY(-4px)!important;transition:all .3s ease!important}
+section:has(.industry-card){background:radial-gradient(ellipse 55% 55% at 0% 0%,rgba(245,158,11,.11) 0%,transparent 55%),radial-gradient(ellipse 40% 50% at 100% 100%,rgba(249,115,22,.09) 0%,transparent 55%),#FFFBEB!important}
+.industry-card{background:#fff!important;border-color:rgba(15,23,42,.07)!important;box-shadow:0 2px 10px rgba(0,0,0,.04)!important}
+.industry-card:hover{background:rgba(245,158,11,.06)!important;border-color:rgba(245,158,11,.35)!important;box-shadow:0 8px 28px rgba(245,158,11,.1)!important}
+#work{background:radial-gradient(ellipse 60% 55% at 10% 20%,rgba(79,70,229,.2) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 90% 80%,rgba(236,72,153,.15) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 55% 55%,rgba(124,58,237,.1) 0%,transparent 50%),#0F0B2A!important}
+#work .section-header h2{color:#fff!important}
+#work .section-header p{color:rgba(248,250,255,.5)!important}
+.testi-card{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.09)!important;box-shadow:0 4px 24px rgba(0,0,0,.25)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.testi-card:hover{background:rgba(255,255,255,.08)!important;border-color:rgba(124,58,237,.45)!important;box-shadow:0 20px 50px rgba(124,58,237,.22),0 0 0 1px rgba(124,58,237,.1)!important}
+.testi-quote{color:#7C3AED!important;text-shadow:0 0 20px rgba(124,58,237,.5)!important}
+.testi-text{color:rgba(248,250,255,.78)!important}
+.testi-name{color:#fff!important}
+.testi-role{color:rgba(248,250,255,.45)!important}
+.testi-author{border-top-color:rgba(255,255,255,.08)!important}
+.testi-card:nth-child(2){border-color:rgba(124,58,237,.5)!important;box-shadow:0 0 40px rgba(124,58,237,.22),0 8px 32px rgba(0,0,0,.3)!important}
+footer{background:#050714!important;border-top:1px solid rgba(79,70,229,.2)!important;position:relative!important}
+footer::before{content:''!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse 40% 50% at 0% 0%,rgba(79,70,229,.12) 0%,transparent 55%),radial-gradient(ellipse 35% 40% at 100% 100%,rgba(124,58,237,.09) 0%,transparent 55%)!important;pointer-events:none!important;z-index:0!important}
+footer .section-wrap{position:relative!important;z-index:1!important}
+.footer-label{color:rgba(255,255,255,.4)!important}
+.footer-link{color:rgba(255,255,255,.45)!important}
+.footer-link:hover{color:#A5B4FC!important}
+.footer-social{border-color:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.4)!important}
+.footer-social:hover{border-color:rgba(129,140,248,.5)!important;color:#A5B4FC!important;background:rgba(79,70,229,.12)!important}
+footer .nav-logo-text .hi{background:linear-gradient(135deg,#818CF8,#A78BFA)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+footer .nav-logo-text .centrik{color:rgba(255,255,255,.4)!important}
+
+/* ── MOBILE OVERRIDES (must be last to win over !important above) ── */
+/* ── CONTRAST & READABILITY FIXES ── */
+
+/* Hero: light lavender bg — override agent light-text rules back to dark */
+.hero-sub{color:rgba(15,23,42,.65)!important}
+.hero-eyebrow span{color:rgba(15,23,42,.5)!important}
+.hero-meme{background:rgba(249,115,22,.07)!important;border-color:rgba(249,115,22,.25)!important;color:rgba(15,23,42,.6)!important}
+.hero-meme .source{color:rgba(15,23,42,.35)!important}
+.hero-section .btn-secondary{color:#0F172A!important;border-color:rgba(15,23,42,.18)!important}
+.hero-section .btn-secondary:hover{border-color:rgba(15,23,42,.4)!important;background:rgba(15,23,42,.05)!important}
+
+/* Footer: boost opacity for legibility on very dark #050714 bg */
+.footer-label{color:rgba(255,255,255,.72)!important}
+.footer-link{color:rgba(255,255,255,.68)!important}
+footer .nav-logo-text .centrik{color:rgba(255,255,255,.62)!important}
+
+/* ── QUICK WINS CSS ── */
+/* Industry filter buttons */
+.ind-filter-btn{background:rgba(15,23,42,.05);border:1.5px solid rgba(15,23,42,.1);border-radius:9999px;padding:8px 20px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s ease;color:#0F172A}
+.ind-filter-btn.active,.ind-filter-btn:hover{background:linear-gradient(135deg,#4F46E5,#7C3AED);border-color:transparent;color:#fff}
+.industry-card{transition:all .25s ease,opacity .3s ease,transform .3s ease!important}
+.industry-card.dimmed{opacity:.28!important;transform:scale(.96)!important;pointer-events:none!important}
+/* Testimonial reactions */
+.testi-reactions{display:flex;gap:.5rem;margin-top:1rem;padding-top:.875rem;border-top:1px solid rgba(15,23,42,.06)}
+.react-btn{background:rgba(15,23,42,.04);border:1px solid rgba(15,23,42,.08);border-radius:9999px;padding:5px 12px;font-size:.82rem;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:5px;color:#0F172A;font-family:inherit}
+.react-btn:hover{background:rgba(79,70,229,.08);border-color:rgba(79,70,229,.25);transform:scale(1.07)}
+.react-btn.reacted{background:rgba(79,70,229,.12)!important;border-color:rgba(79,70,229,.35)!important;transform:scale(1.05)}
+.react-count{font-size:.78rem;font-weight:700;color:#4F46E5;font-family:'JetBrains Mono',monospace}
+/* Venn pull-apart */
+.venn-container{cursor:pointer}
+.venn-circle.hi,.venn-circle.ai{transition:transform .5s cubic-bezier(.22,1,.36,1)!important}
+.venn-container:hover .venn-circle.hi{transform:translateX(-18px) !important}
+.venn-container:hover .venn-circle.ai{transform:translateX(18px) !important}
+.venn-tip{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.7rem;color:rgba(15,23,42,.45);font-family:'JetBrains Mono',monospace;opacity:0;transition:opacity .4s .1s;pointer-events:none}
+.venn-container:hover .venn-tip{opacity:1}
+/* CTA brand slot */
+#brand-name-slot{display:inline;min-width:3ch;background:linear-gradient(135deg,rgba(79,70,229,.1),rgba(124,58,237,.06));border-bottom:3px solid #7C3AED;border-radius:4px 4px 0 0;padding:0 6px;color:#4F46E5;outline:none;cursor:text;transition:background .2s;caret-color:#7C3AED}
+#brand-name-slot:focus{background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(124,58,237,.1))!important}
+#brand-name-slot:empty::before{content:attr(data-placeholder);opacity:.5}
+/* Konami hidden card */
+#konami-card{opacity:0;transform:scale(.85);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)!important}
+#konami-card.unlocked{opacity:1!important;transform:scale(1)!important}
+@media(max-width:768px){
+  .hero-h1{font-size:clamp(2.2rem,10vw,3rem)!important;line-height:.97!important;letter-spacing:-.03em!important}
+  .hero-content{padding:2.5rem 1.25rem 3rem!important}
+  .hero-visual{display:none!important}
+  .section-header h2{font-size:clamp(1.6rem,6.5vw,2.2rem)!important}
+  section[id]{padding:3.5rem 0!important}
+  .section-wrap{padding:0 1.25rem!important}
+  .footer-grid{grid-template-columns:1fr!important;gap:1.75rem!important}
+  .ticker-item{font-size:.68rem!important;padding:0 1.25rem!important}
+  .btn-primary,.btn-secondary{padding:12px 20px!important;font-size:.88rem!important}
+  .hero-sub{font-size:.95rem!important}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:clamp(2rem,9.5vw,2.5rem)!important}
+}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HIcentrik" />
+    <meta property="og:title" content="AI Marketing Agency | HIcentrik — Human Intelligence + AI Power" />
+    <meta property="og:description" content="HIcentrik is an AI marketing agency fusing human creativity with AI. Brand strategy, content &amp; growth campaigns engineered to make your brand dominate." />
+    <meta property="og:url" content="https://hicentrik.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hicentrik" />
+    <meta name="twitter:title" content="AI Marketing Agency | HIcentrik — Human Intelligence + AI Power" />
+    <meta name="twitter:description" content="HIcentrik is an AI marketing agency fusing human creativity with AI. Brand strategy, content &amp; growth campaigns that make brands dominate." />
+    <link rel="canonical" href="https://hicentrik.com/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  "@id": "https://hicentrik.com/#organization",
+  "name": "HIcentrik",
+  "alternateName": "HI + AI",
+  "description": "AI marketing agency fusing Human Intelligence with Artificial Intelligence for brand strategy, content marketing, social media growth, and AI-powered campaigns.",
+  "url": "https://hicentrik.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://hicentrik.com/og-image.png",
+    "width": 1200,
+    "height": 630
+  },
+  "email": "hello@hicentrik.com",
+  "sameAs": [
+    "https://instagram.com/hicentrik"
+  ],
+  "knowsAbout": [
+    "AI Marketing",
+    "Brand Strategy",
+    "Content Marketing",
+    "Social Media Growth",
+    "Growth Hacking",
+    "SEO & Discoverability",
+    "AI Branding",
+    "Artificial Intelligence in Marketing"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "AI Marketing Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-Powered Branding", "url": "https://hicentrik.com/ai-branding" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Content Strategy & Creation", "url": "https://hicentrik.com/content-strategy" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social Media Growth", "url": "https://hicentrik.com/social-media-growth" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Growth Hacking", "url": "https://hicentrik.com/growth-hacking" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO & Discoverability", "url": "https://hicentrik.com/seo-discoverability" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Generative AI Solutions", "url": "https://hicentrik.com/generative-ai" } }
+    ]
+  },
+  "foundingDate": "2020",
+  "numberOfEmployees": { "@type": "QuantitativeValue", "value": "10-50" }
+}
+</script>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="sp"></div>
+
+<!-- ══════════════════════════════════════════
+     MEGAMENU NAVBAR
+══════════════════════════════════════════ -->
+<script src="nav.js"></script>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero-section" id="home">
+  <div class="hero-bg"></div>
+  <div class="particle-field" aria-hidden="true">
+    <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+    <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+    <div class="p"></div><div class="p"></div>
+  </div>
+  <!-- Orbs -->
+  <div class="orb" style="width:500px;height:500px;background:radial-gradient(circle,rgba(37,99,235,.15) 0%,transparent 70%);top:-100px;left:-80px" aria-hidden="true"></div>
+  <div class="orb" style="width:350px;height:350px;background:radial-gradient(circle,rgba(124,58,237,.12) 0%,transparent 70%);bottom:0;right:-60px;animation:breathe 10s ease-in-out infinite" aria-hidden="true"></div>
+
+  <!-- Full-bleed video — edge to edge, custom controls only -->
+  <div id="hero-video-container" style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;background:#000">
+    <iframe id="hero-yt" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block;pointer-events:none" src="https://www.youtube-nocookie.com/embed/8oON21G1Bqg?autoplay=1&mute=1&loop=1&playlist=8oON21G1Bqg&controls=0&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&enablejsapi=1" title="HIcentrik — Our Work" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <!-- Custom hover overlay — only shows pause/play on hover -->
+    <div id="hero-vid-overlay" style="position:absolute;inset:0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease">
+      <div id="hero-vid-btn" style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease">
+        <svg id="hero-pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="hero-play-icon" width="22" height="22" viewBox="0 0 24 24" fill="white" style="display:none;margin-left:3px"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+
+    <div class="hero-grid">
+      <!-- Left copy -->
+      <div>
+        <div class="hero-eyebrow">
+          <div class="live-dot"></div>
+          <span style="font-size:.78rem;color:rgba(15,23,42,.5);font-family:'JetBrains Mono',monospace;letter-spacing:.08em">HUMAN INTELLIGENCE + AI — ACTIVE</span>
+        </div>
+
+        <h1 class="hero-h1">
+          <span style="display:block;font-size:.32em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(15,23,42,.38);-webkit-text-fill-color:rgba(15,23,42,.38);margin-bottom:.4em">AI Marketing Agency</span>
+          <span class="gradient-text">Make</span><br>
+          <span style="color:#0F172A">Wonders</span><br>
+          <span style="color:rgba(15,23,42,.45);font-size:.55em;font-weight:500;letter-spacing:-.01em">for your brand.</span>
+        </h1>
+
+        <!-- Meme touch #1 — global, HI+AI related -->
+        <div class="hero-meme">
+          <span class="emoji">🧠</span>
+          <span>"One does not simply grow a brand without Human Intelligence."</span>
+          <span class="source">— Boromir, probably</span>
+        </div>
+
+        <p class="hero-sub">We're an <strong style="color:#0F172A">AI marketing agency</strong> that combines <strong style="color:#0F172A">Human Intelligence</strong> with <strong style="color:#7C3AED">Artificial Intelligence</strong> to build brands that don't just compete — they dominate.</p>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+          <a href="#contact" class="btn-primary" style="font-size:1rem">Let's Make Wonders ✦</a>
+          <a href="#services" class="btn-secondary">See Our Services</a>
+        </div>
+
+        <div style="display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap">
+          <div><div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#4F46E5,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">150+</div><div style="font-size:.8rem;color:rgba(15,23,42,.55)">Brands Elevated</div></div>
+          <div><div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#D97706,#EA580C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">3.2×</div><div style="font-size:.8rem;color:rgba(15,23,42,.55)">Avg. Growth</div></div>
+          <div><div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#059669,#0891B2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">98%</div><div style="font-size:.8rem;color:rgba(15,23,42,.55)">Retention</div></div>
+        </div>
+
+      </div>
+
+      <!-- Right visual — HI+AI equation card + Brand Health Score -->
+      <div class="hero-visual">
+        <div class="floating-tags">
+          <div class="ftag">🧠 Human Strategy</div>
+          <div class="ftag">⚡ AI Execution</div>
+          <div class="ftag">📈 Real Growth</div>
+          <div class="ftag">🎯 Precision Targeting</div>
+        </div>
+        <div class="hi-ai-card">
+          <div class="hi-ai-equation">
+            <div class="eq-box hi-box">
+              <div class="label">HI</div>
+              <div class="sublabel">Human</div>
+            </div>
+            <div class="eq-op">+</div>
+            <div class="eq-box ai-box">
+              <div class="label">AI</div>
+              <div class="sublabel">Machine</div>
+            </div>
+          </div>
+          <div style="width:100%;height:1px;background:var(--border);margin-bottom:1rem"></div>
+          <div class="eq-result">= <span>Wonders for Your Brand ✦</span></div>
+          <div style="margin-top:1.25rem;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap">
+            <span style="background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);border-radius:9999px;padding:3px 10px;font-size:.7rem;color:#EA580C;font-family:'JetBrains Mono',monospace">Empathy</span>
+            <span style="background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);border-radius:9999px;padding:3px 10px;font-size:.7rem;color:#4F46E5;font-family:'JetBrains Mono',monospace">Speed</span>
+            <span style="background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:3px 10px;font-size:.7rem;color:#7C3AED;font-family:'JetBrains Mono',monospace">Creativity</span>
+            <span style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:9999px;padding:3px 10px;font-size:.7rem;color:#059669;font-family:'JetBrains Mono',monospace">Scale</span>
+          </div>
+          <!-- Pulse rings -->
+          <div style="position:absolute;inset:-20px;border-radius:30px;border:1px solid rgba(37,99,235,.15);animation:pulse-ring 3s ease-out infinite;pointer-events:none"></div>
+          <div style="position:absolute;inset:-40px;border-radius:35px;border:1px solid rgba(124,58,237,.08);animation:pulse-ring 3s ease-out infinite .8s;pointer-events:none"></div>
+        </div>
+
+        <!-- BRAND SCORE QUIZ — below HI+AI card -->
+        <div id="brand-score-wrap" style="margin-top:1.5rem">
+          <div style="background:#fff;border:1px solid rgba(79,70,229,.14);border-radius:20px;padding:1.4rem 1.6rem;box-shadow:0 8px 40px rgba(79,70,229,.1),0 2px 12px rgba(0,0,0,.06)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+              <div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;color:#0F172A;margin-bottom:3px">⚡ Brand Health Score</div>
+                <div style="font-size:.75rem;color:rgba(15,23,42,.42);font-family:'JetBrains Mono',monospace">Takes 30 seconds · Free · Instant</div>
+              </div>
+              <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:0 4px 14px rgba(79,70,229,.35)">⚡</div>
+            </div>
+            <div id="bsq-closed">
+              <div style="height:6px;background:rgba(15,23,42,.06);border-radius:9999px;margin-bottom:1rem;overflow:hidden">
+                <div id="bsq-preview-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#4F46E5,#7C3AED);border-radius:9999px;transition:width 1.4s cubic-bezier(.22,1,.36,1)"></div>
+              </div>
+              <button id="brand-score-pill" style="width:100%;padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;letter-spacing:-.01em">Score My Brand Free →</button>
+            </div>
+            <div id="brand-score-quiz" style="display:none">
+              <div id="bsq-body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div style="position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:breathe 2.5s ease-in-out infinite" aria-hidden="true">
+    <span style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(15,23,42,.25);font-family:'JetBrains Mono',monospace">scroll</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(15,23,42,.25)" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item"><span>✦</span> Human Intelligence</span>
+    <span class="ticker-item"><span>✦</span> AI-Powered Growth</span>
+    <span class="ticker-item"><span>✦</span> Brand Strategy</span>
+    <span class="ticker-item"><span>✦</span> Content at Scale</span>
+    <span class="ticker-item"><span>✦</span> Social Domination</span>
+    <span class="ticker-item"><span>✦</span> Predictive Analytics</span>
+    <span class="ticker-item"><span>✦</span> Real Results</span>
+    <span class="ticker-item"><span>✦</span> Generative AI</span>
+    <span class="ticker-item"><span>✦</span> Human Intelligence</span>
+    <span class="ticker-item"><span>✦</span> AI-Powered Growth</span>
+    <span class="ticker-item"><span>✦</span> Brand Strategy</span>
+    <span class="ticker-item"><span>✦</span> Content at Scale</span>
+    <span class="ticker-item"><span>✦</span> Social Domination</span>
+    <span class="ticker-item"><span>✦</span> Predictive Analytics</span>
+    <span class="ticker-item"><span>✦</span> Real Results</span>
+    <span class="ticker-item"><span>✦</span> Generative AI</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABOUT — What is HIcentrik
+══════════════════════════════════════════ -->
+<section id="about" style="padding:7rem 0;background:var(--navy2)">
+  <div class="section-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center">
+      <!-- Left -->
+      <div class="sa from-left">
+        <div class="section-tag orange">🧠 Our Story</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.5rem">Where <span class="gradient-text-warm">Human Intelligence</span> leads, AI accelerates.</h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:1.02rem">HIcentrik was born from one radical belief: AI tools are only as powerful as the human minds that wield them. We refused to choose sides.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:1.02rem">Every campaign starts with deep human thinking — empathy, cultural nuance, creative instinct. Then we supercharge execution with the most capable AI tools available. The result? Marketing that <em style="color:var(--white)">feels</em> human, <em style="color:var(--white)">scales</em> like technology.</p>
+        <!-- Meme touch #2 -->
+        <div class="meme-aside">
+          <span>🤖</span>
+          <span>"I'll be back — with a 47-page brand strategy." <span class="ref">— AI, supervised by HI</span></span>
+        </div>
+        <div style="display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap">
+          <div class="mini-stat"><div class="val">150+</div><div class="key">Brands</div></div>
+          <div class="mini-stat"><div class="val">47M+</div><div class="key">Impressions</div></div>
+          <div class="mini-stat"><div class="val">3.2×</div><div class="key">Avg. Growth</div></div>
+        </div>
+      </div>
+      <!-- Right visual -->
+      <div class="sa from-right">
+        <div class="about-visual">
+          <div class="venn-container">
+            <div class="venn-circle hi"><span class="venn-label hi">HI</span></div>
+            <div class="venn-center-text"><span class="wonder">✦ Wonders</span></div>
+            <div class="venn-circle ai"><span class="venn-label ai">AI</span></div>
+            <div class="venn-tip">← This is where your brand lives →</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.5rem;text-align:center">
+            <div style="padding:.75rem;background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.12);border-radius:10px">
+              <div style="font-size:1.1rem;margin-bottom:3px">🤝</div>
+              <div style="font-size:.75rem;color:rgba(15,23,42,.5)">Empathy</div>
+            </div>
+            <div style="padding:.75rem;background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.12);border-radius:10px">
+              <div style="font-size:1.1rem;margin-bottom:3px">⚡</div>
+              <div style="font-size:.75rem;color:rgba(15,23,42,.5)">Speed</div>
+            </div>
+            <div style="padding:.75rem;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.12);border-radius:10px">
+              <div style="font-size:1.1rem;margin-bottom:3px">🎯</div>
+              <div style="font-size:.75rem;color:rgba(15,23,42,.5)">Precision</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brand-roast" style="padding:5rem 0;background:linear-gradient(135deg,#1a0a00 0%,#2d0f00 40%,#1a0a00 100%);position:relative;overflow:hidden">
+  <!-- Fire orbs -->
+  <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.25) 0%,transparent 65%);top:-150px;left:-100px;pointer-events:none"></div>
+  <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.2) 0%,transparent 65%);bottom:-100px;right:-80px;pointer-events:none"></div>
+  <div class="section-wrap" style="position:relative;z-index:2">
+    <div style="text-align:center;margin-bottom:2.5rem" class="sa">
+      <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:9999px;padding:5px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FCA5A5;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem">🔥 Brand Roast</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#FFF7F0;margin-bottom:.75rem">Think your brand's doing well?<br><span style="background:linear-gradient(135deg,#EF4444,#F97316);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Let's find out. 🔥</span></h2>
+      <p style="color:rgba(255,200,150,.6);font-size:1rem;max-width:460px;margin:0 auto">Drop your brand name for a brutally honest, AI-powered reality check. No fluff. Just the truth — and how we'd fix it.</p>
+    </div>
+    <div class="sa" style="max-width:600px;margin:0 auto">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(239,68,68,.2);border-radius:24px;padding:2rem;backdrop-filter:blur(12px)">
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+          <input id="roast-input" type="text" placeholder="Enter your brand name..." maxlength="40" style="flex:1;min-width:160px;padding:13px 18px;border-radius:14px;border:1.5px solid rgba(239,68,68,.3);background:rgba(255,255,255,.07);font-family:inherit;font-size:.9rem;color:#fff;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='rgba(249,115,22,.7)'" onblur="this.style.borderColor='rgba(239,68,68,.3)'"/>
+          <button id="roast-btn" style="padding:13px 28px;border-radius:14px;border:none;background:linear-gradient(135deg,#EF4444,#F97316);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 4px 20px rgba(239,68,68,.4);transition:all .2s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(239,68,68,.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(239,68,68,.4)'">Roast My Brand 🔥</button>
+        </div>
+        <div id="roast-result" style="display:none;margin-top:1.5rem;padding:1.25rem 1.5rem;border-radius:16px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25)">
+          <div id="roast-text" style="font-size:.95rem;color:rgba(255,240,230,.9);line-height:1.7;margin-bottom:1rem"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+            <div style="font-size:.82rem;color:rgba(255,200,150,.6);font-style:italic">We can fix this. That's literally our job.</div>
+            <a href="#contact" style="display:inline-flex;align-items:center;gap:5px;padding:8px 18px;border-radius:9999px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;transition:all .2s">Get a Real Audit →</a>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1.25rem;font-size:.75rem;color:rgba(255,200,150,.35);font-family:'JetBrains Mono',monospace">Results are AI-generated for fun · Not a replacement for actual strategy 😄</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3 — Core Services (OrangeMantra-inspired)
+══════════════════════════════════════════ -->
+<section id="services" style="padding:7rem 0;background:var(--navy)">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag">⚡ What We Do</div>
+      <h2>The HI+AI Stack That<br><span class="gradient-text">Moves Brands</span></h2>
+      <p>Choose your weapon. We've got the full arsenal — each service supercharged by AI, guided by humans who've been in the trenches.</p>
+      <!-- Meme touch #3 -->
+      <div class="meme-aside" style="margin:1rem auto 0;justify-content:center">
+        <span>🕹️</span><span>"Choose your fighter." <span class="ref">— Street Fighter, but make it marketing</span></span>
+      </div>
+    </div>
+
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem">
+      <!-- Card 1 -->
+      <div class="svc-card sa" data-delay="1" style="--card-accent:linear-gradient(90deg,#F97316,#FBBF24)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">🎨</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.6rem">AI-Powered Branding</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Identity systems, visual language, and brand strategy — generated, tested, and refined at a scale no human studio alone can match.</p>
+        <a href="ai-branding.html" style="display:inline-flex;align-items:center;gap:5px;color:#4F46E5;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s" onmouseover="this.style.gap='10px'" onmouseout="this.style.gap='5px'">Explore <span>→</span></a>
+      </div>
+      <!-- Card 2 -->
+      <div class="svc-card sa" data-delay="2" style="--card-accent:linear-gradient(90deg,#2563EB,#06B6D4)">
+        <div class="svc-icon" style="background:rgba(37,99,235,.1)">✍️</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.6rem">Content Strategy & Creation</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Strategic storytelling at scale. Humans define the narrative; AI produces, optimises, and distributes across every channel, every day.</p>
+        <a href="content-strategy.html" style="display:inline-flex;align-items:center;gap:5px;color:#4F46E5;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s" onmouseover="this.style.gap='10px'" onmouseout="this.style.gap='5px'">Explore <span>→</span></a>
+      </div>
+      <!-- Card 3 -->
+      <div class="svc-card sa" data-delay="3" style="--card-accent:linear-gradient(90deg,#7C3AED,#A78BFA)">
+        <div class="svc-icon" style="background:rgba(124,58,237,.1)">📱</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.6rem">Social Media Growth</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Trend-aware, community-driven social management. AI tracks the algorithm in real time; our team creates the posts that stop the scroll.</p>
+        <a href="social-media-growth.html" style="display:inline-flex;align-items:center;gap:5px;color:#4F46E5;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s" onmouseover="this.style.gap='10px'" onmouseout="this.style.gap='5px'">Explore <span>→</span></a>
+      </div>
+      <!-- Card 4 -->
+      <div class="svc-card sa" data-delay="1" style="--card-accent:linear-gradient(90deg,#10B981,#06B6D4)">
+        <div class="svc-icon" style="background:rgba(16,185,129,.1)">🚀</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.6rem">Growth Hacking</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Full-funnel growth experiments with predictive AI. We find your highest-leverage levers and pull them — fast, repeatably, at scale.</p>
+        <a href="growth-hacking.html" style="display:inline-flex;align-items:center;gap:5px;color:#4F46E5;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s" onmouseover="this.style.gap='10px'" onmouseout="this.style.gap='5px'">Explore <span>→</span></a>
+      </div>
+      <!-- Card 5 -->
+      <div class="svc-card sa" data-delay="2" style="--card-accent:linear-gradient(90deg,#F97316,#EF4444)">
+        <div class="svc-icon" style="background:rgba(249,115,22,.1)">📊</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.6rem">Analytics & Insights</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Data that tells you what to do next. Not dashboards for dashboards' sake — actionable intelligence that humans and AI act on together.</p>
+        <a href="results.html" style="display:inline-flex;align-items:center;gap:5px;color:#4F46E5;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s" onmouseover="this.style.gap='10px'" onmouseout="this.style.gap='5px'">Explore <span>→</span></a>
+      </div>
+      <!-- Card 6 -->
+      <div class="svc-card sa" data-delay="3" style="--card-accent:linear-gradient(90deg,#06B6D4,#7C3AED)">
+        <div class="svc-icon" style="background:rgba(6,182,212,.1)">🔍</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.6rem">SEO & Discoverability</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">AI-driven keyword clustering, content gap analysis, and technical SEO. Rank higher, reach further, convert better — organically.</p>
+        <a href="seo-discoverability.html" style="display:inline-flex;align-items:center;gap:5px;color:#4F46E5;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:1.25rem;transition:gap .2s" onmouseover="this.style.gap='10px'" onmouseout="this.style.gap='5px'">Explore <span>→</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BRAND ROAST — Engagement Section
+══════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     BRAND ENERGY QUIZ SECTION
+══════════════════════════════════════════ -->
+<section id="brand-energy" style="padding:6rem 0;background:linear-gradient(135deg,#0d0a2e 0%,#130f3d 50%,#0a0d2e 100%);position:relative;overflow:hidden">
+  <!-- Ambient orbs -->
+  <div style="position:absolute;top:-80px;left:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.18) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.15) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="section-wrap">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="section-tag" style="background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.3);color:#A78BFA">🤖 Brand Energy Quiz</div>
+      <h2 style="color:#fff;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,3.5vw,2.7rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:.85rem">Which <span style="background:linear-gradient(135deg,#818CF8,#A78BFA);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">AI Tool</span> Matches<br>Your Brand Energy?</h2>
+      <p style="color:rgba(255,255,255,.5);font-size:1rem;max-width:480px;margin:0 auto">4 quick questions. Instant archetype. Zero fluff.</p>
+    </div>
+
+    <!-- Quiz card — always visible -->
+    <div style="max-width:600px;margin:0 auto">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:2.5rem;backdrop-filter:blur(12px)">
+        <div id="atq-body" style="min-height:120px"></div>
+      </div>
+      <!-- Progress bar -->
+      <div style="height:3px;background:rgba(255,255,255,.08);border-radius:9999px;margin-top:1.5rem;overflow:hidden">
+        <div id="atq-progress" style="height:100%;width:0%;background:linear-gradient(90deg,#4F46E5,#7C3AED);border-radius:9999px;transition:width .4s ease"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SECTION 4 — Digital Domination
+     (inspired by OrangeMantra "Your Digital Dominance")
+══════════════════════════════════════════ -->
+<section style="padding:7rem 0;background:var(--navy2);position:relative;overflow:hidden">
+  <div class="orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.1) 0%,transparent 70%);right:-100px;top:50%;transform:translateY(-50%)" aria-hidden="true"></div>
+  <div class="section-wrap" style="position:relative;z-index:2">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center">
+      <!-- Left -->
+      <div class="sa from-left">
+        <div class="section-tag violet">🏆 Digital Domination</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.5rem">Your Brand's <span class="gradient-text">Digital Domination</span> Starts Here</h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:2rem">We don't just run campaigns. We engineer systematic dominance across every digital touchpoint — search, social, content, paid, and beyond.</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="step" style="position:relative">
+            <div class="step-num">01</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:.3rem">Diagnose & Map</div>
+              <div style="color:var(--muted);font-size:.9rem;line-height:1.6">AI audits your entire digital footprint. Humans interpret what the data means for your specific market.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:.3rem">Strategise & Build</div>
+              <div style="color:var(--muted);font-size:.9rem;line-height:1.6">Our strategists design a domination playbook. AI models test hypotheses before we spend a rupee.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <div style="font-weight:700;margin-bottom:.3rem">Execute & Compound</div>
+              <div style="color:var(--muted);font-size:.9rem;line-height:1.6">Campaigns launch, data flows back, AI optimises overnight. Each cycle gets smarter than the last.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Right metrics -->
+      <div class="sa from-right" style="display:flex;flex-direction:column;gap:1rem">
+        <div id="stat-bet-wrap">
+          <div id="stat-bet-prompt">
+            <span style="font-size:.85rem;font-weight:600;color:#4F46E5">💭 Guess how many brands we've grown — lock in your number first!</span>
+            <div id="stat-bet-row" style="display:flex;gap:.5rem;margin-top:.6rem;align-items:center;flex-wrap:wrap">
+              <input id="stat-bet-input" type="number" min="1" max="9999" placeholder="Your guess..." style="flex:1;min-width:120px;max-width:180px;padding:8px 12px;border-radius:9999px;border:1.5px solid rgba(79,70,229,.3);background:#fff;font-family:inherit;font-size:.85rem;color:#0F172A;outline:none"/>
+              <button id="stat-bet-btn" style="padding:8px 20px;border-radius:9999px;border:none;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.83rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">Lock In</button>
+              <span id="stat-bet-timer" style="font-size:.75rem;color:rgba(15,23,42,.4);font-family:'JetBrains Mono',monospace"></span>
+            </div>
+          </div>
+          <div id="stat-bet-result" style="display:none;padding:.75rem 1rem;border-radius:12px;background:linear-gradient(135deg,rgba(79,70,229,.07),rgba(124,58,237,.05));border:1px solid rgba(79,70,229,.15);font-size:.85rem;color:#0F172A"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="stat-card" style="--gradient:linear-gradient(90deg,#F97316,#FBBF24)">
+          <div class="stat-num" data-target="320" data-suffix="%">320%</div>
+          <div class="stat-label">Avg. Engagement Lift</div>
+          <div class="stat-sub">vs. pre-HIcentrik baseline</div>
+        </div>
+        <div class="stat-card" style="--gradient:linear-gradient(90deg,#2563EB,#06B6D4)">
+          <div class="stat-num" data-target="47" data-suffix="M+">47M+</div>
+          <div class="stat-label">Impressions Generated</div>
+          <div class="stat-sub">across all client brands</div>
+        </div>
+        <div class="stat-card" style="--gradient:linear-gradient(90deg,#7C3AED,#A78BFA)">
+          <div class="stat-num" data-target="150" data-suffix="+">150+</div>
+          <div class="stat-label">Brands Elevated</div>
+          <div class="stat-sub">from D2C to enterprise</div>
+        </div>
+        <div class="stat-card" style="--gradient:linear-gradient(90deg,#10B981,#06B6D4)">
+          <div class="stat-num" data-target="98" data-suffix="%">98%</div>
+          <div class="stat-label">Client Retention</div>
+          <div class="stat-sub">because results speak</div>
+        </div>
+        <!-- Meme touch #4 -->
+        <div style="grid-column:1/-1;background:rgba(79,70,229,.04);border:1px dashed rgba(79,70,229,.15);border-radius:12px;padding:1rem;text-align:center">
+          <span style="font-size:.82rem;color:rgba(15,23,42,.45);font-style:italic">💥 "The numbers don't lie. (Unlike that one intern.)"</span>
+        </div>
+        </div><!-- /stats inner grid -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5 — The Edge We Bring
+     (inspired by OrangeMantra "We Bring Your Business Edge")
+══════════════════════════════════════════ -->
+<section style="padding:7rem 0;background:var(--navy)">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag green">✦ Why HIcentrik</div>
+      <h2>The Edge Only <span class="gradient-text">HI+AI Can Give</span></h2>
+      <p>Other agencies give you one or the other. We're the only team that fuses both — and has the receipts to prove it works.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+      <div class="edge-card sa" data-delay="1" style="--ec-accent:linear-gradient(90deg,#F97316,#FBBF24)">
+        <div style="font-size:2.2rem;margin-bottom:1rem">🧠</div>
+        <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:.75rem">Human-First Thinking</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Strategy, empathy, and creative instinct lead every brief. AI never replaces the human judgment that makes campaigns resonate.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <span style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:9999px;padding:3px 10px;font-size:.72rem;color:#C2410C;font-family:'JetBrains Mono',monospace">Strategy</span>
+          <span style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:9999px;padding:3px 10px;font-size:.72rem;color:#C2410C;font-family:'JetBrains Mono',monospace">Empathy</span>
+        </div>
+      </div>
+      <div class="edge-card sa" data-delay="2" style="--ec-accent:linear-gradient(90deg,#2563EB,#06B6D4)">
+        <div style="font-size:2.2rem;margin-bottom:1rem">⚡</div>
+        <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:.75rem">AI-Powered Execution</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">We run on the cutting edge — GPT, Claude, Midjourney, custom models — so your brand executes faster and smarter than the competition.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <span style="background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);border-radius:9999px;padding:3px 10px;font-size:.72rem;color:#4F46E5;font-family:'JetBrains Mono',monospace">Speed</span>
+          <span style="background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);border-radius:9999px;padding:3px 10px;font-size:.72rem;color:#4F46E5;font-family:'JetBrains Mono',monospace">Precision</span>
+        </div>
+      </div>
+      <div class="edge-card sa" data-delay="3" style="--ec-accent:linear-gradient(90deg,#7C3AED,#A78BFA)">
+        <div style="font-size:2.2rem;margin-bottom:1rem">🎯</div>
+        <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:.75rem">Results That Compound</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7">Each campaign feeds the next. Our flywheel gets faster with every cycle — Month 6 is always dramatically better than Month 1.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:3px 10px;font-size:.72rem;color:#6D28D9;font-family:'JetBrains Mono',monospace">Growth</span>
+          <span style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:9999px;padding:3px 10px;font-size:.72rem;color:#6D28D9;font-family:'JetBrains Mono',monospace">ROI</span>
+        </div>
+      </div>
+      <!-- Full-width meme card -->
+      <div class="sa" style="grid-column:1/-1;background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(124,58,237,.04));border:1px solid rgba(37,99,235,.12);border-radius:16px;padding:2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap" data-delay="4">
+        <div style="font-size:3rem">🤝</div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:700;font-size:1.05rem;margin-bottom:.4rem">Not <em>just</em> AI. Not <em>just</em> human. Both. Always.</div>
+          <div style="color:var(--muted);font-size:.9rem">"With great AI power comes great human responsibility." <span style="color:rgba(15,23,42,.35);font-size:.8rem;font-family:'JetBrains Mono',monospace">— Uncle Ben (updated for 2025)</span></div>
+        </div>
+        <a href="#contact" class="btn-outline-orange">Talk to a human first →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 6 — Industry Excellence
+     (inspired by OrangeMantra "Industry-Specific Excellence")
+══════════════════════════════════════════ -->
+<section style="padding:7rem 0;background:var(--navy2)">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag orange">🌐 Industries</div>
+      <h2>We Speak Your <span class="gradient-text">Industry's Language</span></h2>
+      <p>Cookie-cutter marketing is so 2010. We bring industry-specific knowledge, compliance awareness, and audience understanding — augmented by AI trained on your vertical.</p>
+    </div>
+    <!-- Industry filter -->
+    <div style="display:flex;justify-content:center;gap:.625rem;margin-bottom:2rem;flex-wrap:wrap">
+      <button class="ind-filter-btn active" data-filter="all">All</button>
+      <button class="ind-filter-btn" data-filter="b2c">🛍️ B2C Brand</button>
+      <button class="ind-filter-btn" data-filter="service">🏢 Service Business</button>
+      <button class="ind-filter-btn" data-filter="startup">🚀 Startup</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem" id="industry-grid">
+      <a href="retail-d2c.html" class="industry-card sa" data-delay="1" data-tags="b2c,startup"><div class="ic-icon">🛍️</div><div><div class="ic-label">Retail & D2C</div><div class="ic-count">28 brands</div></div></a>
+      <a href="saas-tech.html" class="industry-card sa" data-delay="1" data-tags="startup,service"><div class="ic-icon">💻</div><div><div class="ic-label">SaaS & Tech</div><div class="ic-count">35 brands</div></div></a>
+      <a href="healthcare.html" class="industry-card sa" data-delay="2" data-tags="service"><div class="ic-icon">🏥</div><div><div class="ic-label">Healthcare</div><div class="ic-count">14 brands</div></div></a>
+      <a href="finance-bfsi.html" class="industry-card sa" data-delay="2" data-tags="service"><div class="ic-icon">🏦</div><div><div class="ic-label">Finance & BFSI</div><div class="ic-count">19 brands</div></div></a>
+      <a href="real-estate.html" class="industry-card sa" data-delay="3" data-tags="b2c,service"><div class="ic-icon">🏠</div><div><div class="ic-label">Real Estate</div><div class="ic-count">22 brands</div></div></a>
+      <a href="edtech-education.html" class="industry-card sa" data-delay="3" data-tags="b2c,startup"><div class="ic-icon">🎓</div><div><div class="ic-label">EdTech</div><div class="ic-count">17 brands</div></div></a>
+      <a href="food-hospitality.html" class="industry-card sa" data-delay="4" data-tags="b2c,service"><div class="ic-icon">🍽️</div><div><div class="ic-label">Food & Hospitality</div><div class="ic-count">11 brands</div></div></a>
+      <a href="startups-scaleups.html" class="industry-card sa" data-delay="4" data-tags="startup"><div class="ic-icon">⚡</div><div><div class="ic-label">Startups</div><div class="ic-count">40+ brands</div></div></a>
+      <!-- Konami unlock: hidden 9th card -->
+      <a href="#" class="industry-card" id="konami-card" data-tags="all" style="display:none;background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(79,70,229,.04))!important;border-color:rgba(124,58,237,.3)!important"><div class="ic-icon">🌌</div><div><div class="ic-label" style="color:#7C3AED">Interdimensional Brands</div><div class="ic-count" style="color:rgba(124,58,237,.5)">∞ timelines</div></div><div style="margin-left:auto;font-size:.62rem;color:rgba(124,58,237,.6);font-family:'JetBrains Mono',monospace;align-self:center">CLASSIFIED</div></a>
+    </div>
+    <!-- Meme touch #5 -->
+    <div style="text-align:center;margin-top:2.5rem">
+      <div class="meme-aside" style="display:inline-flex">
+        <span>🌍</span>
+        <span>"We don't just get your industry. We *are* your industry's biggest fan." <span class="ref">— Ted Lasso energy, but make it data-driven</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section id="work" style="padding:7rem 0;background:var(--navy)">
+  <div class="section-wrap">
+    <div class="section-header sa">
+      <div class="section-tag violet">💬 Testimonials</div>
+      <h2>Real Humans. <span class="gradient-text">Real Results.</span></h2>
+      <p style="font-style:italic;color:rgba(15,23,42,.4);font-size:.85rem;margin-top:.5rem">(Not AI-generated. We promise. 🤞)</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+      <div class="testi-card sa" data-delay="1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">HIcentrik completely transformed how we approach content. In 90 days our organic reach tripled and conversion went from 1.2% to 4.7%. This isn't just AI — it's the people behind it who made the difference.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#2563EB,#7C3AED)">S</div>
+          <div><div class="testi-name">Sarah Chen</div><div class="testi-role">CMO, Luminary Tech</div></div>
+          <div style="margin-left:auto"><div class="stars">★★★★★</div></div>
+        </div>
+        <div class="testi-reactions">
+          <button class="react-btn" data-card="1" data-emoji="fire">🔥 <span class="react-count">12</span></button>
+          <button class="react-btn" data-card="1" data-emoji="bulb">💡 <span class="react-count">7</span></button>
+          <button class="react-btn" data-card="1" data-emoji="chart">📈 <span class="react-count">19</span></button>
+        </div>
+      </div>
+      <div class="testi-card sa" data-delay="2" style="border-color:rgba(124,58,237,.25);box-shadow:0 0 40px rgba(124,58,237,.08)">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Working with HIcentrik feels like a 20-person team that never sleeps. We grew from 10K to 250K followers in 8 months. The AI handles the scale — but the strategy is unmistakably human.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">M</div>
+          <div><div class="testi-name">Marcus Rivera</div><div class="testi-role">Founder, Nova Brand Co.</div></div>
+          <div style="margin-left:auto"><div class="stars">★★★★★</div></div>
+        </div>
+        <div class="testi-reactions">
+          <button class="react-btn" data-card="2" data-emoji="fire">🔥 <span class="react-count">31</span></button>
+          <button class="react-btn" data-card="2" data-emoji="bulb">💡 <span class="react-count">14</span></button>
+          <button class="react-btn" data-card="2" data-emoji="chart">📈 <span class="react-count">22</span></button>
+        </div>
+      </div>
+      <div class="testi-card sa" data-delay="3">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I was sceptical about AI-driven marketing — felt too cold, too robotic. HIcentrik showed me it doesn't have to be. Every campaign feels authentic because humans are driving the decisions.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#F97316,#7C3AED)">A</div>
+          <div><div class="testi-name">Aisha Patel</div><div class="testi-role">Head of Growth, Verdant Co.</div></div>
+          <div style="margin-left:auto"><div class="stars">★★★★★</div></div>
+        </div>
+        <div class="testi-reactions">
+          <button class="react-btn" data-card="3" data-emoji="fire">🔥 <span class="react-count">8</span></button>
+          <button class="react-btn" data-card="3" data-emoji="bulb">💡 <span class="react-count">24</span></button>
+          <button class="react-btn" data-card="3" data-emoji="chart">📈 <span class="react-count">11</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     INSTAGRAM + QUICK BRIEF
+══════════════════════════════════════════ -->
+<section id="insta-brief" style="padding:6rem 0;background:linear-gradient(135deg,#07091A,#0C0E2B);position:relative;overflow:hidden">
+  <!-- Ambient orbs -->
+  <div style="position:absolute;top:-180px;left:-180px;width:560px;height:560px;background:radial-gradient(circle,rgba(225,48,108,.11) 0%,transparent 65%);pointer-events:none" aria-hidden="true"></div>
+  <div style="position:absolute;bottom:-140px;right:-90px;width:480px;height:480px;background:radial-gradient(circle,rgba(124,58,237,.09) 0%,transparent 65%);pointer-events:none" aria-hidden="true"></div>
+
+  <div class="section-wrap" style="position:relative;z-index:2">
+    <div class="ib-split" style="display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center">
+
+      <!-- ════ LEFT: Instagram 3×3 Grid ════ -->
+      <div class="sa">
+        <!-- Header -->
+        <div style="margin-bottom:1.75rem">
+          <div class="section-tag" style="background:linear-gradient(135deg,rgba(225,48,108,.12),rgba(131,58,180,.12));border-color:rgba(225,48,108,.28);color:#F9A8D4;gap:6px;display:inline-flex;align-items:center">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @hicentrik on Instagram
+          </div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.2;color:#F8FAFF;margin:.8rem 0 .75rem">
+            We post the <span style="background:linear-gradient(135deg,#E1306C,#F97316);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">good stuff</span> on Reels
+          </h2>
+          <p style="color:rgba(248,250,255,.5);font-size:.93rem;line-height:1.65;max-width:420px">Behind every brand transformation is a reel worth watching. Hover a tile to peek inside.</p>
+        </div>
+
+        <!-- 3×3 Instagram-style grid -->
+        <div class="insta-grid" style="border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 24px 64px rgba(0,0,0,.45);max-width:380px;width:100%">
+
+          <!-- Row 1 -->
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#E1306C,#833AB4)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">🔥 Brand Campaign<br>#BrandMagic</div></div>
+          </div>
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#F97316,#EC4899)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">🚀 0→50k Followers<br>#GrowthHacking</div></div>
+          </div>
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#6366F1,#8B5CF6)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">🤖 AI Ads BTS<br>#AIMarketing</div></div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#10b981,#06B6D4)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">📈 SEO Domination<br>#OrganicGrowth</div></div>
+          </div>
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#F59E0B,#EF4444)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">🏆 Client Win Story<br>#Results #ROI</div></div>
+          </div>
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#EC4899,#F97316)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">🎨 Content Creation<br>#ContentStrategy</div></div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#8B5CF6,#4F46E5)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">📊 Trends 2025<br>#DigitalMarketing</div></div>
+          </div>
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#3B82F6,#10b981)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">✨ Brand Transformation<br>#Rebrand #Strategy</div></div>
+          </div>
+          <div class="insta-tile">
+            <div class="insta-tile-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#EF4444,#F59E0B)"></div>
+            <div class="insta-tile-play"><svg viewBox="0 0 24 24" fill="#fff" width="28" height="28"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="insta-tile-overlay"><div class="insta-tile-caption">🎬 Agency Life BTS<br>#AgencyLife</div></div>
+          </div>
+
+        </div><!-- /insta-grid -->
+
+        <!-- Follow CTA -->
+        <div style="margin-top:1.5rem">
+          <a href="https://instagram.com/hicentrik" target="_blank" rel="noopener noreferrer"
+             style="display:inline-flex;align-items:center;gap:8px;padding:.62rem 1.4rem;border-radius:9999px;border:1.5px solid rgba(225,48,108,.38);color:#F9A8D4;font-size:.87rem;font-weight:600;font-family:inherit;text-decoration:none;background:rgba(225,48,108,.08);transition:all .2s"
+             onmouseover="this.style.background='rgba(225,48,108,.18)';this.style.borderColor='rgba(225,48,108,.6)'"
+             onmouseout="this.style.background='rgba(225,48,108,.08)';this.style.borderColor='rgba(225,48,108,.38)'">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            Follow @hicentrik on Instagram
+          </a>
+        </div>
+      </div><!-- /left -->
+
+      <!-- ════ RIGHT: Quick Brief ════ -->
+      <div class="sa" data-delay="2">
+        <!-- Header -->
+        <div style="margin-bottom:1.75rem">
+          <div class="section-tag" style="background:rgba(124,58,237,.2);border-color:rgba(124,58,237,.35);color:#C4B5FD">✦ Quick Brief</div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.2;color:#F8FAFF;margin:.8rem 0 .75rem">
+            Build Your Brief in <span class="gradient-text">60 Seconds</span>
+          </h2>
+          <p style="color:rgba(248,250,255,.5);font-size:.93rem;line-height:1.65">Answer 4 quick questions and we'll have everything we need to get started.</p>
+        </div>
+        <!-- Progress bar -->
+        <div style="height:4px;background:rgba(255,255,255,.08);border-radius:9999px;margin-bottom:1.5rem;overflow:hidden">
+          <div id="bb-progress" style="height:100%;width:25%;background:linear-gradient(90deg,#4F46E5,#7C3AED);border-radius:9999px;transition:width .4s ease"></div>
+        </div>
+        <!-- Brief card -->
+        <div id="bb-card" style="background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.2);border-radius:20px;padding:1.75rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+          <div id="bb-body"></div>
+        </div>
+      </div><!-- /right -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA — LET'S TALK (multi-step form)
+══════════════════════════════════════════ -->
+<section id="contact" class="cta-section" style="padding:7rem 0">
+  <div class="cta-hex" aria-hidden="true"></div>
+  <div class="orb" style="width:500px;height:500px;background:radial-gradient(circle,rgba(37,99,235,.12) 0%,transparent 70%);left:-150px;top:50%;transform:translateY(-50%)" aria-hidden="true"></div>
+  <div class="orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.1) 0%,transparent 70%);right:-100px;bottom:-50px;animation:breathe 12s ease-in-out infinite" aria-hidden="true"></div>
+  <div class="section-wrap" style="position:relative;z-index:2">
+    <!-- ── Full-width centred headline ── -->
+    <div class="sa" style="text-align:center;margin-bottom:3.5rem">
+      <div class="section-tag" style="background:rgba(124,58,237,.2);border-color:rgba(124,58,237,.35);color:#C4B5FD">✦ Let's Talk</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#F8FAFF;margin-bottom:1.25rem">
+        It's time for<br>
+        <span id="brand-name-slot" contenteditable="true" spellcheck="false" data-placeholder="your brand">your brand</span><sup style="font-size:.35em;font-weight:700;color:rgba(165,180,252,.85);font-family:'Inter',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;vertical-align:super;margin-left:7px;cursor:default;user-select:none;background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.35);border-radius:5px;padding:2px 6px;white-space:nowrap">✎ edit</sup><br>
+        <span class="gradient-text">to dominate.</span>
+      </h2>
+      <p style="color:rgba(248,250,255,.62);font-size:1rem;line-height:1.75;max-width:520px;margin:0 auto">Join 150+ brands that discovered what happens when human creativity meets AI power. One conversation. No pressure.</p>
+    </div>
+
+    <!-- ── Two columns: trust bullets | form ── -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;max-width:1080px;margin:0 auto">
+
+      <!-- Left: Trust points — left-aligned -->
+      <div class="sa">
+        <div style="display:flex;flex-direction:column;gap:.875rem">
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(248,250,255,.72);font-size:.88rem"><span style="width:28px;height:28px;border-radius:50%;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0">✅</span>98% client retention — our results speak</div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(248,250,255,.72);font-size:.88rem"><span style="width:28px;height:28px;border-radius:50%;background:rgba(79,70,229,.15);border:1px solid rgba(79,70,229,.3);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0">⚡</span>Response within 24 hours, always</div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(248,250,255,.72);font-size:.88rem"><span style="width:28px;height:28px;border-radius:50%;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0">🔒</span>100% confidential — NDA on request</div>
+        </div>
+        <div class="meme-aside" style="margin-top:1.75rem;background:rgba(255,255,255,.04);border-color:rgba(249,115,22,.2);color:rgba(248,250,255,.5)">
+          <span>👀</span><span>"This is fine." 🔥 — Your brand, without HIcentrik.</span>
+        </div>
+      </div>
+
+      <!-- Right: Multi-step form -->
+      <div class="sa" data-delay="2">
+        <div id="cta-form-card" style="background:rgba(255,255,255,.05);border:1px solid rgba(124,58,237,.25);border-radius:24px;padding:2rem;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:1.18em">
+
+          <!-- Step indicator -->
+          <div id="cta-steps-bar" style="display:flex;align-items:center;gap:0;margin-bottom:1.75rem">
+            <div class="cta-sdot active" data-s="1">1</div>
+            <div class="cta-sline"></div>
+            <div class="cta-sdot" data-s="2">2</div>
+            <div class="cta-sline"></div>
+            <div class="cta-sdot" data-s="3">3</div>
+          </div>
+
+          <form id="ctaMultiForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="c66a9b87-5c1f-419b-9ac3-b9ca6adbcc42"/>
+            <input type="hidden" name="subject" value="New HIcentrik Enquiry — Website CTA"/>
+            <input type="hidden" name="from_name" value="HIcentrik Website"/>
+            <input type="checkbox" name="botcheck" style="display:none"/>
+            <input type="hidden" id="cta-goal" name="goal" value=""/>
+            <input type="hidden" id="cta-service" name="service" value=""/>
+
+            <!-- STEP 1 — Goal -->
+            <div id="cta-step-1" class="cta-panel">
+              <div class="cta-q">What's your biggest goal right now?</div>
+              <div class="cta-grid">
+                <button type="button" class="cta-rb" data-val="grow-awareness">🚀 Grow brand awareness</button>
+                <button type="button" class="cta-rb" data-val="increase-sales">📈 Increase sales &amp; leads</button>
+                <button type="button" class="cta-rb" data-val="social-presence">📱 Build social presence</button>
+                <button type="button" class="cta-rb" data-val="leverage-ai">🤖 Leverage AI in marketing</button>
+              </div>
+            </div>
+
+            <!-- STEP 2 — Service -->
+            <div id="cta-step-2" class="cta-panel" style="display:none">
+              <div class="cta-q">Which service interests you most?</div>
+              <div class="cta-grid">
+                <button type="button" class="cta-rb" data-val="ai-branding">🎨 AI Branding</button>
+                <button type="button" class="cta-rb" data-val="social-growth">📱 Social Media Growth</button>
+                <button type="button" class="cta-rb" data-val="seo-content">🔍 SEO &amp; Content</button>
+                <button type="button" class="cta-rb" data-val="growth-hacking">🚀 Growth Hacking</button>
+                <button type="button" class="cta-rb" data-val="web-dev">💻 Web Development</button>
+                <button type="button" class="cta-rb" data-val="not-sure">💡 Not sure yet</button>
+              </div>
+            </div>
+
+            <!-- STEP 3 — Contact -->
+            <div id="cta-step-3" class="cta-panel" style="display:none">
+              <div class="cta-q">Let's make it official ✦</div>
+              <div style="display:flex;flex-direction:column;gap:.65rem;margin-top:1rem">
+                <input type="text" name="name" placeholder="Your name" required class="cta-inp"/>
+                <input type="email" name="email" placeholder="Work email" required class="cta-inp"/>
+                <input type="text" name="company" placeholder="Brand / Company name" class="cta-inp"/>
+                <textarea name="message" placeholder="Anything specific you'd like us to know? (optional)" rows="2" class="cta-inp" style="resize:none"></textarea>
+              </div>
+              <button type="submit" id="cta-submit-btn" class="btn-primary" style="width:100%;justify-content:center;margin-top:1.25rem;font-size:.95rem;padding:14px">Send My Brief →</button>
+              <div style="text-align:center;margin-top:.75rem;font-size:.72rem;color:rgba(248,250,255,.3);font-family:'JetBrains Mono',monospace">No spam. No hard sell. Just a conversation.</div>
+            </div>
+
+            <!-- SUCCESS -->
+            <div id="cta-success" style="display:none;text-align:center;padding:1.5rem .5rem">
+              <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#059669,#10B981);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:2rem;box-shadow:0 8px 30px rgba(16,185,129,.35)">✓</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;color:#F8FAFF;margin-bottom:.5rem">We've got your brief!</div>
+              <p style="color:rgba(248,250,255,.55);font-size:.88rem;line-height:1.6">Expect a reply within 24 hours.<br>In the meantime, explore our <a href="case-studies.html" style="color:#A5B4FC;text-decoration:underline">case studies</a>.</p>
+              <div style="margin-top:1.25rem;font-size:.75rem;color:rgba(248,250,255,.3);font-family:'JetBrains Mono',monospace">✦ HIcentrik · HI + AI</div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile CTA fallback note -->
+    <div style="text-align:center;margin-top:3rem;color:rgba(248,250,255,.3);font-size:.78rem;font-family:'JetBrains Mono',monospace" class="sa" data-delay="3">Prefer email? <a href="mailto:hello@hicentrik.com" style="color:#A5B4FC">hello@hicentrik.com</a></div>
+  </div>
+</section>
+
+<style>
+/* ── CTA MULTI-STEP FORM ──────────────── */
+.cta-sdot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(124,58,237,.3);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:rgba(248,250,255,.35);font-family:'JetBrains Mono',monospace;flex-shrink:0;transition:all .3s ease}
+.cta-sdot.active{background:rgba(124,58,237,.85);border-color:#7C3AED;color:#fff;box-shadow:0 0 16px rgba(124,58,237,.45)}
+.cta-sdot.done{background:rgba(16,185,129,.8);border-color:#10B981;color:#fff}
+.cta-sline{flex:1;height:2px;background:rgba(124,58,237,.18);margin:0 6px}
+.cta-q{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#F8FAFF;margin-bottom:1rem;line-height:1.4}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cta-rb{padding:.7rem .85rem;border-radius:12px;border:1.5px solid rgba(124,58,237,.22);background:rgba(255,255,255,.04);color:rgba(248,250,255,.78);font-size:.83rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s ease;text-align:left;line-height:1.3}
+.cta-rb:hover{background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.5);color:#fff;transform:translateY(-1px)}
+.cta-rb.selected{background:rgba(124,58,237,.25);border-color:#7C3AED;color:#fff}
+.cta-inp{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(124,58,237,.2);background:rgba(255,255,255,.06);color:#F8FAFF;font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s,background .2s}
+.cta-inp::placeholder{color:rgba(248,250,255,.3)}
+.cta-inp:focus{border-color:rgba(124,58,237,.65);background:rgba(255,255,255,.09)}
+@media(max-width:768px){
+  #contact>div>div>div:first-child{display:none!important}
+  .cta-grid{grid-template-columns:1fr}
+  #cta-form-card{padding:1.5rem}
+}
+@media(max-width:900px){
+  #contact .section-wrap>div{grid-template-columns:1fr!important;gap:2.5rem!important}
+}
+</style>
+
+<script>
+/* ── CTA MULTI-STEP FORM LOGIC ── */
+(function(){
+  var step = 1;
+
+  function goTo(n){
+    var prev = document.getElementById('cta-step-'+step);
+    var next = document.getElementById('cta-step-'+n);
+    if(prev){ prev.style.display='none'; }
+    // Mark done
+    var dotPrev = document.querySelector('.cta-sdot[data-s="'+step+'"]');
+    if(dotPrev){ dotPrev.classList.remove('active'); dotPrev.classList.add('done'); }
+    step = n;
+    if(next){ next.style.display='block'; }
+    var dotNext = document.querySelector('.cta-sdot[data-s="'+n+'"]');
+    if(dotNext){ dotNext.classList.add('active'); }
+  }
+
+  // Radio button clicks
+  document.querySelectorAll('.cta-rb').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = this.closest('.cta-panel');
+      panel.querySelectorAll('.cta-rb').forEach(function(b){ b.classList.remove('selected'); });
+      this.classList.add('selected');
+      var val = this.dataset.val;
+      var self = this;
+      setTimeout(function(){
+        if(step === 1){ document.getElementById('cta-goal').value = val; goTo(2); }
+        else if(step === 2){ document.getElementById('cta-service').value = val; goTo(3); }
+      }, 320);
+    });
+  });
+
+  // Form submit
+  var form = document.getElementById('ctaMultiForm');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = document.getElementById('cta-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        body: new FormData(this)
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if(d.success){
+          document.getElementById('cta-step-3').style.display = 'none';
+          document.getElementById('cta-steps-bar').style.display = 'none';
+          document.getElementById('cta-success').style.display = 'block';
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Send My Brief →';
+        }
+      }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = 'Send My Brief →';
+      });
+    });
+  }
+
+  // Animate preview bar on Brand Score Quiz card
+  setTimeout(function(){
+    var bar = document.getElementById('bsq-preview-bar');
+    if(bar){ bar.style.width = '62%'; }
+  }, 800);
+})();
+</script>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="section-wrap">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem">
+          <div class="nav-logo-box"><span>HI</span></div>
+          <div class="nav-logo-text"><span class="hi">HI</span><span class="centrik">centrik</span></div>
+        </div>
+        <p style="color:rgba(255,255,255,.62);font-size:.875rem;line-height:1.7;max-width:260px;margin-bottom:1.5rem">Built on Human Intelligence. Powered by AI. We help brands make wonders.</p>
+        <div style="display:flex;gap:8px">
+          <a href="https://twitter.com/hicentrik" class="footer-social" title="Twitter/X" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://linkedin.com/company/hicentrik" class="footer-social" title="LinkedIn" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://instagram.com/hicentrik" class="footer-social" title="Instagram" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Services -->
+      <div>
+        <div class="footer-label">Services</div>
+        <a href="ai-branding.html" class="footer-link">AI Branding</a>
+        <a href="content-strategy.html" class="footer-link">Content Strategy</a>
+        <a href="social-media-growth.html" class="footer-link">Social Media Growth</a>
+        <a href="growth-hacking.html" class="footer-link">Growth Hacking</a>
+        <a href="seo-discoverability.html" class="footer-link">SEO & Discoverability</a>
+        <a href="results.html" class="footer-link">Analytics</a>
+      </div>
+      <!-- AI Services -->
+      <div>
+        <div class="footer-label">AI Services</div>
+        <a href="generative-ai.html" class="footer-link">Generative AI</a>
+        <a href="ai-agents-marketing.html" class="footer-link">AI Agents</a>
+        <a href="predictive-targeting.html" class="footer-link">Predictive Targeting</a>
+        <a href="nlp-sentiment.html" class="footer-link">NLP & Sentiment</a>
+        <a href="ai-ad-optimisation.html" class="footer-link">AI Ad Optimisation</a>
+      </div>
+      <!-- Company -->
+      <div>
+        <div class="footer-label">Company</div>
+        <a href="about.html" class="footer-link">About Us</a>
+        <a href="team.html" class="footer-link">Our Team</a>
+        <a href="case-studies.html" class="footer-link">Case Studies</a>
+        <a href="blog.html" class="footer-link">Blog</a>
+        <a href="careers.html" class="footer-link">Careers</a>
+      </div>
+      <!-- Contact -->
+      <div>
+        <div class="footer-label">Get In Touch</div>
+        <a href="mailto:hello@hicentrik.com" class="footer-link" style="color:#4F46E5">hello@hicentrik.com</a>
+        <a href="#contact" class="footer-link" style="margin-top:.25rem">Let's Work Together →</a>
+        <div style="margin-top:1.25rem;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.15);border-radius:10px;padding:.875rem">
+          <div style="font-size:.7rem;color:rgba(255,255,255,.6);font-family:'JetBrains Mono',monospace;margin-bottom:3px">Response time</div>
+          <div style="font-size:.9rem;font-weight:600;color:#4F46E5">⚡ Within 24 hours</div>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom bar -->
+    <div style="border-top:1px solid rgba(255,255,255,.07);padding:1.75rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <p style="color:rgba(255,255,255,.5);font-size:.8rem">© 2025 HIcentrik. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,.5);font-size:.8rem;font-family:'JetBrains Mono',monospace">Made with 🧠 HI + 🤖 AI ✨ (and a lot of ☕)</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── SCROLL PROGRESS ──
+const sp = document.getElementById('sp');
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  sp.style.transform = `scaleX(${pct})`;
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ── SCROLL ANIMATIONS ──
+const saObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); saObs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.sa').forEach(el => saObs.observe(el));
+
+// ── STATS COUNTER — overshoot gag then settle ──
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+function easeInOut(t) { return t < .5 ? 2*t*t : -1+(4-2*t)*t; }
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    if (!target || el.dataset.done) return;
+    el.dataset.done = '1';
+    // Phase 1: rocket to wild overshoot (looks absurd, that's the joke)
+    const overshoot = Math.round(target * (target > 100 ? 18 : 35));
+    const dur1 = 700, s1 = Date.now();
+    const tick1 = () => {
+      const p = Math.min((Date.now() - s1) / dur1, 1);
+      el.textContent = Math.floor(easeOut(p) * overshoot) + suffix;
+      if (p < 1) { requestAnimationFrame(tick1); return; }
+      // Brief pause at peak — let them see the absurdity
+      setTimeout(() => {
+        // Phase 2: snap back down to reality
+        const dur2 = 800, s2 = Date.now();
+        const tick2 = () => {
+          const p2 = Math.min((Date.now() - s2) / dur2, 1);
+          el.textContent = Math.round(overshoot + (target - overshoot) * easeInOut(p2)) + suffix;
+          if (p2 < 1) requestAnimationFrame(tick2);
+          else el.textContent = target + suffix;
+        };
+        requestAnimationFrame(tick2);
+      }, 180);
+    };
+    requestAnimationFrame(tick1);
+    statObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => statObs.observe(el));
+
+// ── TYPEWRITER ──
+const phrases = ['Let\'s Make Wonders for Your Brand','Strategy Powered by HI + AI','Marketing That Thinks AND Feels','Where Creativity Meets Intelligence'];
+const tw = document.getElementById('tw');
+if (tw) {
+  let pi = 0, ci = 0, del = false;
+  function type() {
+    const p = phrases[pi];
+    if (!del) { tw.textContent = p.slice(0, ++ci); if (ci === p.length) { del = true; setTimeout(type, 2200); return; } setTimeout(type, 55); }
+    else { tw.textContent = p.slice(0, --ci); if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; setTimeout(type, 300); return; } setTimeout(type, 22); }
+  }
+  setTimeout(type, 800);
+}
+
+// ── RIPPLE ON BUTTONS ──
+document.querySelectorAll('.btn-primary,.btn-nav').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const r = this.getBoundingClientRect();
+    const rip = document.createElement('span');
+    rip.style.cssText = `position:absolute;border-radius:50%;width:16px;height:16px;background:rgba(255,255,255,.3);pointer-events:none;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;transform:translate(-50%,-50%) scale(0);animation:rip .55s ease-out forwards`;
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(rip);
+    setTimeout(() => rip.remove(), 600);
+  });
+});
+
+// ── 3D TILT ON TESTI CARDS ──
+document.querySelectorAll('.testi-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - .5) * -8;
+    const ry = ((e.clientX - r.left) / r.width - .5) * 8;
+    card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .4s cubic-bezier(.22,1,.36,1)';
+  });
+});
+
+// ── CURSOR TRAIL ──
+if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const cols = ['#3B82F6','#8B5CF6','#06B6D4','#F97316'];
+  let lf = 0;
+  document.addEventListener('mousemove', e => {
+    if (Date.now() - lf < 60) return; lf = Date.now();
+    const d = document.createElement('div');
+    const s = Math.random() * 5 + 3;
+    d.style.cssText = `position:fixed;pointer-events:none;z-index:9998;border-radius:50%;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};left:${e.clientX}px;top:${e.clientY}px;transform:translate(-50%,-50%);opacity:.7;animation:trailFade .5s ease-out forwards`;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 550);
+  });
+}
+
+// ── KONAMI ──
+const k = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let ki = 0;
+document.addEventListener('keydown', e => {
+  ki = (e.key === k[ki]) ? ki + 1 : 0;
+  if (ki === k.length) {
+    ki = 0;
+    // Unlock hidden 9th industry card
+    const kCard = document.getElementById('konami-card');
+    if (kCard && kCard.style.display === 'none') {
+      kCard.style.display = 'flex';
+      requestAnimationFrame(() => requestAnimationFrame(() => kCard.classList.add('unlocked')));
+      // Scroll industries section into view
+      kCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:rgba(7,9,26,.95);border:1px solid rgba(124,58,237,.4);border-radius:12px;padding:14px 28px;z-index:9999;font-family:"JetBrains Mono",monospace;color:#7C3AED;font-size:.9rem;backdrop-filter:blur(20px);box-shadow:0 0 30px rgba(124,58,237,.3);white-space:nowrap';
+    t.textContent = '🌌 CLASSIFIED INDUSTRY UNLOCKED — Interdimensional Brands ∞';
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .5s'; setTimeout(()=>t.remove(),500); }, 3500);
+  }
+});
+
+// ── INJECT KEYFRAMES ──
+const ks = document.createElement('style');
+ks.textContent = `
+@keyframes rip{0%{transform:translate(-50%,-50%) scale(0);opacity:.7}100%{transform:translate(-50%,-50%) scale(5);opacity:0}}
+@keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.8}100%{transform:translate(-50%,-50%) scale(0) rotate(90deg);opacity:0}}
+`;
+document.head.appendChild(ks);
+</script>
+
+<!-- ── WHIMSY INJECTOR: ANIMATIONS ── -->
+<style>
+/* ── WHIMSY INJECTOR: ANIMATIONS ── */
+
+/* 1. Service icon wiggle on card hover */
+@keyframes wiggle{0%,100%{transform:rotate(0deg) scale(1)}20%{transform:rotate(-12deg) scale(1.15)}40%{transform:rotate(10deg) scale(1.1)}60%{transform:rotate(-6deg) scale(1.05)}80%{transform:rotate(4deg) scale(1.02)}}
+.svc-card:hover .svc-icon{animation:wiggle .5s ease forwards}
+
+/* 2. Hero background animated gradient mesh */
+@keyframes hero-mesh-a{0%,100%{background-position:0% 50%,100% 0%,50% 100%}33%{background-position:50% 0%,0% 100%,100% 50%}66%{background-position:100% 100%,50% 0%,0% 50%}}
+.hero-bg{background:radial-gradient(ellipse 70% 55% at 15% 20%,rgba(79,70,229,.11) 0%,transparent 60%),radial-gradient(ellipse 55% 65% at 82% 70%,rgba(124,58,237,.09) 0%,transparent 55%),radial-gradient(ellipse 45% 45% at 50% 95%,rgba(249,115,22,.07) 0%,transparent 60%),#fff!important;background-size:200% 200%,200% 200%,200% 200%!important;animation:hero-mesh-a 12s ease-in-out infinite!important}
+
+/* 3. Stat number glow pulse when counting */
+@keyframes stat-glow-pulse{0%,100%{filter:drop-shadow(0 0 0px transparent)}50%{filter:drop-shadow(0 0 14px rgba(79,70,229,.55))}}
+.stat-num.counting{animation:stat-glow-pulse 1s ease-in-out infinite}
+
+/* 5. Nav smooth color transitions */
+.nav-item>a,.nav-item>button{transition:color .25s ease,opacity .25s ease!important}
+.nav-logo-text{transition:opacity .3s ease!important}
+
+/* 6. Floating tags — varied orbit keyframes */
+@keyframes ftag-1{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+@keyframes ftag-2{0%,100%{transform:translateY(-8px) rotate(1deg)}50%{transform:translateY(8px) rotate(-1.5deg)}}
+@keyframes ftag-3{0%,100%{transform:translateY(4px) rotate(.5deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes ftag-4{0%,100%{transform:translateY(-4px) rotate(-1.5deg)}50%{transform:translateY(10px) rotate(1deg)}}
+.ftag:nth-child(1){animation:ftag-1 5s ease-in-out infinite!important}
+.ftag:nth-child(2){animation:ftag-2 6.5s ease-in-out infinite .8s!important}
+.ftag:nth-child(3){animation:ftag-3 5.8s ease-in-out infinite 1.4s!important}
+.ftag:nth-child(4){animation:ftag-4 7s ease-in-out infinite 2s!important}
+
+/* 7. CTA button pulsing glow ring */
+@keyframes cta-glow-breathe{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,0),0 8px 30px rgba(79,70,229,.4)}50%{box-shadow:0 0 0 8px rgba(79,70,229,.12),0 12px 40px rgba(79,70,229,.55)}}
+.btn-primary.cta-pulse-btn{animation:cta-glow-breathe 2.4s ease-in-out infinite}
+
+/* 8. Reel video area shimmer on hover */
+@keyframes reel-shimmer-sweep{0%{transform:translateX(-110%) skewX(-20deg)}100%{transform:translateX(200%) skewX(-20deg)}}
+.reel-video-area{overflow:hidden;position:relative}
+.reel-video-area::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);opacity:0;pointer-events:none;transition:opacity .2s}
+.reel-card:hover .reel-video-area::after{opacity:1;animation:reel-shimmer-sweep .65s ease forwards}
+
+/* 9. Live dot — vivid expanding ring */
+@keyframes live-dot-ring{0%{box-shadow:0 0 0 0 rgba(79,70,229,.7)}70%{box-shadow:0 0 0 8px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
+.live-dot{animation:live-dot-ring 1.6s ease-out infinite!important}
+
+/* 10. Meme badge bounce-in */
+@keyframes meme-bounce-in{0%{opacity:0;transform:scale(.8) translateY(10px)}70%{transform:scale(1.04) translateY(-3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.meme-aside.meme-visible{animation:meme-bounce-in .5s cubic-bezier(.22,1,.36,1) forwards}
+.meme-aside{opacity:0}
+
+/* Reduced motion safety */
+@media(prefers-reduced-motion:reduce){
+  .svc-card:hover .svc-icon,.hero-bg,.stat-num.counting,.ftag,.btn-primary.cta-pulse-btn,.reel-card:hover .reel-video-area::after,.live-dot,.meme-aside.meme-visible{animation:none!important;transition:none!important}
+  .meme-aside{opacity:1!important}
+}
+
+/* ── FEATURE CSS ── */
+#stat-bet-wrap{padding:1rem 1.25rem;background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.15);border-radius:14px}
+#stat-bet-input:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.bsq-btn,.atq-btn{display:block;width:100%;text-align:left;padding:9px 14px;margin-bottom:.45rem;border-radius:10px;border:1.5px solid rgba(79,70,229,.18);background:rgba(79,70,229,.04);color:#4338CA;font-size:.84rem;cursor:pointer;font-family:inherit;transition:all .18s;font-weight:500}
+.bsq-btn:hover,.bsq-btn.selected{background:rgba(79,70,229,.1);border-color:#4F46E5;color:#0F172A}
+.atq-btn{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.8)}
+.atq-btn:hover,.atq-btn.selected{background:rgba(124,58,237,.25);border-color:#7C3AED;color:#fff}
+.bsq-q-label,.atq-q-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.75rem;color:rgba(79,70,229,.55)}
+.atq-q-label{color:rgba(15,23,42,.4)}
+.bsq-q-text,.atq-q-text{font-size:.96rem;font-weight:700;margin-bottom:.85rem;color:#0F172A;line-height:1.4}
+.atq-q-text{color:#0F172A}
+/* Brief builder tiles */
+.bb-tile{padding:1rem 1.25rem;border-radius:12px;border:1.5px solid rgba(124,58,237,.2);background:rgba(255,255,255,.03);color:rgba(248,250,255,.8);font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s;text-align:left;width:100%}
+.bb-tile:hover,.bb-tile.selected{background:rgba(124,58,237,.18);border-color:#7C3AED;color:#fff}
+.bb-tiles{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.bb-q-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;color:rgba(248,250,255,.35);margin-bottom:.5rem}
+.bb-q-text{font-size:1.05rem;font-weight:700;color:#F8FAFF;margin-bottom:.25rem}
+.bb-input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(124,58,237,.2);background:rgba(255,255,255,.05);color:#F8FAFF;font-family:inherit;font-size:.9rem;outline:none;margin-bottom:.75rem}
+.bb-input:focus{border-color:#7C3AED;background:rgba(255,255,255,.08)}
+.bb-input::placeholder{color:rgba(248,250,255,.3)}
+.bb-submit{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:.25rem;transition:all .2s}
+.bb-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(79,70,229,.4)}
+/* Cursor trail spans */
+.hiai-trail{position:fixed;pointer-events:none;z-index:9997;font-size:1.1rem;user-select:none;animation:hiai-fade .6s ease-out forwards}
+@keyframes hiai-fade{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.6)}}
+/* Roast result */
+#roast-result{animation:meme-bounce-in .4s cubic-bezier(.22,1,.36,1) forwards}
+/* Mobile tweaks */
+@media(max-width:600px){
+  .bb-tiles{gap:.45rem}
+  .bsq-btn,.atq-btn{font-size:.8rem;padding:8px 11px}
+  #stat-bet-wrap{padding:.75rem 1rem}
+  #roast-strip{padding:1.25rem}
+}
+/* ── Instagram + Brief unified section ── */
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.insta-tile{position:relative;aspect-ratio:1/1;overflow:hidden;cursor:pointer}
+.insta-tile-bg{position:absolute;inset:0;transition:transform .45s ease}
+.insta-tile:hover .insta-tile-bg{transform:scale(1.07)}
+.insta-tile-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.insta-tile-play svg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));transition:transform .3s ease}
+.insta-tile:hover .insta-tile-play svg{transform:scale(1.18)}
+.insta-tile-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.08) 55%,transparent 100%);display:flex;align-items:flex-end;padding:.65rem .7rem;opacity:0;transition:opacity .3s ease;z-index:2}
+.insta-tile:hover .insta-tile-overlay{opacity:1}
+.insta-tile-caption{font-size:.67rem;font-weight:600;color:#fff;line-height:1.35}
+@media(max-width:920px){
+  .ib-split{grid-template-columns:1fr!important;gap:3rem!important}
+}
+@media(max-width:480px){
+  .insta-grid{gap:2px}
+  .insta-tile-caption{font-size:.6rem}
+}
+</style>
+
+<script>
+// ── VIDEO OVERLAY: hover show/hide + YouTube API play/pause ──
+(function(){
+  var container = document.getElementById('hero-video-container');
+  var overlay   = document.getElementById('hero-vid-overlay');
+  var btn       = document.getElementById('hero-vid-btn');
+  var pauseIcon = document.getElementById('hero-pause-icon');
+  var playIcon  = document.getElementById('hero-play-icon');
+  var isPlaying = true;
+  var ytReady   = false;
+  var player;
+
+  // Show overlay on hover
+  container.addEventListener('mouseenter', function(){ overlay.style.opacity='1'; });
+  container.addEventListener('mouseleave', function(){ overlay.style.opacity='0'; });
+
+  // Button scale on hover
+  btn.addEventListener('mouseenter', function(){ btn.style.transform='scale(1.12)'; btn.style.background='rgba(255,255,255,.28)'; });
+  btn.addEventListener('mouseleave', function(){ btn.style.transform='scale(1)';    btn.style.background='rgba(255,255,255,.18)'; });
+
+  // Toggle play/pause via YT API postMessage
+  overlay.addEventListener('click', function(){
+    var iframe = document.getElementById('hero-yt');
+    if(isPlaying){
+      iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');
+      pauseIcon.style.display='none'; playIcon.style.display='block';
+    } else {
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+      pauseIcon.style.display='block'; playIcon.style.display='none';
+    }
+    isPlaying = !isPlaying;
+  });
+})();
+
+// ── WHIMSY INJECTOR: JS ──
+
+// Stat glow: add .counting class while counter is running
+(function(){
+  const statNums = document.querySelectorAll('.stat-num');
+  const countObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('counting');setTimeout(()=>e.target.classList.remove('counting'),2200)}
+    });
+  },{threshold:.5});
+  statNums.forEach(n=>countObs.observe(n));
+})();
+
+// CTA pulse: add .cta-pulse-btn to the main CTA button in #contact
+(function(){
+  const ctaBtn = document.querySelector('#contact .btn-primary');
+  if(ctaBtn) ctaBtn.classList.add('cta-pulse-btn');
+})();
+
+// Meme badges: bounce in on scroll entry
+(function(){
+  const memes = document.querySelectorAll('.meme-aside');
+  const memeObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('meme-visible');memeObs.unobserve(e.target)}});
+  },{threshold:.3});
+  memes.forEach(m=>memeObs.observe(m));
+})();
+</script>
+
+<!-- ── QUICK WINS JS ── -->
+<script>
+// ── 1. "THIS IS FINE" EASTER EGG: triple-click HI+AI card ──
+(function(){
+  var card = document.querySelector('.hi-ai-card');
+  if (!card) return;
+  var clicks = 0, timer;
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function(){
+    clicks++;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ clicks = 0; }, 600);
+    if (clicks >= 1) {
+      clicks = 0;
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);cursor:pointer;animation:meme-bounce-in .35s forwards';
+      ov.innerHTML = '<div style="background:#fff;border-radius:24px;padding:2.5rem 3rem;max-width:400px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)"><div style="font-size:4.5rem;margin-bottom:.75rem">🔥🐕🔥</div><div style="font-size:1.5rem;font-weight:700;margin-bottom:.5rem;font-family:\'Syne\',sans-serif;color:#0F172A">This is fine.</div><p style="color:#64748B;font-size:.95rem;line-height:1.6;margin-bottom:1rem">Your current marketing strategy, probably.</p><p style="font-size:.78rem;color:#4F46E5;font-family:\'JetBrains Mono\',monospace;letter-spacing:.05em">HIcentrik fixes this. ✦<br><span style="color:#94A3B8;font-size:.7rem">(click anywhere to dismiss)</span></p></div>';
+      document.body.appendChild(ov);
+      var remove = function(){ ov.style.opacity='0'; ov.style.transition='opacity .3s'; setTimeout(function(){ ov.remove(); },300); };
+      ov.addEventListener('click', remove);
+      setTimeout(remove, 4000);
+    }
+  });
+})();
+
+// ── 2. INDUSTRY FILTER ──
+(function(){
+  var btns = document.querySelectorAll('.ind-filter-btn');
+  var cards = document.querySelectorAll('#industry-grid .industry-card:not(#konami-card)');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      var filter = this.dataset.filter;
+      cards.forEach(function(card){
+        var tags = card.dataset.tags || '';
+        if (filter === 'all' || tags.indexOf(filter) !== -1) {
+          card.classList.remove('dimmed');
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+    });
+  });
+})();
+
+// ── 3. TESTIMONIAL EMOJI REACTIONS with localStorage ──
+(function(){
+  var KEY = 'hic_reactions_v1';
+  var stored = {};
+  try { stored = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  document.querySelectorAll('.react-btn').forEach(function(btn){
+    var k = btn.dataset.card + '_' + btn.dataset.emoji;
+    // Restore reacted state
+    if (stored[k + '_r']) btn.classList.add('reacted');
+    // Restore custom count if user has voted
+    if (stored[k + '_c'] != null) btn.querySelector('.react-count').textContent = stored[k + '_c'];
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var k2 = this.dataset.card + '_' + this.dataset.emoji;
+      var countEl = this.querySelector('.react-count');
+      var cur = parseInt(countEl.textContent) || 0;
+      if (!stored[k2 + '_r']) {
+        cur++;
+        stored[k2 + '_r'] = true;
+        this.classList.add('reacted');
+      } else {
+        cur = Math.max(0, cur - 1);
+        stored[k2 + '_r'] = false;
+        this.classList.remove('reacted');
+      }
+      stored[k2 + '_c'] = cur;
+      countEl.textContent = cur;
+      try { localStorage.setItem(KEY, JSON.stringify(stored)); } catch(e){}
+      // Bounce pop
+      var b = this;
+      b.style.transform = 'scale(1.35)';
+      setTimeout(function(){ b.style.transform = ''; }, 200);
+    });
+  });
+})();
+
+// ── 4. CTA BRAND NAME PERSONALIZER ──
+(function(){
+  var slot = document.getElementById('brand-name-slot');
+  var ctaBtn = document.querySelector('#contact .btn-primary');
+  if (!slot || !ctaBtn) return;
+  var origHTML = ctaBtn.innerHTML;
+  slot.addEventListener('focus', function(){
+    if (slot.textContent.trim() === 'your brand') {
+      var range = document.createRange();
+      range.selectNodeContents(slot);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  });
+  slot.addEventListener('input', function(){
+    var name = slot.textContent.trim();
+    ctaBtn.innerHTML = (name && name !== 'your brand') ? 'Let\'s Grow ' + name + ' →' : origHTML;
+  });
+  slot.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); slot.blur(); }
+  });
+})();
+</script>
+
+<!-- ── SIX ENGAGEMENT FEATURES ── -->
+<script>
+(function(){
+'use strict';
+
+// ═══════════════════════════════════
+// FEATURE 1: Counter Race + User Bet
+// ═══════════════════════════════════
+(function(){
+  var betLocked = false;
+  var userGuess = null;
+  var autoTimer = null;
+  var input = document.getElementById('stat-bet-input');
+  var btn = document.getElementById('stat-bet-btn');
+  var prompt = document.getElementById('stat-bet-prompt');
+  var result = document.getElementById('stat-bet-result');
+  var timerEl = document.getElementById('stat-bet-timer');
+
+  // Gate the existing statObs — we patch it after lock
+  // We'll re-trigger by dispatching a custom event that the counter listens to
+  var statSection = document.querySelector('[data-target="150"]');
+  if (!statSection) return;
+
+  // Intercept IntersectionObserver for stats — disable until locked
+  // We override by wrapping: we store original targets and re-observe after lock
+  var statTargets = document.querySelectorAll('[data-target]');
+  // Tag them so we can re-trigger
+  statTargets.forEach(function(el){ el.dataset.betGated = '1'; });
+
+  // Countdown display
+  var secs = 5;
+  function tick(){
+    if (betLocked) return;
+    timerEl.textContent = 'Auto-locks in ' + secs + 's';
+    if (secs <= 0) { lockBet(true); return; }
+    secs--;
+    autoTimer = setTimeout(tick, 1000);
+  }
+
+  // Only start countdown when section is visible
+  var betObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && !betLocked) { tick(); betObs.disconnect(); }
+    });
+  }, {threshold:0.3});
+  var betWrap = document.getElementById('stat-bet-wrap');
+  if (betWrap) betObs.observe(betWrap);
+
+  function lockBet(auto){
+    if (betLocked) return;
+    betLocked = true;
+    clearTimeout(autoTimer);
+    timerEl.textContent = '';
+    userGuess = auto ? null : parseInt(input.value) || null;
+    prompt.style.display = 'none';
+    // Trigger counters
+    triggerCounters();
+    // Show result after counters finish (~1.8s total)
+    setTimeout(function(){ showResult(); }, 2000);
+  }
+
+  function triggerCounters(){
+    // Re-run the existing counter animation by resetting done flag and intersecting
+    statTargets.forEach(function(el){
+      delete el.dataset.done;
+      // Manually call the counter function logic
+      animateStat(el);
+    });
+  }
+
+  function easeOut(t){ return 1-Math.pow(1-t,3); }
+  function easeInOut(t){ return t<.5?2*t*t:-1+(4-2*t)*t; }
+
+  function animateStat(el){
+    var target = parseFloat(el.dataset.target);
+    var suffix = el.dataset.suffix || '';
+    if (!target || el.dataset.done) return;
+    el.dataset.done = '1';
+    el.classList.add('counting');
+    var overshoot = Math.round(target * (target > 100 ? 18 : 35));
+    var dur1 = 700, s1 = Date.now();
+    function tick1(){
+      var p = Math.min((Date.now()-s1)/dur1,1);
+      el.textContent = Math.floor(easeOut(p)*overshoot)+suffix;
+      if(p<1){requestAnimationFrame(tick1);return;}
+      setTimeout(function(){
+        var dur2=800,s2=Date.now();
+        function tick2(){
+          var p2=Math.min((Date.now()-s2)/dur2,1);
+          el.textContent=Math.round(overshoot+(target-overshoot)*easeInOut(p2))+suffix;
+          if(p2<1){requestAnimationFrame(tick2);}
+          else{el.textContent=target+suffix;el.classList.remove('counting');}
+        }
+        requestAnimationFrame(tick2);
+      },180);
+    }
+    requestAnimationFrame(tick1);
+  }
+
+  function showResult(){
+    result.style.display = 'block';
+    var real = 150;
+    if (userGuess === null){
+      result.innerHTML = '<strong>The real number: 150+ brands elevated.</strong> You were too shy to guess — but now you know. <a href="#contact" style="color:#4F46E5;font-weight:700;text-decoration:none">Let\'s make you #151 →</a>';
+      return;
+    }
+    var diff = Math.abs(userGuess - real);
+    var msg, emoji;
+    if (diff === 0){ emoji='🎯'; msg='Spot on! You might be psychic. Or just well-informed.'; }
+    else if (diff <= 10){ emoji='🔥'; msg='So close! You clearly know your stuff.'; }
+    else if (diff <= 40){ emoji='📈'; msg='Not bad — you were in the ballpark!'; }
+    else if (userGuess < real){ emoji='😮'; msg='We\'ve grown even more than you thought!'; }
+    else { emoji='😂'; msg='We\'re flattered you think we\'re that big — give us time!'; }
+    result.innerHTML = emoji + ' You guessed <strong>' + userGuess + '</strong> — the real number is <strong>150+</strong>. ' + msg + ' <a href="#contact" style="color:#4F46E5;font-weight:700;text-decoration:none;margin-left:6px">Work with us →</a>';
+  }
+
+  btn.addEventListener('click', function(){ lockBet(false); });
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter') lockBet(false); });
+
+  // Prevent the original statObs from double-firing — override its trigger
+  // by marking all targets as done before they can be observed
+  // We reset them when bet is locked in triggerCounters()
+  statTargets.forEach(function(el){ el.dataset.done = '1'; });
+})();
+
+
+// ═══════════════════════════════════
+// FEATURE 2: Brand Roast Generator
+// ═══════════════════════════════════
+(function(){
+  var roasts = [
+    "Ah yes, [Brand] — the digital equivalent of a fax machine at a rave.",
+    "[Brand]'s marketing strategy appears to be: hope and vibes.",
+    "[Brand] has the brand recognition of a cardboard box in a warehouse.",
+    "I searched for [Brand] online. Google asked if I meant something else.",
+    "[Brand]'s social media last posted in what appears to be the Jurassic era.",
+    "The [Brand] website loads so slow, it arrived before the internet.",
+    "[Brand]'s content calendar seems to follow one rule: post when the moon aligns.",
+    "We admire [Brand]'s commitment to invisibility. Truly a stealth brand.",
+    "[Brand] has a logo that took 5 minutes to make and has been unchanged since 2009.",
+    "If [Brand]'s engagement rate were a temperature, it'd be absolute zero.",
+    "[Brand] defined 'organic reach' — they mean nobody paid to see their posts either.",
+    "The only KPI [Brand] tracks is the number of times their CEO says 'viral' in meetings.",
+    "[Brand]'s brand guidelines are a sticky note that says 'use the blue one'.",
+    "Somewhere, a competitor is thanking [Brand] for making them look good.",
+    "[Brand]'s About Us page reads like a Wikipedia article nobody edited.",
+    "The [Brand] newsletter has 3 subscribers — the founder, the founder's mum, and a bot.",
+    "[Brand] calls it 'brand awareness'. Their audience calls it 'first time seeing this'.",
+    "Studies show 9 out of 10 people have never heard of [Brand]. The 10th is their intern.",
+    "[Brand]'s Instagram grid looks like it was curated by a random number generator.",
+    "The [Brand] pitch deck still has 'lorem ipsum' in slide 7. We checked.",
+    "[Brand] has a 'coming soon' page that has been coming soon since 2021.",
+    "If [Brand]'s brand voice were a song, it'd be hold music from a dentist's office.",
+    "[Brand]'s entire digital presence fits on a napkin. A used one.",
+    "We ran [Brand]'s logo through an AI recogniser. It guessed 'clip art'.",
+    "[Brand] has invested more in business cards than in their entire online presence.",
+    "The [Brand] website has a mobile version — if you squint and tilt your phone.",
+    "[Brand]'s tagline is three words nobody has ever Googled, together or separately.",
+    "Technically [Brand] has a social strategy. It's called 'post and pray'.",
+    "[Brand]'s conversion funnel is less a funnel and more a very leaky bucket.",
+    "The last time [Brand] went viral was when their CEO accidentally liked a rival's post.",
+    "[Brand]'s SEO is so off the map, even their own CEO can't find them on page one.",
+    "We Googled '[Brand] reviews'. Google suggested we check for typos.",
+    "[Brand] has been 'rebranding' for three years. The logo is still Comic Sans adjacent.",
+    "If marketing were a sport, [Brand] would be the team that brings orange slices.",
+    "[Brand]'s target audience is 'everyone'. Their actual audience is 'no one yet'.",
+    "[Brand]'s LinkedIn page has more employees listed than actual followers.",
+    "The [Brand] blog has 47 posts. 46 of them are titled 'Welcome to our new blog!'.",
+    "[Brand]'s customer testimonials are all five-star ratings from people named 'A. User'.",
+    "Someone at [Brand] once read a marketing book. They highlighted the title.",
+    "[Brand] calls their email list a 'community'. The open rate suggests otherwise.",
+    "The [Brand] ad budget goes entirely to boosting posts that had three likes organically.",
+    "[Brand]'s brand story has a protagonist, a conflict, and no resolution in sight.",
+    "Asking [Brand] about their marketing ROI triggers a very long, very quiet pause.",
+    "[Brand] has a TikTok account. They've posted once. It was a photo.",
+    "The [Brand] brand colours were chosen because they 'felt right at 2am'.",
+    "[Brand]'s unique selling proposition is that they haven't found one yet.",
+    "In the dictionary under 'untapped potential', there's a small picture of [Brand].",
+    "[Brand]'s marketing team is one person, two hats, and a free Canva account.",
+    "Every competitor of [Brand] sends them a silent thank-you every single quarter.",
+    "[Brand] is what happens when great product meets zero marketing strategy."
+  ];
+  var btn = document.getElementById('roast-btn');
+  var input = document.getElementById('roast-input');
+  var resultEl = document.getElementById('roast-result');
+  var textEl = document.getElementById('roast-text');
+  if (!btn) return;
+
+  btn.addEventListener('click', function(){
+    var name = (input.value || '').trim() || 'Your Brand';
+    var r = roasts[Math.floor(Math.random()*roasts.length)].replace(/\[Brand\]/g, name);
+    textEl.textContent = r;
+    resultEl.style.display = 'block';
+    resultEl.style.animation = 'none';
+    void resultEl.offsetWidth;
+    resultEl.style.animation = '';
+    input.value = '';
+  });
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter') btn.click(); });
+})();
+
+
+// ═══════════════════════════════════
+// FEATURE 3: Brand Score Quiz
+// ═══════════════════════════════════
+(function(){
+  var pill = document.getElementById('brand-score-pill');
+  var quiz = document.getElementById('brand-score-quiz');
+  var body = document.getElementById('bsq-body');
+  if (!pill || !quiz || !body) return;
+
+  var qs = [
+    {q:'How consistent is your brand voice across channels?', opts:['Very consistent','Somewhat consistent','What\'s a brand voice?','We\'re working on it']},
+    {q:'Your last campaign ROI was:', opts:['5× or more','2–5×','We broke even','We don\'t track it']},
+    {q:'Your content cadence is:', opts:['Daily, scheduled','Weekly, planned','Monthly, sporadic','When I remember']}
+  ];
+  var scores = [3,2,1,0];
+  var answers = [];
+  var step = 0;
+
+  pill.addEventListener('click', function(){
+    var open = quiz.style.display === 'block';
+    quiz.style.display = open ? 'none' : 'block';
+    if (!open && step === 0) renderQ(0);
+  });
+
+  function renderQ(i){
+    if (i >= qs.length){ showResult(); return; }
+    var q = qs[i];
+    var html = '<div class="bsq-q-label">Question ' + (i+1) + ' of ' + qs.length + '</div>';
+    html += '<div class="bsq-q-text">' + q.q + '</div>';
+    q.opts.forEach(function(opt, j){
+      html += '<button class="bsq-btn" data-score="'+scores[j]+'">'+(['A','B','C','D'][j]+'  '+opt)+'</button>';
+    });
+    body.innerHTML = html;
+    body.querySelectorAll('.bsq-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        answers.push(parseInt(this.dataset.score));
+        step++;
+        renderQ(step);
+      });
+    });
+  }
+
+  function showResult(){
+    var total = answers.reduce(function(a,b){return a+b;},0);
+    var label, emoji, msg;
+    if (total >= 7){ label='Dominating'; emoji='🚀'; msg='You\'re already ahead of most brands. Let\'s push for total dominance.'; }
+    else if (total >= 4){ label='Emerging'; emoji='📈'; msg='Good foundation, real gaps. We know exactly where to focus.'; }
+    else { label='Invisible'; emoji='👻'; msg='That\'s okay — most brands start here. The good news: we fix this fast.'; }
+    body.innerHTML = '<div style="text-align:center;padding:.5rem 0"><div style="font-size:2.5rem;margin-bottom:.5rem">'+emoji+'</div><div style="font-size:1.2rem;font-weight:700;color:#F8FAFF;margin-bottom:.35rem">Your Brand is: <span style="color:#A78BFA">'+label+'</span></div><div style="font-size:.85rem;color:rgba(248,250,255,.6);margin-bottom:1.25rem;line-height:1.6">'+msg+'</div><a href="#contact" class="bb-submit" style="display:inline-block;text-decoration:none;padding:10px 28px;border-radius:9999px;font-size:.88rem">Let\'s Fix This Together →</a></div>';
+    answers = [];
+    step = 0;
+  }
+})();
+
+
+// ═══════════════════════════════════
+// FEATURE 4: Which AI Tool Are You
+// ═══════════════════════════════════
+(function(){
+  var body = document.getElementById('atq-body');
+  var progress = document.getElementById('atq-progress');
+  if (!body) return;
+
+  var qs = [
+    {q:'Your brand in a crisis is:', opts:['Sends a thread','Goes quiet','Starts a podcast','Owns it loudly']},
+    {q:'Your content style is:', opts:['Wall of text','Aesthetic only','Memes and vibes','Data-driven stories']},
+    {q:'Your marketing budget is:', opts:['₹0 — pure creativity','Spray and pray','Calculated bets','What budget?']},
+    {q:'You measure success by:', opts:['Likes','Nothing (yet)','Revenue','Chaos energy']}
+  ];
+  var archetypes = [
+    {name:'ChatGPT',emoji:'🤖',desc:'Verbose visionary — powerful but sometimes unfocused. We add the strategy that makes all that output convert.'},
+    {name:'Midjourney',emoji:'🎨',desc:'Chaotic creative — beautiful energy that needs a channel. We make it convert.'},
+    {name:'Stable Diffusion',emoji:'⚙️',desc:'Underground disruptor — raw potential that most overlook. We amplify what you already have.'},
+    {name:'Claude',emoji:'✍️',desc:'Precise storyteller — sharp instincts, clear thinking. We scale those instincts to every channel.'}
+  ];
+  var tally = [0,0,0,0];
+  var step = 0;
+
+  function setProgress(i){ if(progress) progress.style.width = (i/qs.length*100)+'%'; }
+
+  function renderATQ(i){
+    if (i >= qs.length){ showATQResult(); return; }
+    setProgress(i);
+    var q = qs[i];
+    var html = '<div class="atq-q-label" style="color:rgba(167,139,250,.7)">Question ' + (i+1) + ' of ' + qs.length + '</div>';
+    html += '<div class="atq-q-text" style="color:#fff;font-size:1.05rem;font-weight:700;margin-bottom:1rem;line-height:1.4">' + q.q + '</div>';
+    q.opts.forEach(function(opt, j){
+      html += '<button class="atq-btn" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05)" data-opt="'+j+'">'+(['A','B','C','D'][j]+'  '+opt)+'</button>';
+    });
+    body.innerHTML = html;
+    body.querySelectorAll('.atq-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        tally[parseInt(this.dataset.opt)]++;
+        step++;
+        renderATQ(step);
+      });
+    });
+  }
+
+  function showATQResult(){
+    setProgress(qs.length);
+    var max = Math.max.apply(null, tally);
+    var idx = tally.indexOf(max);
+    var arc = archetypes[idx];
+    body.innerHTML = '<div style="text-align:center;padding:.5rem 0"><div style="font-size:3rem;margin-bottom:.75rem">'+arc.emoji+'</div><div style="font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.4rem">You\'re <span style="background:linear-gradient(135deg,#818CF8,#A78BFA);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">'+arc.name+'</span></div><div style="font-size:.9rem;color:rgba(255,255,255,.55);margin-bottom:1.5rem;line-height:1.7">'+arc.desc+'</div><div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap"><a href="#contact" style="display:inline-block;text-decoration:none;padding:11px 28px;border-radius:9999px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:.9rem;font-weight:700">Let\'s Work Together →</a><button onclick="tally=[0,0,0,0];step=0;renderATQ(0)" style="padding:11px 20px;border-radius:9999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit">Retake ↩</button></div></div>';
+    tally = [0,0,0,0];
+    step = 0;
+  }
+
+  // Auto-start the quiz on load
+  renderATQ(0);
+})();
+
+
+// ═══════════════════════════════════
+// FEATURE 5: HI+AI Cursor Trail
+// ═══════════════════════════════════
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var container = document.getElementById('hero-video-container');
+  if (!container) return;
+  var icons = ['🧠','🤖','🧠','🤖','⚡','✦'];
+  var pool = [];
+  var last = 0;
+  var idx = 0;
+
+  container.addEventListener('mousemove', function(e){
+    var now = Date.now();
+    if (now - last < 90) return;
+    last = now;
+    if (pool.length >= 8) return;
+    var span = document.createElement('span');
+    span.className = 'hiai-trail';
+    span.textContent = icons[idx % icons.length];
+    idx++;
+    span.style.left = e.clientX + 'px';
+    span.style.top = e.clientY + 'px';
+    document.body.appendChild(span);
+    pool.push(span);
+    setTimeout(function(){
+      span.remove();
+      var i = pool.indexOf(span);
+      if (i > -1) pool.splice(i, 1);
+    }, 620);
+  });
+})();
+
+
+// ═══════════════════════════════════
+// FEATURE 6: Brief Builder
+// ═══════════════════════════════════
+(function(){
+  var progress = document.getElementById('bb-progress');
+  var bbBody = document.getElementById('bb-body');
+  if (!progress || !bbBody) return;
+
+  var steps = [
+    {label:'Step 1 of 4', q:'What\'s your biggest challenge?', tiles:['Brand Awareness','Lead Generation','Content at Scale']},
+    {label:'Step 2 of 4', q:'What\'s your timeline?', tiles:['ASAP (< 1 month)','Short-term (1-3 months)','Strategic (3-6 months)']},
+    {label:'Step 3 of 4', q:'Monthly marketing budget?', tiles:['₹50K–2L','₹2L–10L','₹10L+']}
+  ];
+  var choices = ['','',''];
+  var currentStep = 0;
+
+  function setProgress(n){ progress.style.width = (n*25)+'%'; }
+
+  function renderStep(i){
+    if (i >= 3){ renderStep4(); return; }
+    var s = steps[i];
+    var html = '<div class="bb-q-label">'+s.label+'</div><div class="bb-q-text">'+s.q+'</div><div class="bb-tiles">';
+    s.tiles.forEach(function(t){
+      html += '<button class="bb-tile" data-val="'+t.replace(/"/g,'&quot;')+'">'+t+'</button>';
+    });
+    html += '</div>';
+    bbBody.innerHTML = html;
+    bbBody.querySelectorAll('.bb-tile').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        choices[i] = this.dataset.val;
+        currentStep = i+1;
+        setProgress(i+2);
+        renderStep(currentStep);
+      });
+    });
+  }
+
+  function renderStep4(){
+    setProgress(4);
+    bbBody.innerHTML = '<div class="bb-q-label">Step 4 of 4</div><div class="bb-q-text">Almost there — who are we talking to?</div>'
+      +'<input id="bb-name" class="bb-input" type="text" placeholder="Your name" maxlength="80"/>'
+      +'<input id="bb-email" class="bb-input" type="email" placeholder="Work email" maxlength="120"/>'
+      +'<button class="bb-submit" id="bb-go">Send My Brief →</button>';
+    document.getElementById('bb-go').addEventListener('click', function(){
+      var name = (document.getElementById('bb-name').value||'').trim();
+      var email = (document.getElementById('bb-email').value||'').trim();
+      if (!name || !email){ alert('Please fill in your name and email.'); return; }
+      var sub = encodeURIComponent('Quick Brief — '+choices[0]);
+      var body = encodeURIComponent('Hi HIcentrik team,\n\nChallenge: '+choices[0]+'\nTimeline: '+choices[1]+'\nBudget: '+choices[2]+'\nName: '+name+'\n\nLooking forward to connecting!');
+      window.location.href = 'mailto:hello@hicentrik.com?subject='+sub+'&body='+body;
+      bbBody.innerHTML = '<div style="text-align:center;padding:1rem 0"><div style="font-size:2.5rem;margin-bottom:.75rem">🚀</div><div style="font-size:1.15rem;font-weight:700;color:#F8FAFF;margin-bottom:.5rem">Brief received!</div><div style="font-size:.9rem;color:rgba(248,250,255,.6);line-height:1.6">We\'ll be in touch within 24 hours.</div></div>';
+      setProgress(4);
+    });
+  }
+
+  renderStep(0);
+  setProgress(1);
+})();
+
+})();
+</script>
+<script src="cookie-consent.js" defer></script>
+
+</body>
+</html>
